@@ -1,9 +1,11 @@
-(function () {
+import { GSets } from './sets.js';
+
+const G = (function () {
 	'use strict';
 
 	const slots = ['Flor', 'Pluma', 'Reloj', 'Cáliz', 'Tiara'];
-	// Motor de conjuntos (js/sets.js). Si no se cargara, la app sigue funcionando sin el campo derivado.
-	const Sets = window.GSets || null;
+	// Motor de conjuntos (js/sets.js), importado como módulo.
+	const Sets = GSets;
 	const computeSets = arts => (Sets ? Sets.compute(arts, slots) : undefined);
 	const elements = ['Anemo', 'Geo', 'Electro', 'Dendro', 'Hydro', 'Pyro', 'Cryo'];
 
@@ -353,7 +355,7 @@ ${(c.artefactos || [])
 		return `${sanitized || 'bitacora_genshin'}.${cleanExt}`;
 	}
 
-	window.G = {
+	return {
 		slots,
 		elements,
 		subtypes,
@@ -378,3 +380,7 @@ ${(c.artefactos || [])
 		formatExportFilename
 	};
 })();
+
+export { G };
+// Puente temporal v4.9.x: app.js y los tests aún leen window.G. Eliminar en 4.9.3.
+globalThis.G = G;

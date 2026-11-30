@@ -1,14 +1,16 @@
 /* Bitácora Genshin 4 — sincronización opcional. El editor local nunca depende de Firebase. */
+import { G } from './core.js';
+import { firebaseConfig } from './firebase-config.js';
 const $ = s => document.querySelector(s);
 const on=(sel,evt,fn)=>{const el=$(sel);if(el)el.addEventListener(evt,fn);};
-const config = window.BITACORA_FIREBASE_CONFIG || {};
+const config = firebaseConfig || {};
 const configured = config.apiKey && config.apiKey !== 'REEMPLAZAR' && config.projectId !== 'REEMPLAZAR';
 const feedback = msg => { $('#cloudFeedback').textContent = msg; };
 const status = msg => { $('#cloudStatus').textContent = msg; $('#cloudBtn').textContent = '☁ ' + msg; };
 // La huella excluye `conjuntosActivos` (campo derivado, se recalcula al normalizar): así las huellas
 // guardadas por versiones ≤4.5 siguen coincidiendo y no se generan conflictos falsos ni subidas masivas.
-const canonical = x => { const { conjuntosActivos, ...src } = window.G.normalize(x); return JSON.stringify(src); };
-const uid = () => window.G.uid();
+const canonical = x => { const { conjuntosActivos, ...src } = G.normalize(x); return JSON.stringify(src); };
+const uid = () => G.uid();
 const storeKey = user => `genshin-cloud-v4-${user}`;
 const read = key => { try { return JSON.parse(localStorage.getItem(key)); } catch { return null; } };
 let bridge, auth, db, storageApi, storageDb, api, user = null, stopListener = null, state = null, busy = false, rerun = false, remoteLoaded = false;
@@ -20,7 +22,9 @@ function markChanges(chars){
   for(const id of Object.keys(state.local)) if(!(id in current)) state.pending[id]={kind:'delete',base:state.known[id]??null};
   state.local=current;saveState();schedule();
 }
-window.BitacoraCloud={onLocalSave:chars=>markChanges(chars)};
+export const BitacoraCloud={onLocalSave:chars=>markChanges(chars)};
+// Puente temporal v4.9.x: app.js aún lee window.BitacoraCloud. Eliminar en 4.9.3.
+window.BitacoraCloud=BitacoraCloud;
 function displayUser(){const signed=!!user;$('#cloudSignedOut').hidden=signed;$('#cloudSignedIn').hidden=!signed;$('#cloudUser').textContent=signed?(user.email||'Cuenta Google')+' · '+user.uid:'';}
 function applyRemote(docs){
   const map=new Map(bridge.get().map(c=>[c.id,c]));
@@ -107,7 +111,7 @@ async function sync(){
 function renderConflicts(){
  const host=$('#conflictList'); if(!host)return;
  const items=Object.values(state?.conflicts||{});
- host.innerHTML=items.length?items.map(c=>`<article class="panel"><h3>${window.G.esc(c.local?.nombre||c.remote?.nombre||c.id)}</h3><p>Detectado: ${new Date(c.detectedAt).toLocaleString()}</p><p>Local: ${c.local?'Edición local disponible':'Eliminación local'} · Nube: ${c.remote?'Versión remota disponible':'No existe en nube'}</p><div class="actions">${c.local?`<button class="primary" data-resolve="${c.id}" data-choice="local">Conservar local</button>`:''}${c.remote?`<button class="ghost" data-resolve="${c.id}" data-choice="remote">Conservar nube</button>`:''}</div></article>`).join(''):'<p class="muted">No hay conflictos pendientes.</p>';
+ host.innerHTML=items.length?items.map(c=>`<article class="panel"><h3>${G.esc(c.local?.nombre||c.remote?.nombre||c.id)}</h3><p>Detectado: ${new Date(c.detectedAt).toLocaleString()}</p><p>Local: ${c.local?'Edición local disponible':'Eliminación local'} · Nube: ${c.remote?'Versión remota disponible':'No existe en nube'}</p><div class="actions">${c.local?`<button class="primary" data-resolve="${c.id}" data-choice="local">Conservar local</button>`:''}${c.remote?`<button class="ghost" data-resolve="${c.id}" data-choice="remote">Conservar nube</button>`:''}</div></article>`).join(''):'<p class="muted">No hay conflictos pendientes.</p>';
 }
 function resolveConflict(id,choice){
  const c=state?.conflicts?.[id]; if(!c)return;
@@ -133,13 +137,14 @@ async function storeImage(name,file){
  if(user&&storageDb){const path=`users/${user.uid}/images/${encodeURIComponent(name)}`;const ref=storageApi.ref(storageDb,path);await storageApi.uploadString(ref,data,'data_url');images[name].storagePath=path;await api.setDoc(api.doc(db,'users',user.uid,'images',encodeURIComponent(name)),{name,path,updatedAt:images[name].updatedAt});localStorage.setItem(IMAGE_KEY,JSON.stringify(images));}
  $('#imageStatus').textContent='Imagen guardada localmente'+(user&&storageDb?' y subida a Firebase Storage.':'. Se subirá al conectar.');return data;
 }
-window.BitacoraImages={get:name=>imageMap()[name]?.data||catalogImage(name),save:storeImage};
+export const BitacoraImages={get:name=>imageMap()[name]?.data||catalogImage(name),save:storeImage};
+window.BitacoraImages=BitacoraImages;
 function catalogImage(name){
  // Resolución automática de catálogo: slug estable para recursos públicos y caché persistente al cargar.
  const slug=String(name||'').trim().toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'');
  return slug?`https://api.ambr.top/assets/UI/${slug}.png`: '';
 }
-on('#saveImage','click',async()=>{try{const name=$('#imageCharacter').value.trim();if(!name)throw new Error('Indica el personaje.');const data=await storeImage(name,$('#imageFile').files[0]);$('#imagePreview').innerHTML=`<img alt="Imagen de ${window.G.esc(name)}" src="${data}" style="max-width:100%;max-height:180px">`;}catch(e){$('#imageStatus').textContent=e.message;}});
+on('#saveImage','click',async()=>{try{const name=$('#imageCharacter').value.trim();if(!name)throw new Error('Indica el personaje.');const data=await storeImage(name,$('#imageFile').files[0]);$('#imagePreview').innerHTML=`<img alt="Imagen de ${G.esc(name)}" src="${data}" style="max-width:100%;max-height:180px">`;}catch(e){$('#imageStatus').textContent=e.message;}});
 function downloadBackup(){const payload={schema:'genshin-bitacora',version:4,exportedAt:new Date().toISOString(),personajes:bridge.get()};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='genshin-bitacora-respaldo-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 on('#cloudBtn','click',()=>$('#cloudDialog').showModal());on('#cloudClose','click',()=>$('#cloudDialog').close());on('#cloudBackup','click',downloadBackup);
 on('#cloudSyncNow','click',()=>{markChanges(bridge.get());schedule();feedback('Sincronización solicitada.');});

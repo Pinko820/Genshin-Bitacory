@@ -1,0 +1,30 @@
+/* Componente: hero y vista de detalle (stats, paneles, artefactos) */
+.hero{padding:26px;background:linear-gradient(115deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;display:flex;align-items:center;justify-content:space-between;gap:20px;box-shadow:0 14px 70px var(--glow)}
+.hero-main{display:flex;align-items:center;gap:20px}
+.avatar.big{width:90px;height:90px;font-size:60px}
+.hero h2{font-size:42px;margin:0}
+.hero p{color:#e8c17a;margin:0}
+.hero-meta{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.hero-meta span{padding:8px 12px;border:1px solid var(--line);border-radius:30px;font-size:12px}
+.section-title{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;margin:30px 0 13px;color:var(--accent);display:flex;justify-content:space-between;gap:12px}
+.stat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.stat,.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:17px}
+.stat small,.stat strong,.stat span{display:block}
+.stat small{font-size:10px;letter-spacing:1px;color:var(--muted)}
+.stat strong{font-size:28px;margin:6px 0 2px;line-height:1.3}
+.stat span{font-size:11px;color:var(--muted)}
+.analyzer{grid-template-columns:repeat(3,minmax(0,1fr))}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.panel p{color:var(--muted);font-size:13px;margin:0;white-space:pre-wrap}
+.witch{border-left:3px solid var(--accent);margin-bottom:10px}
+.artifacts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.artifact{padding:13px;min-width:0}
+.artifact-top{display:flex;justify-content:space-between;color:var(--accent);font-size:12px;font-weight:700}
+.artifact h3{margin:12px 0 4px;overflow-wrap:anywhere}
+.artifact small{color:var(--muted)}
+.mainstat{font-weight:750;color:var(--text)!important;margin:12px 0!important}
+.artifact ul{list-style:none;padding:0;margin:0}
+.artifact li{font-size:11px;color:var(--muted);padding:4px 0;border-bottom:1px solid var(--line)}
+.artifact-score{margin-top:14px;font-size:11px;color:var(--accent)}
+.disclaimer{font-size:11px;color:var(--muted)}
+.empty{text-align:center;padding:90px 25px}

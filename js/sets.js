@@ -1,7 +1,7 @@
 /* Bitácora Genshin 4.6 — motor de bonos de conjuntos de artefactos.
  *
- * Módulo puro (sin almacenamiento ni estado global). Se carga antes de core.js y se expone
- * como window.GSets; core.js lo integra en G.normalize (campo derivado `conjuntosActivos`).
+ * Módulo puro (sin almacenamiento ni estado global). Módulo ES (importado por core.js); exporta
+ * GSets (y, por compatibilidad temporal, window.GSets); core.js lo integra en G.normalize (campo derivado `conjuntosActivos`).
  *
  * Reglas:
  *  - Un artefacto cuenta para un conjunto si su campo `conjunto` no está vacío.
@@ -12,12 +12,12 @@
  *  - El catálogo solo enriquece (descripciones, umbrales especiales). Un conjunto que no está
  *    en el catálogo funciona igual con los umbrales por defecto.
  */
-(function () {
+import { DEFAULT_THRESHOLDS, MAX_PIECES, TIPO_LABELS, SET_CATALOG } from '../data/sets.js';
+
+const GSets = (function () {
 	'use strict';
 
 	const VERSION = 1;
-	const DEFAULT_THRESHOLDS = [2, 4];
-	const MAX_PIECES = 5;
 
 	/* ---------- Normalización de nombres ---------- */
 
@@ -201,13 +201,6 @@
 		return compute([]);
 	}
 
-	const TIPO_LABELS = {
-		cuatro_piezas: 'Conjunto Completo (4 Piezas)',
-		dos_mas_dos: 'Combinación Híbrida (2 + 2 Piezas)',
-		dos_piezas: 'Bono Parcial (2 Piezas)',
-		sin_bono: 'Sin bonos de conjunto activos'
-	};
-
 	/**
 	 * Estructura lista para renderizar en UI o plantillas: acepta un estado de compute(),
 	 * un objeto personaje o un array de artefactos.
@@ -277,18 +270,10 @@
 		return cards;
 	}
 
-	/* ---------- Catálogo inicial ---------- */
-	// Solo se incluyen datos verificados con el material del proyecto; ampliar con registerSet().
-	registerSet({
-		nombre: 'Caballería Sanguinaria',
-		aliases: ['Bloodstained Chivalry'],
-		bonos: {
-			2: 'Bono de Daño Físico +25%.',
-			4: 'Tras derrotar a un oponente, el ataque cargado no consume Aguante y su daño aumenta un 50% durante 10 s.'
-		}
-	});
+	/* ---------- Catálogo inicial (datos en data/sets.js) ---------- */
+	SET_CATALOG.forEach(registerSet);
 
-	window.GSets = {
+	return {
 		VERSION,
 		keyOf,
 		registerSet,
@@ -301,3 +286,7 @@
 		renderHTML
 	};
 })();
+
+export { GSets };
+// Puente temporal v4.9.x: app.js aún lee window.GSets. Eliminar en 4.9.3.
+globalThis.GSets = GSets;

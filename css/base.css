@@ -1,0 +1,20 @@
+/* Base: reset, tipografía, botones e inputs */
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 70% 0%,var(--glow),transparent 42%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;border:1px solid transparent;border-radius:9px;padding:10px 15px;font-weight:650}
+button:disabled{opacity:.4;cursor:not-allowed}
+input,select,textarea{background:#11172a;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:10px 12px;max-width:100%;width:100%}
+input[type=checkbox]{width:auto;accent-color:var(--accent)}
+textarea{resize:vertical}
+h1,h2,h3,p{margin-top:0}
+h1{font-size:28px;letter-spacing:-.8px;margin-bottom:0}
+h2{font-size:21px}
+h3{font-size:16px;margin-bottom:8px}
+.muted,.hint{color:var(--muted)}
+.hint{font-size:12px;font-weight:400}
+.eyebrow{font-size:11px;letter-spacing:2px;color:var(--accent);font-weight:750}
+.primary{background:linear-gradient(130deg,var(--accent2),var(--accent));color:#101323}
+.ghost{background:var(--panel2);border-color:var(--line);color:var(--text)}
+.danger{background:#522934;color:#ffb8bc}
+.full{width:100%}

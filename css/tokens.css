@@ -1,0 +1,5 @@
+/* Tokens: variables :root y paletas por tema */
+:root{color-scheme:dark;--bg:#0c1020;--panel:#171c32;--panel2:#222943;--line:#343b59;--text:#f3f1ff;--muted:#a4acc8;--accent:#a68cff;--accent2:#6e65d8;--glow:rgba(144,107,255,.17)}
+body[data-theme=enkanomiya]{--bg:#081820;--panel:#102731;--panel2:#193743;--line:#2a515a;--accent:#81d8cf;--accent2:#408e9a;--glow:rgba(95,213,203,.14)}
+body[data-theme=fontaine]{--bg:#091524;--panel:#14243c;--panel2:#203855;--line:#36516c;--accent:#84bcff;--accent2:#3f85d1;--glow:rgba(78,147,241,.17)}
+body[data-theme=natlan]{--bg:#1c1115;--panel:#302027;--panel2:#482d31;--line:#674449;--accent:#ffad70;--accent2:#d26952;--glow:rgba(255,125,80,.14)}

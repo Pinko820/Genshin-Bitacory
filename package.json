@@ -1,0 +1,6 @@
+{
+  "name": "genshin-bitacora",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node tests/sets.test.js" }
+}

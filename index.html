@@ -5,7 +5,12 @@
 	<meta name="viewport" content="width=device-width,initial-scale=1">
 	<meta name="theme-color" content="#111329">
 	<title>Bitácora Genshin 4.6</title>
-	<link rel="stylesheet" href="css/styles.css">
+	<link rel="stylesheet" href="css/tokens.css">
+	<link rel="stylesheet" href="css/base.css">
+	<link rel="stylesheet" href="css/components/sidebar.css">
+	<link rel="stylesheet" href="css/components/hero.css">
+	<link rel="stylesheet" href="css/components/modals.css">
+	<link rel="stylesheet" href="css/layout.css">
   </head>
   <body data-theme="hoyolab">
 	<header class="top">
@@ -32,39 +37,68 @@
 	</header>
 	<main class="layout">
 	  <aside class="sidebar">
-		<div class="aside-head">
-		  <h2>Mis personajes <span id="count"></span></h2>
-		  <p>Tu colección personal</p>
-		</div>
-		<input id="search" placeholder="⌕ Buscar personaje..." aria-label="Buscar">
-		<div class="filters">
-		  <select id="elementFilter" aria-label="Filtrar elemento">
-			<option value="">Todos los elementos</option>
-		  </select>
-		  <select id="rarityFilter" aria-label="Filtrar rareza">
-			<option value="">Todas las rarezas</option>
-			<option value="5">5 estrellas</option>
-			<option value="4">4 estrellas</option>
-		  </select>
-		  <select id="levelFilter" aria-label="Filtrar nivel">
-			<option value="">Todos los niveles</option>
-			<option value="1">1–39</option>
-			<option value="40">40–69</option>
-			<option value="70">70–89</option>
-			<option value="90">90+</option>
-		  </select>
-		</div>
-		<div class="selectrow">
-		  <label><input id="allCheck" type="checkbox"> Seleccionar visibles</label>
-		  <span id="selectionInfo">0 seleccionados</span>
-		</div>
-		<div id="list" class="char-list"></div>
-		<div class="aside-footer">
-		  <button id="exportBtn" class="primary full">⇩ Exportar para IA</button>
-		  <button id="compareBtn" class="ghost full">⚖ Comparar seleccionados (2)</button>
-		  <p>Los cambios se guardan en este navegador.</p>
-		</div>
-	  </aside>
+  <div class="aside-head">
+    <div>
+      <h2>Mis personajes <span id="count"></span></h2>
+      <p>Tu colección personal</p>
+    </div>
+    <div class="view-toggle" role="group" aria-label="Modo de vista">
+      <button type="button" class="view-btn active" data-view="list" title="Vista lista">☰</button>
+      <button type="button" class="view-btn" data-view="grid" title="Vista cuadrícula">⊞</button>
+    </div>
+  </div>
+
+  <input id="search" placeholder="⌕ Buscar personaje..." aria-label="Buscar">
+
+  <!-- Filtros visuales de 1 clic -->
+  <div class="quick-filters">
+    <div class="element-pills" role="group" aria-label="Filtrar elemento">
+      <button type="button" class="el-pill active" data-val="" title="Todos">✦</button>
+      <button type="button" class="el-pill pyro" data-val="Pyro" title="Pyro">🔥</button>
+      <button type="button" class="el-pill hydro" data-val="Hydro" title="Hydro">💧</button>
+      <button type="button" class="el-pill anemo" data-val="Anemo" title="Anemo">🍃</button>
+      <button type="button" class="el-pill electro" data-val="Electro" title="Electro">⚡</button>
+      <button type="button" class="el-pill dendro" data-val="Dendro" title="Dendro">🌿</button>
+      <button type="button" class="el-pill cryo" data-val="Cryo" title="Cryo">❄️</button>
+      <button type="button" class="el-pill geo" data-val="Geo" title="Geo">🪨</button>
+    </div>
+
+    <div class="subfilter-row">
+      <div class="rarity-pills" role="group" aria-label="Filtrar rareza">
+        <button type="button" class="rar-pill active" data-val="">Todas</button>
+        <button type="button" class="rar-pill" data-val="5">5★</button>
+        <button type="button" class="rar-pill" data-val="4">4★</button>
+      </div>
+      <select id="levelFilter" aria-label="Filtrar nivel" class="compact-select">
+        <option value="">Nivel: Todos</option>
+        <option value="90">90+</option>
+        <option value="70">70–89</option>
+        <option value="40">40–69</option>
+        <option value="1">1–39</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Selects originales ocultos para mantener 100% compatibilidad con js/app.js -->
+  <select id="elementFilter" hidden><option value="">Todos</option></select>
+  <select id="rarityFilter" hidden>
+    <option value="">Todas</option>
+    <option value="5">5</option>
+    <option value="4">4</option>
+  </select>
+
+  <div class="selectrow">
+    <label><input id="allCheck" type="checkbox"> Seleccionar visibles</label>
+    <span id="selectionInfo">0 seleccionados</span>
+  </div>
+
+  <div id="list" class="char-list"></div>
+
+  <div class="aside-footer">
+    <button id="exportBtn" class="primary full">⇩ Exportar para IA</button>
+    <button id="compareBtn" class="ghost full">⚖ Comparar seleccionados (2)</button>
+  </div>
+</aside>
 	  <section class="content">
 		<div class="content-top">
 		  <div>
@@ -265,11 +299,6 @@
 	</dialog>
 
 	<div id="toast" role="status" aria-live="polite"></div>
-	<script src="data/razor.js"></script>
-	<script src="js/sets.js"></script>
-	<script src="js/core.js"></script>
-	<script src="js/app.js"></script>
-	<script src="js/firebase-config.js"></script>
-	<script type="module" src="js/cloud.js"></script>
+	<script type="module" src="js/app.js"></script>
   </body>
 </html>

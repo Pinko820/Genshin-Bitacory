@@ -1,3 +1,10 @@
+// v4.9.2 — grafo de módulos explícito. La lógica interna aún lee window.*; esos puentes
+// (RAZOR_SEED, G, GSets, BitacoraCloud) se retiran en 4.9.3. Estos imports fijan el orden de carga.
+import { RAZOR_SEED } from '../data/razor.js';
+import { GSets } from './sets.js';
+import { G } from './core.js';
+import { BitacoraCloud } from './cloud.js';
+
 (function () {
   'use strict';
 
@@ -10,6 +17,17 @@
     OLD = 'genshin-bitacora-v1',
     HKEY = 'genshin-bitacora-history-v2',
     IMG_CACHE_KEY = 'genshin-bitacora-images-v1';
+
+  /* Rangos oficiales de ascensión (nivel actual / nivel máximo desbloqueado). */
+  const ASCENSION_LEVELS = [
+    '1/20', '20/20', '20/40', '40/40', '40/50', '50/50', '50/60',
+    '60/60', '60/70', '70/70', '70/80', '80/80', '80/90', '90/90'
+  ];
+  const QUICK_ARTIFACT_LEVELS = [0, 4, 8, 12, 16, 20];
+  const CONSTELLATIONS = [0, 1, 2, 3, 4, 5, 6];
+  const FRIENDSHIP = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+  const TALENT_LEVELS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+  const BONUS_TYPES = ['Daño Físico', ...G.elements.map(el => 'Daño ' + el), 'Bono de Curación'];
 
   let chars = [],
     active = null,
@@ -85,6 +103,46 @@
       return `<div class="set-bonus-card"><div class="set-bonus-top"><span class="set-bonus-name">${E(Sets.summary(estado))}</span></div></div>`;
     }
     return '';
+  }
+
+  /**
+   * Nombres de conjuntos para el autocompletado (<datalist>), sin impedir texto libre.
+   * Fuentes: API de catálogo si existe (list / getAll / all / names / catalog), más los
+   * conjuntos ya usados en la colección y en el borrador actual.
+   */
+  function collectSetNames() {
+    const Sets = G.conjuntos || window.GSets;
+    const found = new Map();
+    const keyOf = s => (typeof Sets?.keyOf === 'function' ? Sets.keyOf(s) : String(s).toLowerCase());
+    const add = raw => {
+      const name = String(raw ?? '').replace(/\s+/g, ' ').trim();
+      if (!name) return;
+      let canonical = name;
+      try {
+        canonical = Sets?.lookup?.(name)?.nombre || name;
+      } catch {}
+      const k = keyOf(canonical);
+      if (k && !found.has(k)) found.set(k, canonical);
+    };
+    const addAny = src => {
+      if (!src) return;
+      if (src instanceof Map) {
+        src.forEach(v => add(typeof v === 'object' ? v?.nombre : v));
+      } else if (Array.isArray(src)) {
+        src.forEach(v => add(typeof v === 'object' ? v?.nombre : v));
+      } else if (typeof src === 'object') {
+        Object.values(src).forEach(v => add(typeof v === 'object' ? v?.nombre : v));
+      }
+    };
+    try {
+      ['list', 'getAll', 'all', 'names'].forEach(fn => {
+        if (typeof Sets?.[fn] === 'function') addAny(Sets[fn]());
+      });
+      if (Sets?.catalog && typeof Sets.catalog !== 'function') addAny(Sets.catalog);
+    } catch {}
+    chars.forEach(c => (c.artefactos || []).forEach(a => add(a?.conjunto)));
+    (editorDraft?.artefactos || []).forEach(a => add(a?.conjunto));
+    return [...found.values()].sort((a, b) => a.localeCompare(b, 'es'));
   }
 
   function resolveExportFilename(pattern, target, ext) {
@@ -296,34 +354,95 @@
 
   /* ---------- Editor por Pestañas + Vista Previa en Tiempo Real ---------- */
 
-  function field(label, path, value = '', type = 'text', options) {
+  /** Comparación tolerante: numérica si ambos lados son números, textual en otro caso. */
+  function same(a, b) {
+    const x = String(a ?? '').trim(),
+      y = String(b ?? '').trim();
+    return x !== '' && y !== '' && !isNaN(x) && !isNaN(y) ? Number(x) === Number(y) : x === y;
+  }
+
+  /** Valor tipado de un control del formulario (los ocultos con data-num se tratan como números). */
+  function readValue(el) {
+    return el.type === 'number' || el.dataset.num ? N(el.value) : el.value.trim();
+  }
+
+  /**
+   * Campo de formulario. `options` admite cadenas/números o {value,label}; si el valor actual no está
+   * entre las opciones se conserva como primera opción para no perder datos. `attrs` añade atributos al input.
+   */
+  function field(label, path, value = '', type = 'text', options, attrs = '') {
     const v = E(value ?? '');
+    let control;
+    if (options) {
+      const opts = options.map(o =>
+        o && typeof o === 'object'
+          ? { value: String(o.value), label: String(o.label ?? o.value) }
+          : { value: String(o), label: String(o) }
+      );
+      const known = value === '' || value == null || opts.some(o => o.value === String(value));
+      const list = known ? opts : [{ value: String(value), label: String(value) }, ...opts];
+      control = `<select data-path="${path}">${list
+        .map(
+          o =>
+            `<option value="${E(o.value)}" ${o.value === String(value) ? 'selected' : ''}>${E(o.label)}</option>`
+        )
+        .join('')}</select>`;
+    } else if (type === 'textarea') {
+      control = `<textarea rows="3" data-path="${path}">${v}</textarea>`;
+    } else {
+      control = `<input type="${type}" ${type === 'number' ? 'step="any"' : ''} data-path="${path}" value="${v}" ${attrs}>`;
+    }
+    return `<label class="field"><span>${E(label)}</span>${control}</label>`;
+  }
+
+  function group(title, html, cls = 'fields') {
+    return `<fieldset><legend>${title}</legend><div class="${cls}">${html}</div></fieldset>`;
+  }
+
+  /* ----- Botones segmentados (píldoras) ----- */
+
+  function pillButtons(path, values, current, fmt = v => String(v)) {
+    return values
+      .map(v => {
+        const on = same(v, current);
+        return `<button type="button" class="pill-btn${on ? ' active' : ''}" data-set-path="${path}" data-set-value="${E(v)}" aria-pressed="${on}">${E(fmt(v))}</button>`;
+      })
+      .join('');
+  }
+
+  /**
+   * Campo de píldoras sincronizado con el borrador: un <input type="hidden" data-path> guarda el
+   * valor (así syncDraftFromForm y el guardado lo leen igual que cualquier otro campo).
+   * Si el valor guardado queda fuera del rango, se añade como píldora extra para no perderlo.
+   */
+  function pillField(label, path, values, current, fmt) {
+    const cur = current ?? '';
+    const num = Number(cur);
+    const list =
+      cur !== '' && !isNaN(num) && !values.some(v => same(v, cur))
+        ? [...values, num].sort((a, b) => a - b)
+        : values;
     return (
-      `<label class="field"><span>${E(label)}</span>` +
-      `${
-        options
-          ? `<select data-path="${path}">${(value !== '' &&
-            value != null &&
-            !options.includes(String(value)) &&
-            !options.includes(value)
-              ? [String(value), ...options]
-              : options
-            )
-              .map(
-                o =>
-                  `<option value="${E(o)}" ${String(o) === String(value) ? 'selected' : ''}>${E(o)}</option>`
-              )
-              .join('')}</select>`
-          : type === 'textarea'
-          ? `<textarea rows="3" data-path="${path}">${v}</textarea>`
-          : `<input type="${type}" ${type === 'number' ? 'step="any"' : ''} data-path="${path}" value="${v}">`
-      }</label>`
+      `<div class="field field-wide" role="group" aria-label="${E(label)}"><span>${E(label)}</span>` +
+      `<input type="hidden" data-path="${path}" data-num="1" value="${E(cur)}">` +
+      `<div class="pill-group">${pillButtons(path, list, cur, fmt)}</div></div>`
     );
   }
 
-  function group(title, html) {
-    return `<fieldset><legend>${title}</legend><div class="fields">${html}</div></fieldset>`;
+  function syncPills(path, value) {
+    document.querySelectorAll('#formFields .pill-btn').forEach(btn => {
+      if (btn.dataset.setPath !== path) return;
+      const on = same(btn.dataset.setValue, value);
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-pressed', String(on));
+    });
   }
+
+  function findByPath(path) {
+    return $('#formFields').querySelector(`[data-path="${path}"]`);
+  }
+
+  /* ----- Filas dinámicas (talentos de aquelarre y bonos) ----- */
 
   function witchFields(t, i) {
     return (
@@ -333,6 +452,35 @@
       `${field('Descripción', `aquelarres.${i}.descripcion`, t.descripcion, 'textarea')}` +
       `</div><button type="button" class="danger remove-witch">Quitar talento</button></div>`
     );
+  }
+
+  function bonusRow(b, i) {
+    const cur = b?.tipo ?? '';
+    const opts = ['', ...BONUS_TYPES];
+    if (cur !== '' && !BONUS_TYPES.includes(cur)) opts.splice(1, 0, cur);
+    return (
+      `<div class="bonus-row">` +
+      `<select data-path="atributos.bonos.${i}.tipo" aria-label="Tipo de bono">${opts
+        .map(
+          o =>
+            `<option value="${E(o)}" ${o === cur ? 'selected' : ''}>${o === '' ? '— Tipo de bono —' : E(o)}</option>`
+        )
+        .join('')}</select>` +
+      `<input type="number" step="any" data-path="atributos.bonos.${i}.valor" value="${E(b?.valor ?? '')}" placeholder="Valor %" aria-label="Valor del bono (%)">` +
+      `<button type="button" class="danger remove-bonus" aria-label="Quitar bono">✕</button>` +
+      `</div>`
+    );
+  }
+
+  /** Renumera los data-path de una lista dinámica tras añadir o quitar filas. */
+  function reindexRows(container, rowSelector, prefix) {
+    if (!container) return;
+    const re = new RegExp('^' + prefix.replace(/\./g, '\\.') + '\\.\\d+\\.');
+    container.querySelectorAll(rowSelector).forEach((row, i) => {
+      row.querySelectorAll('[data-path]').forEach(el => {
+        el.dataset.path = el.dataset.path.replace(re, `${prefix}.${i}.`);
+      });
+    });
   }
 
   function setPath(obj, path, v) {
@@ -361,14 +509,11 @@
   function syncDraftFromForm() {
     if (!editorDraft) return;
     editorDraft.aquelarres = [];
+    if (editorDraft.atributos) editorDraft.atributos.bonos = [];
     $('#formFields')
       .querySelectorAll('[data-path]')
       .forEach(el => {
-        setPath(
-          editorDraft,
-          el.dataset.path,
-          el.type === 'number' ? N(el.value) : el.value.trim()
-        );
+        setPath(editorDraft, el.dataset.path, readValue(el));
       });
     editorDraft.artefactos.forEach((a, i) => {
       a.ranura = G.slots[i];
@@ -377,6 +522,33 @@
     if (Sets?.compute) {
       editorDraft.conjuntosActivos = Sets.compute(editorDraft.artefactos, G.slots);
     }
+  }
+
+  function mainStatText(t) {
+    const tipo = t?.principal?.tipo || '';
+    if (!tipo) return 'Sin principal';
+    return `${tipo} +${F(t.principal.valor)}${/%/.test(tipo) ? '%' : ''}`;
+  }
+
+  function safeCv(t) {
+    try {
+      return G.cv(t);
+    } catch {
+      return 0;
+    }
+  }
+
+  /** Actualiza en vivo el <summary> de cada acordeón (nivel, estadística principal y CV). */
+  function updateArtifactSummaries() {
+    (editorDraft?.artefactos || []).forEach((t, i) => {
+      const put = (kind, text) => {
+        const el = $(`[data-acc-${kind}="${i}"]`);
+        if (el) el.textContent = text;
+      };
+      put('level', `+${N(t?.nivel)}`);
+      put('main', mainStatText(t));
+      put('cv', `CV ${F(safeCv(t))}`);
+    });
   }
 
   function renderEditorLiveUI() {
@@ -390,6 +562,8 @@
 
     const bonusBox = $('#editorSetBonuses');
     if (bonusBox) bonusBox.innerHTML = setsHtml;
+
+    updateArtifactSummaries();
 
     const thumbBox = $('#editorImgThumb');
     if (thumbBox) {
@@ -427,6 +601,69 @@
     });
   }
 
+  /** Mantiene sincronizadas las píldoras con su campo y programa la vista previa. */
+  function onFormInput(e) {
+    const t = e.target;
+    if (t?.dataset?.path) syncPills(t.dataset.path, t.value);
+    scheduleEditorLiveUpdate();
+  }
+
+  function artifactSlotMarkup(slot, i, t) {
+    const mainTypes = G.mainTypes.filter(type =>
+      slot === 'Flor'
+        ? type === 'Vida'
+        : slot === 'Pluma'
+        ? type === 'ATQ'
+        : slot === 'Reloj'
+        ? ['Vida %', 'DEF %', 'ATQ %', 'Maestría Elemental', 'Recarga de Energía %'].includes(type)
+        : slot === 'Tiara'
+        ? [
+            'Vida %',
+            'DEF %',
+            'ATQ %',
+            'Maestría Elemental',
+            'Prob. CRIT %',
+            'Daño CRIT %',
+            'Bono de Curación %'
+          ].includes(type)
+        : true
+    );
+    const levelPath = `artefactos.${i}.nivel`;
+    return (
+      `<details class="artifact-accordion"${i === 0 ? ' open' : ''}>` +
+      `<summary>` +
+      `<span class="acc-slot">${E(slot)}</span>` +
+      `<span class="acc-level" data-acc-level="${i}">+${N(t.nivel)}</span>` +
+      `<span class="acc-main" data-acc-main="${i}">${E(mainStatText(t))}</span>` +
+      `<span class="acc-cv" data-acc-cv="${i}">CV ${F(safeCv(t))}</span>` +
+      `</summary>` +
+      `<div class="artifact-accordion-body"><div class="fields">` +
+      `${field('Nombre', `artefactos.${i}.nombre`, t.nombre)}` +
+      `<div class="field"><span>Nivel</span><div class="level-control">` +
+      `<input type="number" step="any" data-path="${levelPath}" value="${E(t.nivel ?? '')}" aria-label="Nivel de ${E(slot)}">` +
+      `<div class="pill-group" role="group" aria-label="Nivel rápido de ${E(slot)}">${pillButtons(levelPath, QUICK_ARTIFACT_LEVELS, t.nivel)}</div>` +
+      `</div></div>` +
+      `${field('Conjunto', `artefactos.${i}.conjunto`, t.conjunto, 'text', undefined, 'list="setsDatalist" autocomplete="off" placeholder="Escribe o elige un conjunto"')}` +
+      `${field('Principal · tipo', `artefactos.${i}.principal.tipo`, t.principal.tipo, 'text', mainTypes)}` +
+      `${field('Principal · valor', `artefactos.${i}.principal.valor`, t.principal.valor, 'number')}` +
+      `${Array.from(
+        { length: 4 },
+        (_, j) =>
+          field(`Sub ${j + 1} · tipo`, `artefactos.${i}.secundarias.${j}.tipo`, t.secundarias[j]?.tipo, 'text', [
+            '',
+            ...G.subtypes
+          ]) +
+          field(
+            `Sub ${j + 1} · valor`,
+            `artefactos.${i}.secundarias.${j}.valor`,
+            t.secundarias[j]?.valor,
+            'number'
+          )
+      ).join('')}` +
+      `</div></div></details>`
+    );
+  }
+
   function editor(c) {
     const d = c ? G.clone(c) : G.defaults();
     editorDraft = d;
@@ -434,29 +671,32 @@
     $('#editorTitle').textContent = c ? 'Editar ' + c.nombre : 'Nuevo personaje';
 
     // Pestaña 1: General y Atributos
+    const statLabels = { vida: 'Vida', ataque: 'ATQ', defensa: 'DEF' };
     $('[data-tab-panel="general"]').innerHTML =
       group(
         'Datos generales',
         field('Nombre *', 'nombre', d.nombre) +
-          field('Nivel', 'nivel', d.nivel) +
+          field('Nivel', 'nivel', d.nivel, 'text', ASCENSION_LEVELS) +
           field('Elemento', 'elemento', d.elemento, 'text', G.elements) +
           field('Rareza', 'rareza', d.rareza, 'number', [4, 5]) +
-          field('Constelación', 'constelacion', d.constelacion, 'number') +
-          field('Amistad', 'amistad', d.amistad, 'number') +
           field('Perfil de evaluación', 'perfil', d.perfil || 'personalizado', 'text', [
-            'personalizado',
-            'fisico',
-            'elemental',
-            'soporte'
-          ])
+            { value: 'personalizado', label: 'Personalizado' },
+            { value: 'fisico', label: 'Físico' },
+            { value: 'elemental', label: 'Elemental' },
+            { value: 'soporte', label: 'Soporte' }
+          ]) +
+          pillField('Constelación', 'constelacion', CONSTELLATIONS, d.constelacion, v => 'C' + v) +
+          pillField('Amistad', 'amistad', FRIENDSHIP, d.amistad)
       ) +
       group(
         'Atributos',
-        ['vida', 'ataque', 'defensa']
-          .map(
-            k =>
-              field(k + ' base', `atributos.${k}.base`, d.atributos[k]?.base, 'number') +
-              field(k + ' extra', `atributos.${k}.extra`, d.atributos[k]?.extra, 'number')
+        ['base', 'extra']
+          .map(part =>
+            ['vida', 'ataque', 'defensa']
+              .map(k =>
+                field(`${statLabels[k]} ${part}`, `atributos.${k}.${part}`, d.atributos[k]?.[part], 'number')
+              )
+              .join('')
           )
           .join('') +
           [
@@ -466,29 +706,23 @@
             ['Recarga %', 'recarga']
           ]
             .map(([t, k]) => field(t, 'atributos.' + k, d.atributos[k], 'number'))
-            .join('') +
-          Array.from(
-            { length: 3 },
-            (_, i) =>
-              field(`Bono ${i + 1} · tipo`, `atributos.bonos.${i}.tipo`, d.atributos.bonos?.[i]?.tipo) +
-              field(
-                `Bono ${i + 1} · valor`,
-                `atributos.bonos.${i}.valor`,
-                d.atributos.bonos?.[i]?.valor,
-                'number'
-              )
-          ).join('')
-      );
+            .join(''),
+        'fields fields-compact'
+      ) +
+      `<fieldset><legend>Bonos de daño y curación <button type="button" id="addBonus" class="ghost">＋ Añadir bono</button></legend><div id="bonusFields" class="bonus-list">${(d.atributos.bonos || []).map((b, i) => bonusRow(b, i)).join('')}</div></fieldset>`;
 
     // Pestaña 2: Arma y Talentos
     $('[data-tab-panel="weapon"]').innerHTML =
       group(
         'Arma',
         field('Nombre', 'arma.nombre', d.arma.nombre) +
-          field('Nivel', 'arma.nivel', d.arma.nivel) +
+          field('Nivel', 'arma.nivel', d.arma.nivel, 'text', ASCENSION_LEVELS) +
           field('Refinamiento', 'arma.refinamiento', d.arma.refinamiento, 'number', [1, 2, 3, 4, 5]) +
           field('ATQ base', 'arma.ataqueBase', d.arma.ataqueBase, 'number') +
-          field('Subestadística · tipo', 'arma.subestadistica.tipo', d.arma.subestadistica?.tipo) +
+          field('Subestadística · tipo', 'arma.subestadistica.tipo', d.arma.subestadistica?.tipo, 'text', [
+            '',
+            ...G.subtypes
+          ]) +
           field(
             'Subestadística · valor',
             'arma.subestadistica.valor',
@@ -498,68 +732,20 @@
       ) +
       group(
         'Talentos',
-        field('Ataque normal', 'talentos.normal', d.talentos.normal, 'number') +
-          field('Habilidad elemental', 'talentos.elemental', d.talentos.elemental, 'number') +
-          field('Definitiva', 'talentos.definitiva', d.talentos.definitiva, 'number')
+        pillField('Ataque normal', 'talentos.normal', TALENT_LEVELS, d.talentos.normal) +
+          pillField('Habilidad elemental', 'talentos.elemental', TALENT_LEVELS, d.talentos.elemental) +
+          pillField('Definitiva', 'talentos.definitiva', TALENT_LEVELS, d.talentos.definitiva)
       ) +
       `<fieldset><legend>Talentos de Aquelarre <button type="button" id="addWitch" class="ghost">＋ Añadir</button></legend><div id="witchFields">${d.aquelarres.map((t, i) => witchFields(t, i)).join('')}</div></fieldset>`;
 
-    // Pestaña 3: Artefactos (mantiene #editorSetBonuses arriba y renderiza los 5 slots en #editorArtifactsList)
-    $('#editorArtifactsList').innerHTML = `<fieldset><legend>Artefactos equipados</legend>${G.slots
-      .map((slot, i) => {
-        const t = d.artefactos[i];
-        return (
-          `<div class="artifact-edit"><h3>${slot}</h3><div class="fields">` +
-          `${field('Nombre', `artefactos.${i}.nombre`, t.nombre)}` +
-          `${field('Nivel', `artefactos.${i}.nivel`, t.nivel, 'number')}` +
-          `${field('Conjunto', `artefactos.${i}.conjunto`, t.conjunto)}` +
-          `${field(
-            'Principal · tipo',
-            `artefactos.${i}.principal.tipo`,
-            t.principal.tipo,
-            'text',
-            G.mainTypes.filter(type =>
-              slot === 'Flor'
-                ? type === 'Vida'
-                : slot === 'Pluma'
-                ? type === 'ATQ'
-                : slot === 'Reloj'
-                ? ['Vida %', 'DEF %', 'ATQ %', 'Maestría Elemental', 'Recarga de Energía %'].includes(type)
-                : slot === 'Tiara'
-                ? [
-                    'Vida %',
-                    'DEF %',
-                    'ATQ %',
-                    'Maestría Elemental',
-                    'Prob. CRIT %',
-                    'Daño CRIT %',
-                    'Bono de Curación %'
-                  ].includes(type)
-                : true
-            )
-          )}` +
-          `${field('Principal · valor', `artefactos.${i}.principal.valor`, t.principal.valor, 'number')}` +
-          `${Array.from(
-            { length: 4 },
-            (_, j) =>
-              field(
-                `Sub ${j + 1} · tipo`,
-                `artefactos.${i}.secundarias.${j}.tipo`,
-                t.secundarias[j]?.tipo,
-                'text',
-                ['', ...G.subtypes]
-              ) +
-              field(
-                `Sub ${j + 1} · valor`,
-                `artefactos.${i}.secundarias.${j}.valor`,
-                t.secundarias[j]?.valor,
-                'number'
-              )
-          ).join('')}` +
-          `</div></div>`
-        );
-      })
-      .join('')}</fieldset>`;
+    // Pestaña 3: Artefactos (mantiene #editorSetBonuses arriba y renderiza los 5 slots en acordeón)
+    $('#editorArtifactsList').innerHTML =
+      `<datalist id="setsDatalist">${collectSetNames()
+        .map(n => `<option value="${E(n)}"></option>`)
+        .join('')}</datalist>` +
+      `<fieldset><legend>Artefactos equipados</legend>${G.slots
+        .map((slot, i) => artifactSlotMarkup(slot, i, d.artefactos[i]))
+        .join('')}</fieldset>`;
 
     // Pestaña 4: Personalización e Imágenes Híbridas
     const currentImg = resolveCharacterImage(d);
@@ -654,11 +840,18 @@
     };
 
     $('#addWitch').onclick = () => {
-      const i = $('#witchFields').children.length;
-      $('#witchFields').insertAdjacentHTML(
+      const box = $('#witchFields');
+      box.insertAdjacentHTML(
         'beforeend',
-        witchFields({ nombre: '', nivel: 1, descripcion: '' }, i)
+        witchFields({ nombre: '', nivel: 1, descripcion: '' }, box.children.length)
       );
+      scheduleEditorLiveUpdate();
+    };
+
+    $('#addBonus').onclick = () => {
+      const box = $('#bonusFields');
+      box.insertAdjacentHTML('beforeend', bonusRow({ tipo: '', valor: '' }, box.children.length));
+      box.lastElementChild?.querySelector('select')?.focus();
       scheduleEditorLiveUpdate();
     };
 
@@ -672,11 +865,31 @@
     if (btn) switchEditorTab(btn.dataset.tab);
   });
 
-  $('#formFields').addEventListener('input', scheduleEditorLiveUpdate);
-  $('#formFields').addEventListener('change', scheduleEditorLiveUpdate);
+  $('#formFields').addEventListener('input', onFormInput);
+  $('#formFields').addEventListener('change', onFormInput);
   $('#formFields').addEventListener('click', e => {
-    if (e.target.matches('.remove-witch')) {
-      e.target.closest('.witch-edit').remove();
+    const pill = e.target.closest('.pill-btn');
+    if (pill) {
+      const target = findByPath(pill.dataset.setPath);
+      if (target) {
+        target.value = pill.dataset.setValue;
+        target.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+      return;
+    }
+    const removeWitch = e.target.closest('.remove-witch');
+    if (removeWitch) {
+      const box = $('#witchFields');
+      removeWitch.closest('.witch-edit').remove();
+      reindexRows(box, '.witch-edit', 'aquelarres');
+      scheduleEditorLiveUpdate();
+      return;
+    }
+    const removeBonus = e.target.closest('.remove-bonus');
+    if (removeBonus) {
+      const box = $('#bonusFields');
+      removeBonus.closest('.bonus-row').remove();
+      reindexRows(box, '.bonus-row', 'atributos.bonos');
       scheduleEditorLiveUpdate();
     }
   });
@@ -689,11 +902,10 @@
 
     d.id = id;
     d.aquelarres = [];
+    if (d.atributos) d.atributos.bonos = [];
     $('#formFields')
       .querySelectorAll('[data-path]')
-      .forEach(el =>
-        setPath(d, el.dataset.path, el.type === 'number' ? N(el.value) : el.value.trim())
-      );
+      .forEach(el => setPath(d, el.dataset.path, readValue(el)));
 
     d.aquelarres = (d.aquelarres || []).filter(t => t?.nombre);
     d.atributos.bonos = (d.atributos.bonos || []).filter(b => b?.tipo);
@@ -1041,6 +1253,45 @@
   G.elements.forEach(el =>
     $('#elementFilter').insertAdjacentHTML('beforeend', `<option>${el}</option>`)
   );
+
+  function bindVisualFilters() {
+    const listEl = document.getElementById('list');
+    const elSelect = document.getElementById('elementFilter');
+    const rarSelect = document.getElementById('rarityFilter');
+
+    const savedView = localStorage.getItem('bitacora_list_view') || 'list';
+    if (savedView === 'grid') listEl?.classList.add('grid-view');
+    document.querySelectorAll('.view-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.view === savedView);
+      btn.addEventListener('click', () => {
+        const mode = btn.dataset.view;
+        listEl?.classList.toggle('grid-view', mode === 'grid');
+        localStorage.setItem('bitacora_list_view', mode);
+        document.querySelectorAll('.view-btn').forEach(b => b.classList.toggle('active', b === btn));
+      });
+    });
+
+    document.querySelectorAll('.el-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const nextVal =
+          elSelect.value === btn.dataset.val && btn.dataset.val !== '' ? '' : btn.dataset.val;
+        elSelect.value = nextVal;
+        document
+          .querySelectorAll('.el-pill')
+          .forEach(b => b.classList.toggle('active', b.dataset.val === nextVal));
+        elSelect.dispatchEvent(new Event('change'));
+      });
+    });
+
+    document.querySelectorAll('.rar-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        rarSelect.value = btn.dataset.val;
+        document.querySelectorAll('.rar-pill').forEach(b => b.classList.toggle('active', b === btn));
+        rarSelect.dispatchEvent(new Event('change'));
+      });
+    });
+  }
+  bindVisualFilters();
 
   document.querySelectorAll('[data-close]').forEach(b => {
     b.onclick = () => {
