@@ -13,4 +13,6 @@ const razor = {
  ]
 };
 
-window.RAZOR_SEED = razor;
+export const RAZOR_SEED = razor;
+// Puente temporal v4.9.x: app.js aún lee window.RAZOR_SEED. Eliminar en 4.9.3.
+globalThis.RAZOR_SEED = RAZOR_SEED;

@@ -1,0 +1,9 @@
+{
+  "name": "bitacora-genshin",
+  "version": "4.9.3",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"tests/*.test.js\""
+  }
+}
