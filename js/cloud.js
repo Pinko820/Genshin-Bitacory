@@ -23,8 +23,6 @@ function markChanges(chars){
   state.local=current;saveState();schedule();
 }
 export const BitacoraCloud={onLocalSave:chars=>markChanges(chars)};
-// Puente temporal v4.9.x: app.js aún lee window.BitacoraCloud. Eliminar en 4.9.3.
-window.BitacoraCloud=BitacoraCloud;
 function displayUser(){const signed=!!user;$('#cloudSignedOut').hidden=signed;$('#cloudSignedIn').hidden=!signed;$('#cloudUser').textContent=signed?(user.email||'Cuenta Google')+' · '+user.uid:'';}
 function applyRemote(docs){
   const map=new Map(bridge.get().map(c=>[c.id,c]));

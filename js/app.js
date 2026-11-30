@@ -1,18 +1,23 @@
-// v4.9.2 — grafo de módulos explícito. La lógica interna aún lee window.*; esos puentes
-// (RAZOR_SEED, G, GSets, BitacoraCloud) se retiran en 4.9.3. Estos imports fijan el orden de carga.
+// v4.9.3 — app.js es la capa de UI (DOM + localStorage). La lógica pura vive en js/domain/*
+// y se importa aquí; ya no se leen puentes window.* (G, GSets, RAZOR_SEED, BitacoraCloud).
 import { RAZOR_SEED } from '../data/razor.js';
 import { GSets } from './sets.js';
-import { G } from './core.js';
+import { getExportPattern, setExportPattern } from './core.js';
 import { BitacoraCloud } from './cloud.js';
+import {
+  slots, elements, subtypes, mainTypes, esc, n, fmt, uid, clone, defaults, normalize,
+  formatExportFilename, computeSets, setSummaryOf, collectSetNames
+} from './domain/core.js';
+import { derived, cv, safeCv, quality, mainStatText, compareRows, markdown } from './domain/analyzer.js';
+import { filterCharacters, selectionState } from './domain/filters.js';
 
 (function () {
   'use strict';
 
-  const G = window.G,
-    $ = s => document.querySelector(s),
-    E = G.esc,
-    N = G.n,
-    F = G.fmt,
+  const $ = s => document.querySelector(s),
+    E = esc,
+    N = n,
+    F = fmt,
     KEY = 'genshin-bitacora-v2',
     OLD = 'genshin-bitacora-v1',
     HKEY = 'genshin-bitacora-history-v2',
@@ -27,7 +32,7 @@ import { BitacoraCloud } from './cloud.js';
   const CONSTELLATIONS = [0, 1, 2, 3, 4, 5, 6];
   const FRIENDSHIP = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
   const TALENT_LEVELS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
-  const BONUS_TYPES = ['Daño Físico', ...G.elements.map(el => 'Daño ' + el), 'Bono de Curación'];
+  const BONUS_TYPES = ['Daño Físico', ...elements.map(el => 'Daño ' + el), 'Bono de Curación'];
 
   let chars = [],
     active = null,
@@ -79,8 +84,8 @@ import { BitacoraCloud } from './cloud.js';
     const key = String(c.nombre || '').trim().toLowerCase();
     const cached = getCachedImages()[key];
     if (cached) return cached;
-    if (window.BitacoraCloud?.getImageUrl) {
-      const cloudUrl = window.BitacoraCloud.getImageUrl(c.nombre);
+    if (BitacoraCloud?.getImageUrl) {
+      const cloudUrl = BitacoraCloud.getImageUrl(c.nombre);
       if (cloudUrl) return cloudUrl;
     }
     return '';
@@ -96,63 +101,15 @@ import { BitacoraCloud } from './cloud.js';
   /* ---------- Renderizado de Bonos de Set (con fallback seguro) ---------- */
 
   function renderSetBonusesMarkup(c, opts = {}) {
-    const Sets = G.conjuntos || window.GSets;
-    if (Sets?.renderHTML) return Sets.renderHTML(c, opts);
-    if (Sets?.summary) {
-      const estado = c?.conjuntosActivos || Sets.compute?.(c?.artefactos || []);
-      return `<div class="set-bonus-card"><div class="set-bonus-top"><span class="set-bonus-name">${E(Sets.summary(estado))}</span></div></div>`;
-    }
-    return '';
+    return GSets.renderHTML(c, opts);
   }
 
-  /**
-   * Nombres de conjuntos para el autocompletado (<datalist>), sin impedir texto libre.
-   * Fuentes: API de catálogo si existe (list / getAll / all / names / catalog), más los
-   * conjuntos ya usados en la colección y en el borrador actual.
-   */
-  function collectSetNames() {
-    const Sets = G.conjuntos || window.GSets;
-    const found = new Map();
-    const keyOf = s => (typeof Sets?.keyOf === 'function' ? Sets.keyOf(s) : String(s).toLowerCase());
-    const add = raw => {
-      const name = String(raw ?? '').replace(/\s+/g, ' ').trim();
-      if (!name) return;
-      let canonical = name;
-      try {
-        canonical = Sets?.lookup?.(name)?.nombre || name;
-      } catch {}
-      const k = keyOf(canonical);
-      if (k && !found.has(k)) found.set(k, canonical);
-    };
-    const addAny = src => {
-      if (!src) return;
-      if (src instanceof Map) {
-        src.forEach(v => add(typeof v === 'object' ? v?.nombre : v));
-      } else if (Array.isArray(src)) {
-        src.forEach(v => add(typeof v === 'object' ? v?.nombre : v));
-      } else if (typeof src === 'object') {
-        Object.values(src).forEach(v => add(typeof v === 'object' ? v?.nombre : v));
-      }
-    };
-    try {
-      ['list', 'getAll', 'all', 'names'].forEach(fn => {
-        if (typeof Sets?.[fn] === 'function') addAny(Sets[fn]());
-      });
-      if (Sets?.catalog && typeof Sets.catalog !== 'function') addAny(Sets.catalog);
-    } catch {}
-    chars.forEach(c => (c.artefactos || []).forEach(a => add(a?.conjunto)));
-    (editorDraft?.artefactos || []).forEach(a => add(a?.conjunto));
-    return [...found.values()].sort((a, b) => a.localeCompare(b, 'es'));
-  }
+  /** Nombres para el <datalist>; la lógica es pura (js/domain/core.js), aquí solo se aporta el estado. */
+  const setNames = () => collectSetNames(chars, editorDraft);
 
+  /** Patrón explícito o, si está vacío, el guardado en localStorage por el usuario. */
   function resolveExportFilename(pattern, target, ext) {
-    if (typeof G.formatExportFilename === 'function') {
-      return G.formatExportFilename(pattern, target, ext);
-    }
-    const list = Array.isArray(target) ? target : target ? [target] : [];
-    const base = list.length === 1 ? (list[0].nombre || 'Personaje') : 'genshin-bitacora';
-    const fecha = new Date().toISOString().slice(0, 10);
-    return `${base.replace(/[^\w-]+/g, '_')}_${fecha}.${ext}`;
+    return formatExportFilename(String(pattern ?? '').trim() || getExportPattern(), target, ext);
   }
 
   /* ---------- Carga y Guardado Local ---------- */
@@ -165,7 +122,7 @@ import { BitacoraCloud } from './cloud.js';
       sourceKey = raw !== null ? KEY : old !== null ? OLD : null;
       const sourceText = raw !== null ? raw : old;
       try {
-        source = sourceKey ? JSON.parse(sourceText) : [window.RAZOR_SEED].filter(Boolean);
+        source = sourceKey ? JSON.parse(sourceText) : [RAZOR_SEED].filter(Boolean);
       } catch (error) {
         loadFailed = true;
         const backupKey = 'genshin-corrupt-' + Date.now();
@@ -182,7 +139,7 @@ import { BitacoraCloud } from './cloud.js';
       chars = source
         .map(x => {
           try {
-            const norm = G.normalize(x);
+            const norm = normalize(x);
             if (x?.imagen) norm.imagen = String(x.imagen);
             return norm;
           } catch {
@@ -206,18 +163,18 @@ import { BitacoraCloud } from './cloud.js';
         history = {};
         console.warn('Historial inválido', error);
       }
-      if (!chars.length && !loadFailed && !sourceKey && window.RAZOR_SEED) {
-        chars = [G.normalize(window.RAZOR_SEED)];
+      if (!chars.length && !loadFailed && !sourceKey && RAZOR_SEED) {
+        chars = [normalize(RAZOR_SEED)];
       }
     } catch (error) {
       console.warn(error);
-      chars = window.RAZOR_SEED ? [G.normalize(window.RAZOR_SEED)] : [];
+      chars = RAZOR_SEED ? [normalize(RAZOR_SEED)] : [];
     }
     active = chars[0]?.id || null;
   }
 
   function save() {
-    if (window.BitacoraCloud) window.BitacoraCloud.onLocalSave(chars);
+    if (BitacoraCloud) BitacoraCloud.onLocalSave(chars);
     try {
       localStorage.setItem(KEY, JSON.stringify(chars));
       localStorage.setItem(HKEY, JSON.stringify(history));
@@ -241,29 +198,14 @@ import { BitacoraCloud } from './cloud.js';
     );
   }
 
-  function levelOf(c) {
-    return N(String(c.nivel).split('/')[0]);
-  }
-
+  /** Lee los controles de filtro y delega en el dominio. */
   function filtered() {
-    const q = $('#search').value.toLocaleLowerCase(),
-      e = $('#elementFilter').value,
-      r = $('#rarityFilter').value,
-      l = $('#levelFilter').value;
-    return chars.filter(
-      c =>
-        c.nombre.toLocaleLowerCase().includes(q) &&
-        (!e || c.elemento === e) &&
-        (!r || String(c.rareza) === r) &&
-        (!l ||
-          (l === '1'
-            ? levelOf(c) < 40
-            : l === '40'
-            ? levelOf(c) >= 40 && levelOf(c) < 70
-            : l === '70'
-            ? levelOf(c) >= 70 && levelOf(c) < 90
-            : levelOf(c) >= 90))
-    );
+    return filterCharacters(chars, {
+      query: $('#search').value,
+      element: $('#elementFilter').value,
+      rarity: $('#rarityFilter').value,
+      level: $('#levelFilter').value
+    });
   }
 
   function stat(label, value, sub = '') {
@@ -287,9 +229,9 @@ import { BitacoraCloud } from './cloud.js';
         )
         .join('') || '<p class="muted pad">No hay resultados.</p>';
     $('#selectionInfo').textContent = `${selected.size} seleccionados`;
-    $('#allCheck').checked = visible.length > 0 && visible.every(x => selected.has(x.id));
-    $('#allCheck').indeterminate =
-      visible.some(x => selected.has(x.id)) && !$('#allCheck').checked;
+    const sel = selectionState(visible, selected);
+    $('#allCheck').checked = sel.checked;
+    $('#allCheck').indeterminate = sel.indeterminate;
     $('#exportBtn').disabled = !selected.size;
     $('#compareBtn').disabled = selected.size !== 2;
     $('#snapshotBtn').disabled = !c;
@@ -302,7 +244,7 @@ import { BitacoraCloud } from './cloud.js';
     }
 
     const a = c.atributos,
-      d = G.derived(c),
+      d = derived(c),
       w = c.arma || {},
       setsHtml = renderSetBonusesMarkup(c);
 
@@ -337,7 +279,7 @@ import { BitacoraCloud } from './cloud.js';
       `${c.aquelarres.length ? `<div class="section-title">✦ Aquelarre / talentos especiales</div>${c.aquelarres.map(t => `<article class="panel witch"><h3>${E(t.nombre)} · Nv. ${N(t.nivel)}</h3><p>${E(t.descripcion)}</p></article>`).join('')}` : ''}` +
       `<div class="section-title">⬡ Artefactos y bonos de conjunto <span class="hint">CV = 2 × Prob. CRIT + Daño CRIT de substats</span></div>` +
       `${setsHtml ? `<div id="cardSetBonuses" class="set-bonuses-summary">${setsHtml}</div>` : ''}` +
-      `<div class="artifacts">${c.artefactos.map(t => `<article class="panel artifact"><div class="artifact-top"><span>${E(t.ranura)}</span><span>+${N(t.nivel)}</span></div><h3>${E(t.nombre || 'Sin equipar')}</h3><small>${E(t.conjunto || 'Sin conjunto')}</small><p class="mainstat">${E(t.principal.tipo || '—')} +${F(t.principal.valor)}${/%/.test(t.principal.tipo) ? '%' : ''}</p><ul>${t.secundarias.map(s => `<li>${E(s.tipo)} +${F(s.valor)}${/%/.test(s.tipo) ? '%' : ''}</li>`).join('')}</ul><div class="artifact-score">CV ${F(G.cv(t))} · Puntuación ${F(G.quality(t, c.perfil))}</div></article>`).join('')}</div>` +
+      `<div class="artifacts">${c.artefactos.map(t => `<article class="panel artifact"><div class="artifact-top"><span>${E(t.ranura)}</span><span>+${N(t.nivel)}</span></div><h3>${E(t.nombre || 'Sin equipar')}</h3><small>${E(t.conjunto || 'Sin conjunto')}</small><p class="mainstat">${E(t.principal.tipo || '—')} +${F(t.principal.valor)}${/%/.test(t.principal.tipo) ? '%' : ''}</p><ul>${t.secundarias.map(s => `<li>${E(s.tipo)} +${F(s.valor)}${/%/.test(s.tipo) ? '%' : ''}</li>`).join('')}</ul><div class="artifact-score">CV ${F(cv(t))} · Puntuación ${F(quality(t, c.perfil))}</div></article>`).join('')}</div>` +
       `<p class="disclaimer">La puntuación ponderada depende del perfil seleccionado; no representa una nota universal de calidad ni sustituye un cálculo de daño.</p>` +
       `</div>`;
 
@@ -516,26 +458,9 @@ import { BitacoraCloud } from './cloud.js';
         setPath(editorDraft, el.dataset.path, readValue(el));
       });
     editorDraft.artefactos.forEach((a, i) => {
-      a.ranura = G.slots[i];
+      a.ranura = slots[i];
     });
-    const Sets = G.conjuntos || window.GSets;
-    if (Sets?.compute) {
-      editorDraft.conjuntosActivos = Sets.compute(editorDraft.artefactos, G.slots);
-    }
-  }
-
-  function mainStatText(t) {
-    const tipo = t?.principal?.tipo || '';
-    if (!tipo) return 'Sin principal';
-    return `${tipo} +${F(t.principal.valor)}${/%/.test(tipo) ? '%' : ''}`;
-  }
-
-  function safeCv(t) {
-    try {
-      return G.cv(t);
-    } catch {
-      return 0;
-    }
+    editorDraft.conjuntosActivos = computeSets(editorDraft.artefactos);
   }
 
   /** Actualiza en vivo el <summary> de cada acordeón (nivel, estadística principal y CV). */
@@ -553,7 +478,7 @@ import { BitacoraCloud } from './cloud.js';
 
   function renderEditorLiveUI() {
     if (!editorDraft) return;
-    const d = G.derived(editorDraft),
+    const d = derived(editorDraft),
       a = editorDraft.atributos || {},
       w = editorDraft.arma || {},
       nombre = editorDraft.nombre || 'Nuevo personaje',
@@ -609,7 +534,7 @@ import { BitacoraCloud } from './cloud.js';
   }
 
   function artifactSlotMarkup(slot, i, t) {
-    const mainTypes = G.mainTypes.filter(type =>
+    const slotMainTypes = mainTypes.filter(type =>
       slot === 'Flor'
         ? type === 'Vida'
         : slot === 'Pluma'
@@ -644,14 +569,14 @@ import { BitacoraCloud } from './cloud.js';
       `<div class="pill-group" role="group" aria-label="Nivel rápido de ${E(slot)}">${pillButtons(levelPath, QUICK_ARTIFACT_LEVELS, t.nivel)}</div>` +
       `</div></div>` +
       `${field('Conjunto', `artefactos.${i}.conjunto`, t.conjunto, 'text', undefined, 'list="setsDatalist" autocomplete="off" placeholder="Escribe o elige un conjunto"')}` +
-      `${field('Principal · tipo', `artefactos.${i}.principal.tipo`, t.principal.tipo, 'text', mainTypes)}` +
+      `${field('Principal · tipo', `artefactos.${i}.principal.tipo`, t.principal.tipo, 'text', slotMainTypes)}` +
       `${field('Principal · valor', `artefactos.${i}.principal.valor`, t.principal.valor, 'number')}` +
       `${Array.from(
         { length: 4 },
         (_, j) =>
           field(`Sub ${j + 1} · tipo`, `artefactos.${i}.secundarias.${j}.tipo`, t.secundarias[j]?.tipo, 'text', [
             '',
-            ...G.subtypes
+            ...subtypes
           ]) +
           field(
             `Sub ${j + 1} · valor`,
@@ -665,7 +590,7 @@ import { BitacoraCloud } from './cloud.js';
   }
 
   function editor(c) {
-    const d = c ? G.clone(c) : G.defaults();
+    const d = c ? clone(c) : defaults();
     editorDraft = d;
     $('#characterForm').dataset.id = d.id;
     $('#editorTitle').textContent = c ? 'Editar ' + c.nombre : 'Nuevo personaje';
@@ -677,7 +602,7 @@ import { BitacoraCloud } from './cloud.js';
         'Datos generales',
         field('Nombre *', 'nombre', d.nombre) +
           field('Nivel', 'nivel', d.nivel, 'text', ASCENSION_LEVELS) +
-          field('Elemento', 'elemento', d.elemento, 'text', G.elements) +
+          field('Elemento', 'elemento', d.elemento, 'text', elements) +
           field('Rareza', 'rareza', d.rareza, 'number', [4, 5]) +
           field('Perfil de evaluación', 'perfil', d.perfil || 'personalizado', 'text', [
             { value: 'personalizado', label: 'Personalizado' },
@@ -721,7 +646,7 @@ import { BitacoraCloud } from './cloud.js';
           field('ATQ base', 'arma.ataqueBase', d.arma.ataqueBase, 'number') +
           field('Subestadística · tipo', 'arma.subestadistica.tipo', d.arma.subestadistica?.tipo, 'text', [
             '',
-            ...G.subtypes
+            ...subtypes
           ]) +
           field(
             'Subestadística · valor',
@@ -740,10 +665,10 @@ import { BitacoraCloud } from './cloud.js';
 
     // Pestaña 3: Artefactos (mantiene #editorSetBonuses arriba y renderiza los 5 slots en acordeón)
     $('#editorArtifactsList').innerHTML =
-      `<datalist id="setsDatalist">${collectSetNames()
+      `<datalist id="setsDatalist">${setNames()
         .map(n => `<option value="${E(n)}"></option>`)
         .join('')}</datalist>` +
-      `<fieldset><legend>Artefactos equipados</legend>${G.slots
+      `<fieldset><legend>Artefactos equipados</legend>${slots
         .map((slot, i) => artifactSlotMarkup(slot, i, d.artefactos[i]))
         .join('')}</fieldset>`;
 
@@ -793,7 +718,7 @@ import { BitacoraCloud } from './cloud.js';
         renderEditorLiveUI();
 
         const cloudUpload =
-          window.BitacoraCloud?.saveCharacterImage || window.BitacoraCloud?.uploadCharacterImage;
+          BitacoraCloud?.saveCharacterImage || BitacoraCloud?.uploadCharacterImage;
         if (cloudUpload && charName) {
           try {
             if (statusEl) statusEl.textContent = 'Sincronizando con Firebase Storage...';
@@ -898,7 +823,7 @@ import { BitacoraCloud } from './cloud.js';
     e.preventDefault();
     const id = e.currentTarget.dataset.id,
       old = chars.find(x => x.id === id),
-      d = old ? G.clone(old) : G.defaults();
+      d = old ? clone(old) : defaults();
 
     d.id = id;
     d.aquelarres = [];
@@ -910,12 +835,12 @@ import { BitacoraCloud } from './cloud.js';
     d.aquelarres = (d.aquelarres || []).filter(t => t?.nombre);
     d.atributos.bonos = (d.atributos.bonos || []).filter(b => b?.tipo);
     d.artefactos.forEach((a, i) => {
-      a.ranura = G.slots[i];
+      a.ranura = slots[i];
       a.secundarias = (a.secundarias || []).filter(s => s?.tipo).slice(0, 4);
     });
 
     try {
-      const valid = G.normalize(d);
+      const valid = normalize(d);
       if (d.imagen) {
         valid.imagen = d.imagen;
         if (valid.nombre) saveCachedImage(valid.nombre, d.imagen);
@@ -948,22 +873,20 @@ import { BitacoraCloud } from './cloud.js';
       ? JSON.stringify(
           {
             schema: 'genshin-bitacora',
-            version: 3,
+            version: 5,
             exportedAt: new Date().toISOString(),
-            personajes: subset.map(c => ({ ...c, analisis: G.derived(c) }))
+            personajes: subset.map(c => ({ ...c, analisis: derived(c) }))
           },
           null,
           2
         )
-      : subset.map(G.markdown).join('\n\n---\n\n');
+      : subset.map(markdown).join('\n\n---\n\n');
   }
 
   function refreshExportFilename() {
     const subset = chars.filter(c => selected.has(c.id));
     const ext = $('#format').value === 'json' ? 'json' : 'md';
-    const pattern =
-      $('#exportPattern')?.value ||
-      (typeof G.getExportPattern === 'function' ? G.getExportPattern() : '{Personaje}_Nv{Nivel}_{Fecha}');
+    const pattern = $('#exportPattern')?.value || getExportPattern();
     const filename = resolveExportFilename(pattern, subset, ext);
     if ($('#exportFilenamePreview')) $('#exportFilenamePreview').textContent = filename;
     return filename;
@@ -982,9 +905,7 @@ import { BitacoraCloud } from './cloud.js';
 
   $('#exportBtn').onclick = () => {
     $('#format').value = 'json';
-    if ($('#exportPattern') && typeof G.getExportPattern === 'function') {
-      $('#exportPattern').value = G.getExportPattern();
-    }
+    if ($('#exportPattern')) $('#exportPattern').value = getExportPattern();
     $('#exportText').value = exportPayload();
     refreshExportFilename();
     $('#exportDialog').showModal();
@@ -996,7 +917,7 @@ import { BitacoraCloud } from './cloud.js';
   };
 
   $('#exportPattern')?.addEventListener('input', e => {
-    if (typeof G.setExportPattern === 'function') G.setExportPattern(e.target.value);
+    setExportPattern(e.target.value);
     refreshExportFilename();
   });
 
@@ -1006,7 +927,7 @@ import { BitacoraCloud } from './cloud.js';
       if (!input) return;
       const token = chip.dataset.token || '';
       input.value = input.value ? `${input.value}_${token}` : token;
-      if (typeof G.setExportPattern === 'function') G.setExportPattern(input.value);
+      setExportPattern(input.value);
       refreshExportFilename();
     };
   });
@@ -1054,14 +975,14 @@ import { BitacoraCloud } from './cloud.js';
       if (!arr.length) throw Error('No hay personajes en el archivo');
       if (arr.length > 500) throw Error('Máximo 500 personajes por importación');
       const incoming = arr.map(item => {
-          const norm = G.normalize(item);
+          const norm = normalize(item);
           if (item?.imagen) norm.imagen = String(item.imagen);
           return norm;
         }),
         mode = $('#importMode').value;
       let next = mode === 'replace' ? [] : [...chars];
       incoming.forEach(c => {
-        if (mode === 'append') c.id = G.uid();
+        if (mode === 'append') c.id = uid();
         const idx = next.findIndex(x => x.id === c.id);
         if (idx >= 0) next[idx] = c;
         else next.push(c);
@@ -1080,26 +1001,7 @@ import { BitacoraCloud } from './cloud.js';
 
   $('#compareBtn').onclick = () => {
     const [a, b] = chars.filter(c => selected.has(c.id)),
-      da = G.derived(a),
-      db = G.derived(b),
-      Sets = G.conjuntos || window.GSets;
-    const rows = [
-      ['Nivel', a.nivel, b.nivel],
-      ['Elemento', a.elemento, b.elemento],
-      ['Vida', F(da.vida), F(db.vida)],
-      ['ATQ', F(da.ataque), F(db.ataque)],
-      ['DEF', F(da.defensa), F(db.defensa)],
-      ['Maestría', F(a.atributos.maestria), F(b.atributos.maestria)],
-      ['Prob. CRIT', F(a.atributos.probCrit) + '%', F(b.atributos.probCrit) + '%'],
-      ['Daño CRIT', F(a.atributos.danoCrit) + '%', F(b.atributos.danoCrit) + '%'],
-      ['Recarga', F(a.atributos.recarga) + '%', F(b.atributos.recarga) + '%'],
-      ['CV substats', F(da.cv), F(db.cv)],
-      [
-        'Conjuntos',
-        Sets?.summary ? Sets.summary(a.conjuntosActivos || Sets.compute?.(a.artefactos)) : '—',
-        Sets?.summary ? Sets.summary(b.conjuntosActivos || Sets.compute?.(b.artefactos)) : '—'
-      ]
-    ];
+      rows = compareRows(a, b);
     $('#compareBody').innerHTML = `<div class="tablewrap"><table><thead><tr><th>Atributo</th><th>${E(a.nombre)}</th><th>${E(b.nombre)}</th></tr></thead><tbody>${rows.map(r => `<tr>${r.map(v => `<td>${E(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
     $('#compareDialog').showModal();
   };
@@ -1109,7 +1011,7 @@ import { BitacoraCloud } from './cloud.js';
       entries = history[c.id] || [];
     $('#historyBody').innerHTML = `<p>Historial de ${E(c.nombre)}. Hasta 20 versiones anteriores.</p><button id="saveSnapshot" class="primary">Guardar snapshot actual</button><div class="history-list">${entries.map((x, i) => `<div class="history-row"><span>${E(new Date(x.fecha).toLocaleString('es-MX'))}</span><button class="ghost" data-restore="${i}">Restaurar</button></div>`).join('') || '<p class="muted">Sin versiones anteriores.</p>'}</div>`;
     $('#saveSnapshot').onclick = () => {
-      (history[c.id] ??= []).unshift({ fecha: new Date().toISOString(), data: G.clone(c) });
+      (history[c.id] ??= []).unshift({ fecha: new Date().toISOString(), data: clone(c) });
       history[c.id] = history[c.id].slice(0, 20);
       save();
       $('#historyDialog').close();
@@ -1122,9 +1024,9 @@ import { BitacoraCloud } from './cloud.js';
           (b.onclick = () => {
             if (!confirm('¿Restaurar esta versión? Se guardará la actual en el historial.'))
               return;
-            const old = G.clone(c),
+            const old = clone(c),
               rawData = entries[Number(b.dataset.restore)].data,
-              restored = G.normalize(rawData);
+              restored = normalize(rawData);
             if (rawData?.imagen) restored.imagen = rawData.imagen;
             chars = chars.map(x => (x.id === c.id ? restored : x));
             history[c.id].unshift({ fecha: new Date().toISOString(), data: old });
@@ -1139,8 +1041,7 @@ import { BitacoraCloud } from './cloud.js';
   function snapshot() {
     const c = chars.find(x => x.id === active);
     if (!c) return;
-    const d = G.derived(c),
-      Sets = G.conjuntos || window.GSets,
+    const d = derived(c),
       canvas = document.createElement('canvas');
     canvas.width = 1100;
     canvas.height = 820;
@@ -1194,9 +1095,7 @@ import { BitacoraCloud } from './cloud.js';
       72,
       622
     );
-    const setText = Sets?.summary
-      ? Sets.summary(c.conjuntosActivos || Sets.compute?.(c.artefactos))
-      : '';
+    const setText = setSummaryOf(c);
     if (setText) {
       ctx.fillStyle = '#81d8cf';
       ctx.fillText('⬡ Conjuntos: ' + setText.slice(0, 56), 72, 660);
@@ -1208,10 +1107,7 @@ import { BitacoraCloud } from './cloud.js';
         toast('No se pudo generar la imagen');
         return;
       }
-      const pattern =
-        typeof G.getExportPattern === 'function'
-          ? G.getExportPattern()
-          : '{Personaje}_Nv{Nivel}_{Fecha}';
+      const pattern = getExportPattern();
       const url = URL.createObjectURL(blob),
         a = document.createElement('a');
       a.href = url;
@@ -1250,7 +1146,7 @@ import { BitacoraCloud } from './cloud.js';
     $('#' + id).addEventListener(id === 'search' ? 'input' : 'change', render)
   );
 
-  G.elements.forEach(el =>
+  elements.forEach(el =>
     $('#elementFilter').insertAdjacentHTML('beforeend', `<option>${el}</option>`)
   );
 
@@ -1314,10 +1210,10 @@ import { BitacoraCloud } from './cloud.js';
   if (!loadFailed) save();
 
   window.BitacoraBridge = {
-    get: () => G.clone(chars),
+    get: () => clone(chars),
     apply: next => {
       chars = next.map(item => {
-        const norm = G.normalize(item);
+        const norm = normalize(item);
         if (item?.imagen) norm.imagen = String(item.imagen);
         return norm;
       });

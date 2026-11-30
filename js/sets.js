@@ -1,7 +1,7 @@
 /* Bitácora Genshin 4.6 — motor de bonos de conjuntos de artefactos.
  *
  * Módulo puro (sin almacenamiento ni estado global). Módulo ES (importado por core.js); exporta
- * GSets (y, por compatibilidad temporal, window.GSets); core.js lo integra en G.normalize (campo derivado `conjuntosActivos`).
+ * GSets; domain/core.js lo integra en G.normalize (campo derivado `conjuntosActivos`).
  *
  * Reglas:
  *  - Un artefacto cuenta para un conjunto si su campo `conjunto` no está vacío.
@@ -288,5 +288,3 @@ const GSets = (function () {
 })();
 
 export { GSets };
-// Puente temporal v4.9.x: app.js aún lee window.GSets. Eliminar en 4.9.3.
-globalThis.GSets = GSets;
