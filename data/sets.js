@@ -109,5 +109,45 @@ export const SET_CATALOG = [
 			2: 'ATQ +18%.',
 			4: 'El daño infligido por la reacción de Superconductor aumenta en un 80%, y el de la reacción de Superconductor Estelar aumenta en un 40%. Cuando el portador de este conjunto de artefactos ataca a un enemigo afectado por Superconductor o Superconductor Estelar, la Prob. CRIT de dicho ataque aumenta en un 16%.'
 		}
+	},
+	{
+		nombre: 'Cazador Fantasmal',
+		aliases: ['Marechaussee Hunter'],
+		bonos: {
+			2: 'Daño de Ataque Normal y Cargado +15%.',
+			4: 'Cuando la Vida actual aumenta o disminuye, la Prob. CRIT aumenta en un 12% durante 5 s. Este efecto puede acumularse hasta 3 veces.'
+		}
+	},
+	{
+		nombre: 'Bruja Carmesí en Llamas',
+		aliases: ['Crimson Witch of Flames'],
+		bonos: {
+			2: 'Bono de Daño Pyro +15%.',
+			4: 'Aumenta el daño causado por Sobrecarga y Quemadura en un 40%, y el de Vaporización y Derretido en un 15%. El uso de una Habilidad Elemental aumenta los efectos del conjunto de 2 piezas en un 50% durante 10 s. Puede acumularse hasta 3 veces.'
+		}
+	},
+	{
+		nombre: 'Final del Gladiador',
+		aliases: ["Gladiator's Finale"],
+		bonos: {
+			2: 'ATQ +18%.',
+			4: 'Aumenta el daño de Ataque Normal en un 35% si el personaje usa una espada ligera, mandoble o lanza.'
+		}
+	},
+	{
+		nombre: 'Reminiscencia de la Purificación',
+		aliases: ["Shimenawa's Reminiscence"],
+		bonos: {
+			2: 'ATQ +18%.',
+			4: 'Si el personaje tiene 15 pts. de Energía Elemental o más, al lanzar una Habilidad Elemental perderá 15 pts. de Energía y el daño de sus Ataques Normales, Cargados y Descendentes aumentará en un 50% durante 10 s. Este efecto no puede volver a activarse mientras dure.'
+		}
+	},
+	{
+		nombre: 'Emblema del Destino',
+		aliases: ['Emblem of Severed Fate'],
+		bonos: {
+			2: 'Recarga de Energía +20%.',
+			4: 'Aumenta el daño de la Habilidad Definitiva en una cantidad equivalente al 25% de la Recarga de Energía. Se puede obtener un aumento máximo del 75% de esta manera.'
+		}
 	}
 ];
