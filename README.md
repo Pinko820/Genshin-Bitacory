@@ -1,67 +1,206 @@
-# Bitácora Genshin 4.6 — conjuntos de artefactos (parte 1: motor de cálculo)
+# Bitácora Genshin 5.0.0 — arquitectura modular
 
-Aplicación estática compatible con los esquemas de datos v1–v3. No requiere compilación. La edición siempre se aplica primero al estado local; Firebase es un transporte asíncrono opcional.
+Aplicación estática (HTML + módulos ES nativos, sin compilación) para llevar la bitácora de tus personajes de Genshin Impact: atributos, arma, talentos, artefactos con bonos de conjunto, historial de builds, comparador, exportación para IA, captura PNG y sincronización opcional con Firebase.
 
-## Novedades 4.6 (parte 1): bonos de conjuntos de artefactos
+Es **local-first**: toda edición se guarda primero en `localStorage`; Firebase es un transporte asíncrono opcional. Lee los esquemas de datos v1–v5 sin cambios.
 
-- **`js/sets.js` (`window.GSets`)**: motor puro. `GSets.compute(artefactos)` agrupa los 5 artefactos por conjunto (sin distinguir mayúsculas, acentos ni espacios dobles; respeta alias del catálogo) y devuelve el estado de bonos.
-- **Campo derivado `conjuntosActivos`** en cada personaje (se recalcula siempre en `G.normalize`; nunca se confía en el valor entrante):
-  - `tipo`: `cuatro_piezas` (4 o 5 del mismo conjunto), `dos_mas_dos` (dos conjuntos con bono: 2+2, 2+2+1, 3+2), `dos_piezas` (un único bono de 2/3 piezas) o `sin_bono`.
-  - `patron`: reparto de piezas por conjunto, p. ej. `4+1`, `2+2+1`, `5`.
-  - `conjuntos[]`: `nombre`, `piezas`, `ranuras`, `umbrales`, `bonosActivos` (p. ej. `[2,4]`), `activo`, `faltanParaSiguiente`.
-  - `bonosActivos[]`: lista plana `{conjunto, piezas}`; `sueltas[]`: piezas sin bono; `sinConjunto[]`: ranuras sin nombre de conjunto; `equipadas`.
-  - Las descripciones se leen con `GSets.withDescriptions(estado)` y no se guardan en la ficha.
-- **Catálogo extensible**: `GSets.registerSet({nombre, aliases, umbrales, bonos})`. Un conjunto que no esté en el catálogo funciona igual (umbrales 2 y 4). El catálogo inicial solo trae *Caballería Sanguinaria*; amplíalo con datos verificados.
-- **Compatibilidad**: la estructura `artefactos[]` no cambia. Los JSON v1–v4 no traen el campo y se calcula al cargar/importar. La huella de sincronización de `cloud.js` excluye `conjuntosActivos`, por lo que Firestore sigue guardando exactamente el mismo documento que en 4.3–4.5 (sin conflictos falsos y sin interferir con clientes antiguos). Las exportaciones JSON/Markdown sí lo incluyen.
-- La interfaz visual de estos bonos queda para la parte 2.
+## Cómo ejecutarla
 
-## Arquitectura 4.3
+Sirve la carpeta con cualquier servidor estático (los módulos ES no funcionan con `file://`):
 
-- **Local-first:** `js/app.js` normaliza y persiste las ediciones en `localStorage` sin esperar a Firebase. La cola cloud se notifica después del cambio local.
-- **Firestore sin autoridad automática:** las instantáneas remotas actualizan fichas que no tengan operaciones pendientes. Si una escritura detecta que la base remota cambió desde la versión conocida, no sobrescribe ninguna de las dos variantes: crea un conflicto pendiente.
-- **Resolución manual:** botón `Conflictos` para comparar la edición local con la remota y elegir cuál conservar. No se aplica una decisión hasta crear un punto de restauración en `localStorage` (`genshin-restore-*`). La pantalla permite conservar local o nube; las eliminaciones también se representan.
-- **Imágenes híbridas:** `window.BitacoraImages.get(nombre)` consulta primero las imágenes personalizadas en caché local y después resuelve el catálogo automático público. `save(nombre, file)` almacena la imagen como Data URL local y, si hay sesión y Storage configurado, la sube a `users/{uid}/images/{nombre}` en Firebase Storage.
-- **Compatibilidad:** se conserva la clave local `genshin-bitacora-v2`, la lectura del legado v1, `G.normalize`, el formato de exportación/importación previo y los IDs existentes. Las nuevas claves de imágenes, cola, conflictos y respaldos son aditivas.
+```bash
+npx serve .            # o: python3 -m http.server 8080
+npm test               # pruebas unitarias con node --test (Node 20+)
+```
+
+`index.html` carga un único script: `js/main.js`.
+
+## Mapa de carpetas
+
+```
+index.html                 Estructura de la página y diálogos
+css/                       tokens.css · base.css · layout.css · components/{sidebar,hero,modals}.css
+data/
+  razor.js                 Personaje semilla (primer arranque)
+  sets.js                  Catálogo de conjuntos de artefactos
+js/
+  main.js                  Orquestador: carga datos, monta la UI, suscribe vistas, arranca la nube
+  version.js               Versión visible (cabecera de la captura PNG)
+  sets.js                  Motor puro de bonos de conjunto (GSets)
+  domain/                  PURO: sin DOM, sin almacenamiento
+    core.js                normalize, defaults, formato, nombres de archivo, conjuntos
+    analyzer.js            CV, puntuación, stats derivadas, comparador, Markdown
+    filters.js             filtros de la lista y estado de «Seleccionar visibles»
+  state/                   PURO: sin DOM, sin almacenamiento
+    store.js               estado único: getState / setState / subscribe + selectores
+    actions.js             única vía para cambiar el estado
+  services/                Efectos externos, SIN DOM (devuelven datos, Promesas o eventos)
+    storage.js             localStorage: colección, historial, preferencias
+    exporter.js            exportar para IA (JSON/MD), importar JSON, respaldo, captura PNG
+    images.js              caché local de imágenes, lectura de archivos
+    cloud.js               Firebase Auth + Firestore + Storage, cola, conflictos
+    firebase-config.js     configuración Web pública de Firebase
+  ui/                      Lo único que toca el DOM
+    dom.js                 utilidades compartidas: $, toast, download, avatar, iconos
+    sidebar.js             lista/cuadrícula, filtros, selección, botones exportar/comparar
+    characterView.js       ficha Hero, stats, Build Analyzer, arma, artefactos, PNG
+    editorModal.js         formulario por pestañas + vista previa en vivo
+    compareModal.js        comparador de 2 personajes
+    exportModal.js         diálogo «Exportar para IA»
+    importModal.js         diálogo «Importar JSON»
+    historyModal.js        historial de builds (snapshot / restaurar)
+    cloudPanel.js          sesión, sincronización, conflictos, gestor de imágenes
+tests/                     node --test: dominio, conjuntos, filtros, servicios, store, UI
+firestore.rules · storage.rules
+```
+
+## Diagrama de la arquitectura
+
+```mermaid
+flowchart TD
+    HTML[index.html] --> MAIN[js/main.js<br/>orquestador]
+
+    subgraph UI["js/ui/ (DOM)"]
+        SB[sidebar.js]
+        CV[characterView.js]
+        ED[editorModal.js]
+        CM[compareModal.js]
+        MOD[export / import / history<br/>Modal.js]
+        CP[cloudPanel.js]
+    end
+
+    subgraph STATE["js/state/ (puro)"]
+        ACT[actions.js]
+        STORE[(store.js<br/>estado único)]
+    end
+
+    subgraph SERVICES["js/services/ (sin DOM)"]
+        STG[storage.js]
+        EXP[exporter.js]
+        IMG[images.js]
+        CLD[cloud.js]
+    end
+
+    subgraph DOMAIN["js/domain/ + sets.js (puro)"]
+        CORE[core.js]
+        ANA[analyzer.js]
+        FIL[filters.js]
+    end
+
+    MAIN -->|mount| UI
+    MAIN -->|subscribe| STORE
+    UI -->|evento delegado| ACT
+    ACT -->|setState| STORE
+    STORE -->|render state| UI
+    STORE -->|characters, history| STG
+    ACT -->|onLocalChange| CLD
+    CLD -->|applyRemoteCharacters| ACT
+    CLD -. eventos status / user / conflicts .-> CP
+    UI --> EXP
+    UI --> IMG
+    STATE --> DOMAIN
+    SERVICES --> DOMAIN
+    CLD <--> FB[(Firebase)]
+    STG <--> LS[(localStorage)]
+```
+
+Versión en texto:
+
+```
+            ┌────────────── js/main.js (orquestador) ──────────────┐
+            │ mount()                         subscribe(view, KEYS)│
+            ▼                                                      ▼
+   ┌──────────────────┐  evento DOM   ┌──────────────┐ setState ┌──────────────┐
+   │ js/ui/*  (DOM)   │ ────────────► │ actions.js   │ ───────► │ store.js     │
+   │ sidebar          │               └──────┬───────┘          │ estado único │
+   │ characterView    │ ◄────────────────────┼───────────────── │              │
+   │ editorModal …    │   render(state)      │ onLocalChange    └──────┬───────┘
+   └────────┬─────────┘                      ▼                         │ characters,
+            │ datos puros              ┌──────────────┐                │ history…
+            ▼                          │ cloud.js     │                ▼
+   ┌──────────────────┐                │ (Firebase)   │         ┌──────────────┐
+   │ exporter.js      │                └──────┬───────┘         │ storage.js   │
+   │ images.js        │   applyRemoteCharacters (sin reenviar)  │ localStorage │
+   └──────────────────┘                       ▲                 └──────────────┘
+            todos usan js/domain/* (puro) ────┘
+```
+
+### Reglas de dependencia
+
+| Capa | Puede importar | No puede |
+|------|----------------|----------|
+| `domain/`, `sets.js` | solo `domain/` y `data/` | DOM, `localStorage`, `window` |
+| `state/` | `domain/` | DOM, `localStorage` (lo comprueba `tests/ui.test.js`) |
+| `services/` | `domain/`, `data/` | DOM (lo comprueba `tests/services.test.js`) |
+| `ui/` | todo lo anterior | handlers `elemento.onclick = …` (se usa delegación) |
+| `main.js` | todo | — |
+
+## Flujo de datos
+
+**Seleccionar un personaje**
+
+1. Clic en una fila de la lista. El único listener de `<aside class="sidebar">` (delegación) encuentra `[data-open]`.
+2. `sidebar.js` llama a `actions.selectCharacter(id)`.
+3. La acción hace `store.setState({ activeId: id })`.
+4. El store compara claves: solo cambió `activeId`, así que avisa a quienes la escuchan: `sidebar.render` (resalta la fila) y `characterView.render` (pinta la ficha). `cloudPanel` no se repinta.
+5. Un suscriptor de persistencia guarda `activeId` en `localStorage` (`bitacora_ui_state_v1`), por eso al recargar se abre el mismo personaje.
+
+**Aplicar un filtro**
+
+1. Clic en la píldora 🔥 → `actions.toggleElementFilter('Pyro')` (un segundo clic la quita).
+2. `setState({ filters: { ...filters, element: 'Pyro' } })`.
+3. `sidebar.render` recalcula la lista con el selector `selectVisible(state)` (que usa `domain/filters.js`) y marca la píldora activa leyendo el store. Los controles reflejan el estado: nunca al revés.
+
+**Editar y guardar**
+
+`editorModal` mantiene un borrador efímero (no va al store) para la vista previa en vivo. Al guardar valida con `normalize` y llama a `actions.saveCharacter(valid)`. Esa acción mueve la versión anterior al historial, actualiza `characters` y `activeId` y avisa a `onLocalChange`. Los suscriptores guardan en `localStorage` y la cola de `cloud.js` sube el cambio.
+
+**Cambios que llegan de Firebase**
+
+`cloud.js` llama al puente `apply` = `actions.applyRemoteCharacters(next)`. Actualiza el store (y por tanto la UI y `localStorage`) **sin** avisar a `onLocalChange`, para no reenviar a Firestore lo que acaba de llegar de Firestore.
 
 ## Configurar Firebase
 
-1. Registra una aplicación Web en Firebase y copia `apiKey`, `authDomain`, `projectId` y `appId` en `js/firebase-config.js`.
+1. Registra una aplicación Web en Firebase y copia `apiKey`, `authDomain`, `projectId` y `appId` en `js/services/firebase-config.js`.
 2. Habilita Google y Email/Password en Authentication.
 3. Crea Firestore y publica `firestore.rules`.
-4. Crea Firebase Storage y publica estas reglas (ajusta si tu política requiere restricciones adicionales):
+4. Crea Firebase Storage y publica `storage.rules` (imágenes en `users/{uid}/images/{nombre}`).
+5. Agrega el dominio de GitHub Pages a los dominios autorizados de Firebase Authentication.
 
-```rules
-rules_version = '2';
-service firebase.storage {
-  match /b/{bucket}/o {
-    match /users/{uid}/images/{fileName} {
-      allow read, write: if request.auth != null && request.auth.uid == uid;
-    }
-  }
-}
-```
+Sin configuración, o si Firebase no carga, la app funciona en modo local.
 
-5. En Storage publica `storage.rules` (incluido).\n6. Agrega el dominio de GitHub Pages a los dominios autorizados de Firebase Authentication.
+## Sincronización y conflictos
 
-## Uso y recuperación
+- La cola de la nube guarda una huella por ficha (`genshin-cloud-v4-<uid>`). La huella excluye `conjuntosActivos` (campo derivado), así que es compatible con lo que guardaron las versiones 4.3–4.9.
+- Si una escritura detecta que la nube cambió desde la versión conocida, no sobrescribe nada: crea un conflicto. En **⚠ Conflictos** eliges «Conservar local» o «Conservar nube»; antes de aplicar se escribe un punto de restauración `genshin-restore-<ts>`.
+- **Sincronizar ahora** reintenta la cola; **Descargar respaldo JSON** exporta toda la colección.
 
-- La colección local permanece editable aunque Firebase esté desconectado, lento o no configurado.
-- `Sincronizar ahora` reintenta la cola pendiente.
-- Revisa cada conflicto en la pantalla dedicada y decide explícitamente qué versión conservar. Antes de cada decisión se escribe un respaldo integral local; si no se puede escribir, la decisión se cancela.
-- Exporta JSON periódicamente y conserva copias externas. Los puntos de restauración automáticos se guardan en el navegador y no sustituyen un respaldo externo.
-- Las imágenes personalizadas se guardan localmente; con sesión Firebase activa también se suben a Storage. La ruta cloud es por usuario. El catálogo automático usa URLs públicas de recursos de personajes y puede requerir ajustar el resolver si cambia el proveedor.
+## Claves de `localStorage`
 
-## Estructura
+| Clave | Contenido |
+|-------|-----------|
+| `genshin-bitacora-v2` (lee también `-v1`) | colección |
+| `genshin-bitacora-history-v2` | historial de builds |
+| `genshin-bitacora-images-v1` | caché de imágenes |
+| `genshin-cloud-v4-<uid>` | cola y huellas de la nube |
+| `bitacora_ui_state_v1` | personaje activo y selección (nuevo en 4.9.5) |
+| `bitacora_list_view`, `genshin-theme`, `bitacora_export_pattern_v46` | preferencias |
+| `genshin-corrupt-*`, `genshin-invalid-*`, `genshin-restore-*` | copias de seguridad automáticas |
 
-- `index.html`: aplicación y diálogos de conflictos e imágenes.
-- `js/sets.js`: motor de bonos de conjuntos (4.6).
-- `js/core.js`: normalización y cálculo compatible.
-- `js/app.js`: interfaz y persistencia local-first.
-- `js/cloud.js`: autenticación, sincronización Firestore, conflictos manuales, respaldos e imágenes/Storage.
-- `js/firebase-config.js`: configuración pública Web.
-- `firestore.rules`: aislamiento de documentos por UID.
-- `data/razor.js`: datos iniciales heredados.
+## Bonos de conjuntos de artefactos
+
+`js/sets.js` (`GSets`) agrupa las 5 piezas por conjunto (sin distinguir mayúsculas, acentos ni espacios; respeta alias) y calcula el campo derivado `conjuntosActivos` (`tipo`, `patron`, `conjuntos[]`, `bonosActivos[]`, `sueltas[]`, `sinConjunto[]`). Se recalcula siempre en `normalize`. Amplía el catálogo con `GSets.registerSet({ nombre, aliases, umbrales, bonos })` o en `data/sets.js`.
+
+## Historial de la refactorización
+
+| Versión | Cambio |
+|---------|--------|
+| 4.9.1–4.9.3 | CSS por componentes; lógica pura a `js/domain/`; sin puentes `window.*`; pruebas con `node --test`. |
+| 4.9.4 | `firebase-config.js` y `cloud.js` pasan a `js/services/`. Nuevo `exporter.js` (JSON/IA, importación, respaldo, PNG) e `images.js`. Ningún servicio toca el DOM. |
+| 4.9.5 | `js/state/store.js` (estado único) y `actions.js`. Se acaban las variables globales sueltas. Se recuerdan el personaje activo y la selección al recargar. |
+| 4.9.6 | `app.js` se reparte en `js/ui/*` con delegación de eventos; `js/main.js` orquesta. |
+| 5.0.0 | Se eliminan `js/app.js`, la fachada `js/core.js` (`G`), `css/styles.css` (no se cargaba), los `<select>` ocultos de compatibilidad, el puente `globalThis.RAZOR_SEED` y la API global `window.BitacoraImages`. `index.html` carga `js/main.js`. |
 
 ## Límites
 
-La integración real de Firebase requiere credenciales de proyecto y reglas desplegadas. Las imágenes del catálogo automático dependen de un servicio público externo; las imágenes personalizadas se conservan en caché local y Storage. El historial de builds permanece local, como en versiones anteriores. `localStorage` tiene límites de cuota; para imágenes grandes, Storage es la copia remota y conviene mantener imágenes optimizadas.
+La integración real de Firebase requiere credenciales y reglas desplegadas. `localStorage` tiene cuota limitada; con imágenes grandes, Storage es la copia remota y conviene optimizarlas. Los puntos de restauración automáticos viven en el navegador: exporta JSON periódicamente.

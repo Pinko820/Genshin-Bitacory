@@ -1,0 +1,76 @@
+/* Bitácora Genshin 5.0.0 — diálogo «Exportar para IA» (JSON / Markdown + patrón de nombre).
+ * El texto y el nombre de archivo los genera js/services/exporter.js; aquí solo se pinta,
+ * se copia al portapapeles y se descarga.
+ */
+import { selectSelected } from '../state/store.js';
+import {
+  buildAIExport, extensionFor, getExportPattern, setExportPattern, resolveExportFilename
+} from '../services/exporter.js';
+import { $, toast, download } from './dom.js';
+
+let getState;
+
+const selected = () => selectSelected(getState());
+const payload = () => buildAIExport(selected(), $('#format').value);
+
+function refreshFilename() {
+  const filename = resolveExportFilename(
+    $('#exportPattern').value || getExportPattern(),
+    selected(),
+    extensionFor($('#format').value)
+  );
+  $('#exportFilenamePreview').textContent = filename;
+  return filename;
+}
+
+function refresh() {
+  $('#exportText').value = payload();
+  refreshFilename();
+}
+
+export function open() {
+  $('#format').value = 'json';
+  $('#exportPattern').value = getExportPattern();
+  refresh();
+  $('#exportDialog').showModal();
+}
+
+export function mount({ store }) {
+  getState = store.getState;
+  const dialog = $('#exportDialog');
+
+  dialog.addEventListener('change', e => {
+    if (e.target.id === 'format') refresh();
+  });
+
+  dialog.addEventListener('input', e => {
+    if (e.target.id !== 'exportPattern') return;
+    setExportPattern(e.target.value);
+    refreshFilename();
+  });
+
+  dialog.addEventListener('click', async e => {
+    const chip = e.target.closest('.token-chip');
+    if (chip) {
+      const input = $('#exportPattern');
+      const token = chip.dataset.token || '';
+      input.value = input.value ? `${input.value}_${token}` : token;
+      setExportPattern(input.value);
+      refreshFilename();
+      return;
+    }
+    if (e.target.closest('#downloadBtn')) {
+      download(payload(), refreshFilename(), 'text/plain');
+      return;
+    }
+    if (e.target.closest('#copyBtn')) {
+      try {
+        await navigator.clipboard.writeText($('#exportText').value);
+        toast('Copiado al portapapeles');
+      } catch {
+        $('#exportText').select();
+        toast(document.execCommand('copy') ? 'Copiado' : 'Selecciona y copia el texto manualmente');
+      }
+    }
+  });
+}

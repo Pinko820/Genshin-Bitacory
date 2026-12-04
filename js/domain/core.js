@@ -207,6 +207,17 @@ export function normalize(input) {
 	return d;
 }
 
+/**
+ * Igual que `normalize`, pero conserva el campo opcional `imagen` (URL o Data URL), que el
+ * esquema sincronizado no incluye. Se usa al cargar, importar, restaurar historial y aplicar
+ * cambios remotos (antes estaba duplicado en cuatro sitios de app.js).
+ */
+export function normalizeWithImage(input) {
+	const norm = normalize(input);
+	if (input?.imagen) norm.imagen = String(input.imagen);
+	return norm;
+}
+
 /* ---------- Stats totales ---------- */
 
 /** Vida, ATQ y DEF totales (base + extra). */
