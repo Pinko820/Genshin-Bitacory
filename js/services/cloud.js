@@ -4,10 +4,11 @@
  *  - recibe datos (personajes) a través de un `bridge` { get(), apply(next) } que le pasa la UI;
  *  - devuelve Promesas en las acciones (login, resolver conflicto, subir imagen…);
  *  - avisa de los cambios con eventos: on('status' | 'feedback' | 'user' | 'conflicts', fn).
- * La UI se suscribe a esos eventos y decide cómo pintarlos.
  *
- * El editor local nunca depende de Firebase: si no hay configuración o la red falla,
- * la colección sigue funcionando solo con localStorage.
+ * Estructura en Firestore (users/{uid}/characters/{slug_shortId}):
+ *  - Nivel raíz: elemento, id, nivel, nombre, perfil, rareza, build, updatedAt
+ *  - Sub-objeto `build`: amistad, aquelarres, arma, artefactos, atributos, constelacion, notas, etc.
+ *  - Retrocompatible: lee documentos antiguos `{ data: {...} }` con ID UUID y los migra sin pérdida.
  */
 import { normalize } from '../domain/core.js';
 import { firebaseConfig } from './firebase-config.js';
@@ -15,9 +16,10 @@ import { readImageMap, putStoredImage, fileToDataUrl } from './images.js';
 
 const FIREBASE_SDK = 'https://www.gstatic.com/firebasejs/11.10.0';
 
-/** Huella estable de una ficha. Excluye `conjuntosActivos` (campo derivado, se recalcula al
- * normalizar): así las huellas guardadas por versiones ≤4.5 siguen coincidiendo y no se generan
- * conflictos falsos ni subidas masivas. */
+/** Campos principales que van en la raíz del documento de Firestore (ordenados A-Z en consola). */
+const ROOT_KEYS = new Set(['id', 'nombre', 'elemento', 'rareza', 'nivel', 'perfil']);
+
+/** Huella estable de una ficha. Excluye `conjuntosActivos` (campo derivado). */
 export function canonical(x) {
   const { conjuntosActivos, ...src } = normalize(x);
   return JSON.stringify(src);
@@ -25,6 +27,56 @@ export function canonical(x) {
 
 export function isConfigured(config = firebaseConfig) {
   return Boolean(config?.apiKey && config.apiKey !== 'REEMPLAZAR' && config.projectId !== 'REEMPLAZAR');
+}
+
+/** Genera un ID de documento legible: `<nombre-slug>_<6-chars-uuid>` (ej. `aino_091966`). */
+export function buildDocId(character) {
+  const slug = (character?.nombre || 'personaje')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '') || 'personaje';
+
+  const shortId = String(character?.id || '')
+    .replace(/[^a-zA-Z0-9]/g, '')
+    .slice(0, 6)
+    .toLowerCase();
+
+  return shortId ? `${slug}_${shortId}` : slug;
+}
+
+/** Convierte una ficha normalizada al formato limpio de Firestore (campos clave arriba + `build`). */
+function toFirestoreDoc(character, serverTimestamp) {
+  const { conjuntosActivos, ...clean } = normalize(character);
+  const root = { updatedAt: serverTimestamp };
+  const build = {};
+
+  for (const [key, val] of Object.entries(clean)) {
+    if (ROOT_KEYS.has(key)) root[key] = val;
+    else build[key] = val;
+  }
+
+  root.build = build;
+  return root;
+}
+
+/** Lee un documento de Firestore soportando tanto el formato nuevo limpio como el antiguo `{ data }`. */
+function fromFirestoreDoc(rawDoc, fallbackDocId) {
+  if (!rawDoc || typeof rawDoc !== 'object') return null;
+
+  // Formato antiguo (≤ v5.0 inicial): todo venía envuelto dentro de `doc.data`
+  if (rawDoc.data && typeof rawDoc.data === 'object' && !rawDoc.nombre) {
+    return normalize({ id: fallbackDocId, ...rawDoc.data });
+  }
+
+  // Formato nuevo limpio: campos principales en la raíz + detalles técnicos en `build`
+  const { build, updatedAt, ...rootFields } = rawDoc;
+  return normalize({
+    id: fallbackDocId,
+    ...(build && typeof build === 'object' ? build : {}),
+    ...rootFields
+  });
 }
 
 const storeKey = uid => `genshin-cloud-v4-${uid}`;
@@ -73,31 +125,80 @@ export function createCloudService({ config = firebaseConfig } = {}) {
   function markChanges(chars) {
     if (!state || !user) return;
     const current = Object.fromEntries(chars.map(c => [c.id, canonical(c)]));
-    for (const [id, json] of Object.entries(current))
-      if (state.local[id] !== json)
-        state.pending[id] = { kind: 'upsert', value: JSON.parse(json), base: state.known[id] ?? null };
-    for (const id of Object.keys(state.local))
-      if (!(id in current)) state.pending[id] = { kind: 'delete', base: state.known[id] ?? null };
+
+    for (const [id, json] of Object.entries(current)) {
+      if (state.local[id] !== json) {
+        state.pending[id] = {
+          kind: 'upsert',
+          value: JSON.parse(json),
+          base: state.known[id] ?? null
+        };
+      }
+    }
+
+    for (const id of Object.keys(state.local)) {
+      if (!(id in current)) {
+        state.pending[id] = {
+          kind: 'delete',
+          base: state.known[id] ?? null
+        };
+      }
+    }
+
     state.local = current;
     saveState();
     schedule();
   }
 
-  function applyRemote(docs) {
+  function applyRemote(snapDocs) {
     const map = new Map(bridge.get().map(c => [c.id, c]));
+    // Mapea el UUID interno (`char.id`) -> documento remoto `{ docId, raw, char, isLegacy }`
+    const remoteByCharId = new Map();
+
+    for (const d of snapDocs) {
+      const raw = d.data();
+      const parsed = fromFirestoreDoc(raw, d.id);
+      if (!parsed?.id) continue;
+
+      const expectedDocId = buildDocId(parsed);
+      const isLegacy = d.id !== expectedDocId || Boolean(raw?.data && !raw?.nombre);
+
+      // Si coexisten en Firestore el doc viejo y el nuevo durante una migración, prioriza el nuevo
+      const prev = remoteByCharId.get(parsed.id);
+      if (!prev || (prev.isLegacy && !isLegacy)) {
+        remoteByCharId.set(parsed.id, { docId: d.id, raw, char: parsed, isLegacy });
+      }
+    }
+
     // Documentos eliminados remotamente se quitan solo si estaban sincronizados y no hay edición local pendiente.
-    for (const id of Object.keys(state.known))
-      if (!docs.has(id) && !state.pending[id]) {
+    for (const id of Object.keys(state.known)) {
+      if (!remoteByCharId.has(id) && !state.pending[id]) {
         map.delete(id);
         delete state.known[id];
+        delete state.docIds[id];
       }
-    for (const [id, doc] of docs) {
-      if (state.pending[id]) continue;
-      const remoteJSON = canonical(doc.data);
-      if (state.known[id] !== remoteJSON || !map.has(id)) map.set(id, JSON.parse(remoteJSON));
-      state.known[id] = remoteJSON;
     }
-    // Actualiza huellas locales después de aplicar remoto; pendientes conservan su huella anterior.
+
+    for (const [id, remoteEntry] of remoteByCharId) {
+      state.docIds[id] = remoteEntry.docId;
+      if (state.pending[id]) continue;
+
+      const remoteJSON = canonical(remoteEntry.char);
+      if (state.known[id] !== remoteJSON || !map.has(id)) {
+        map.set(id, JSON.parse(remoteJSON));
+      }
+      state.known[id] = remoteJSON;
+
+      // Si el documento remoto aún usa el ID UUID o formato viejo `{ data }`, agenda migración limpia
+      if (remoteEntry.isLegacy) {
+        state.pending[id] = {
+          kind: 'upsert',
+          value: JSON.parse(remoteJSON),
+          base: remoteJSON
+        };
+      }
+    }
+
     const arr = [...map.values()];
     bridge.apply(arr);
     state.local = Object.fromEntries(arr.map(c => [c.id, canonical(c)]));
@@ -123,22 +224,23 @@ export function createCloudService({ config = firebaseConfig } = {}) {
       status('Modo local');
       return;
     }
-    state = readJSON(storeKey(u.uid)) || { local: {}, known: {}, pending: {}, conflicts: {} };
+
+    state = readJSON(storeKey(u.uid)) || { local: {}, known: {}, pending: {}, conflicts: {}, docIds: {} };
     state.local ||= {};
     state.known ||= {};
     state.pending ||= {};
     state.conflicts ||= {};
-    // Primer inicio en cada PC: las fichas locales son candidatas a fusión, no a reemplazo.
+    state.docIds ||= {};
+
     markChanges(bridge.get());
     status('Conectando…');
+
     const col = api.collection(db, 'users', u.uid, 'characters');
     stopListener = api.onSnapshot(
       col,
       snap => {
-        const docs = new Map(snap.docs.map(d => [d.id, d.data()]));
-        // La primera descarga ocurre antes de subir cualquier cambio local.
         remoteLoaded = true;
-        applyRemote(docs);
+        applyRemote(snap.docs);
         status(navigator.onLine ? 'Conectado · sincronización activa' : 'Sin conexión · datos locales');
         schedule();
       },
@@ -148,6 +250,7 @@ export function createCloudService({ config = firebaseConfig } = {}) {
         feedback(err.message);
       }
     );
+
     const imageCol = api.collection(db, 'users', u.uid, 'images');
     stopImageListener = api.onSnapshot(
       imageCol,
@@ -157,7 +260,13 @@ export function createCloudService({ config = firebaseConfig } = {}) {
           if (readImageMap()[meta.name]?.custom) continue;
           try {
             const url = await storageApi.getDownloadURL(storageApi.ref(storageDb, meta.path));
-            putStoredImage(meta.name, { name: meta.name, data: url, storagePath: meta.path, custom: true, updatedAt: meta.updatedAt });
+            putStoredImage(meta.name, {
+              name: meta.name,
+              data: url,
+              storagePath: meta.path,
+              custom: true,
+              updatedAt: meta.updatedAt
+            });
           } catch (e) {
             console.warn('No se pudo recuperar imagen', e);
           }
@@ -165,7 +274,8 @@ export function createCloudService({ config = firebaseConfig } = {}) {
       },
       err => console.warn('Sincronización de metadatos de imágenes', err)
     );
-    // Reanuda subidas locales que se hicieron antes de iniciar sesión.
+
+    // Reanuda subidas locales pendientes
     for (const [name, item] of Object.entries(readImageMap())) {
       if (!item?.custom || item.storagePath || !item.data?.startsWith('data:')) continue;
       try {
@@ -190,30 +300,61 @@ export function createCloudService({ config = firebaseConfig } = {}) {
     }
     if (!user || !state || !remoteLoaded || !navigator.onLine) return;
     busy = true;
+
     try {
       const session = user.uid;
       for (const [id, entry] of Object.entries({ ...state.pending })) {
         if (!user || user.uid !== session) break;
-        const ref = api.doc(db, 'users', session, 'characters', id);
+
+        const targetDocId =
+          entry.kind === 'upsert'
+            ? buildDocId(entry.value)
+            : state.docIds[id] || id;
+
+        const prevDocId = state.docIds[id];
+        const targetRef = api.doc(db, 'users', session, 'characters', targetDocId);
+        const legacyRef = prevDocId && prevDocId !== targetDocId
+          ? api.doc(db, 'users', session, 'characters', prevDocId)
+          : null;
+
         let conflict = null,
           applied = false,
           remoteValue = null;
+
         await api.runTransaction(db, async tx => {
-          const snap = await tx.get(ref);
-          const exists = snap.exists();
-          const remote = exists ? canonical(snap.data().data) : null;
+          const targetSnap = await tx.get(targetRef);
+          const legacySnap = legacyRef ? await tx.get(legacyRef) : null;
+
+          // Toma el estado remoto vigente (nuevo doc si existe, si no el documento antiguo)
+          const activeSnap = targetSnap.exists()
+            ? targetSnap
+            : legacySnap?.exists()
+              ? legacySnap
+              : null;
+
+          const remote = activeSnap
+            ? canonical(fromFirestoreDoc(activeSnap.data(), activeSnap.id))
+            : null;
           remoteValue = remote;
+
           if (remote !== entry.base && !(entry.kind === 'upsert' && remote === canonical(entry.value))) {
             conflict = true;
             return;
           }
+
           if (entry.kind === 'delete') {
-            if (exists) tx.delete(ref);
-          } else tx.set(ref, { data: entry.value, updatedAt: api.serverTimestamp() });
+            if (targetSnap.exists()) tx.delete(targetRef);
+            if (legacySnap?.exists()) tx.delete(legacyRef);
+          } else {
+            tx.set(targetRef, toFirestoreDoc(entry.value, api.serverTimestamp()));
+            // Si venía de un ID antiguo (UUID o nombre anterior), elimina el documento viejo en la misma transacción
+            if (legacySnap?.exists()) tx.delete(legacyRef);
+          }
           applied = true;
         });
-        // Si hubo edición mientras se ejecutaba la transacción, no borrar la nueva operación.
+
         if (state.pending[id] !== entry) continue;
+
         if (conflict) {
           state.conflicts[id] = {
             id,
@@ -228,8 +369,13 @@ export function createCloudService({ config = firebaseConfig } = {}) {
           emit('conflicts', getConflicts());
         } else if (applied) {
           delete state.pending[id];
-          if (entry.kind === 'delete') delete state.known[id];
-          else state.known[id] = canonical(entry.value);
+          if (entry.kind === 'delete') {
+            delete state.known[id];
+            delete state.docIds[id];
+          } else {
+            state.known[id] = canonical(entry.value);
+            state.docIds[id] = targetDocId;
+          }
         }
         saveState();
       }
@@ -256,7 +402,7 @@ export function createCloudService({ config = firebaseConfig } = {}) {
   function resolveConflict(id, choice) {
     const c = state?.conflicts?.[id];
     if (!c) return { ok: false, message: '' };
-    // Punto de restauración obligatorio antes de mutar cualquier versión.
+
     const backup = {
       schema: 'genshin-bitacora-backup',
       version: 43,
@@ -270,6 +416,7 @@ export function createCloudService({ config = firebaseConfig } = {}) {
     } catch {
       return { ok: false, message: 'No se pudo crear el respaldo. No se aplicó la resolución.' };
     }
+
     const all = bridge.get().filter(x => x.id !== id);
     if (choice === 'local' && c.local) {
       all.push(c.local);
@@ -282,6 +429,7 @@ export function createCloudService({ config = firebaseConfig } = {}) {
     } else if (choice === 'remote' && !c.remote) {
       delete state.pending[id];
     }
+
     delete state.conflicts[id];
     bridge.apply(all);
     state.local = Object.fromEntries(all.map(x => [x.id, canonical(x)]));
@@ -302,10 +450,6 @@ export function createCloudService({ config = firebaseConfig } = {}) {
     return path;
   }
 
-  /**
-   * Guarda una imagen personalizada en local y, si hay sesión, la sube a Storage.
-   * Devuelve { data, uploaded }.
-   */
   async function saveImage(name, file) {
     if (!file || !file.type?.startsWith('image/')) throw new Error('Selecciona un archivo de imagen válido.');
     const data = await fileToDataUrl(file);
@@ -346,13 +490,11 @@ export function createCloudService({ config = firebaseConfig } = {}) {
 
   /* ---------- Ciclo de vida ---------- */
 
-  /** Fuerza comparar la colección actual y reintentar la cola. */
   function syncNow() {
     if (bridge) markChanges(bridge.get());
     schedule();
   }
 
-  /** La UI avisa de cambios de conectividad (eventos online/offline del navegador). */
   function setOnline(online) {
     if (!user) return;
     if (online) {
@@ -361,10 +503,6 @@ export function createCloudService({ config = firebaseConfig } = {}) {
     } else status('Sin conexión · datos locales');
   }
 
-  /**
-   * Arranca el servicio. `bridgeImpl` = { get(): Personaje[], apply(next: Personaje[]) }.
-   * Nunca rechaza: los errores se informan con los eventos status/feedback.
-   */
   async function init(bridgeImpl) {
     bridge = bridgeImpl;
     if (!bridge) return;
