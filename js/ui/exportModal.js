@@ -29,7 +29,7 @@ function refresh() {
 }
 
 export function open() {
-  $('#format').value = 'json';
+  $('#format').value = 'md';
   $('#exportPattern').value = getExportPattern();
   refresh();
   $('#exportDialog').showModal();

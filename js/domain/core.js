@@ -188,10 +188,25 @@ export function normalize(input) {
 	d.talentos = {
 		normal: n(dt.normal ?? 1), elemental: n(dt.elemental ?? 1), definitiva: n(dt.definitiva ?? 1)
 	};
-	d.aquelarres = Array.isArray(x.aquelarres)
-		? x.aquelarres.filter(t => t && typeof t === 'object' && t.nombre)
-			.map(t => ({ nombre: String(t.nombre).slice(0, 120), nivel: n(t.nivel), descripcion: String(t.descripcion || '') }))
-		: x.aquelarre?.nombre ? [{ nombre: String(x.aquelarre.nombre), nivel: n(x.aquelarre.nivel), descripcion: String(x.aquelarre.descripcion || '') }] : [];
+	const inferPassiveType = (name, rawType) => {
+		if (rawType === 'aquelarre' || rawType === 'talento') return rawType;
+		return /rito|taumaturg|bruja|aquelarre/i.test(String(name || '')) ? 'aquelarre' : 'talento';
+	};
+
+	const rawPassives = Array.isArray(x.aquelarres)
+		? x.aquelarres
+		: x.aquelarre?.nombre
+		? [x.aquelarre]
+		: [];
+
+	d.aquelarres = rawPassives
+		.filter(t => t && typeof t === 'object' && t.nombre)
+		.map(t => ({
+			tipo: inferPassiveType(t.nombre, t.tipo),
+			nombre: String(t.nombre).slice(0, 120),
+			nivel: n(t.nivel || 1),
+			descripcion: String(t.descripcion || '')
+		}));
 	d.artefactos = slots.map(slot => {
 		const a = (Array.isArray(x.artefactos) ? x.artefactos : []).find(t => t?.ranura === slot) || {};
 		return {

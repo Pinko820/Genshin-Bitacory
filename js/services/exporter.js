@@ -66,7 +66,7 @@ export const extensionFor = format => (format === 'json' ? 'json' : 'md');
 export function buildBackup(characters, now = new Date()) {
   return {
     payload: JSON.stringify(
-      { schema: 'genshin-bitacora', version: 4, exportedAt: now.toISOString(), personajes: characters },
+      { schema: 'genshin-bitacora', version: 5, exportedAt: now.toISOString(), personajes: characters },
       null,
       2
     ),

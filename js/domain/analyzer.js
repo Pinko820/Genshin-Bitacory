@@ -108,39 +108,60 @@ export function markdown(c) {
 	const d = derived(c),
 		a = c.atributos || {},
 		estado = setsStateOf(c);
-	return `# ${c.nombre} · ${c.elemento} · ${c.rareza}★
 
-- Nivel: ${c.nivel} · C${c.constelacion} · Amistad ${c.amistad}
-- Vida: ${fmt(d.vida)} (${fmt(a.vida?.base)} + ${fmt(a.vida?.extra)})
-- ATQ: ${fmt(d.ataque)} (${fmt(a.ataque?.base)} + ${fmt(a.ataque?.extra)})
-- DEF: ${fmt(d.defensa)} (${fmt(a.defensa?.base)} + ${fmt(a.defensa?.extra)})
-- Maestría: ${fmt(a.maestria)} · Prob. CRIT: ${fmt(a.probCrit)}% · Daño CRIT: ${fmt(a.danoCrit)}% · Recarga: ${fmt(a.recarga)}%
-- Bonos: ${(a.bonos || []).map(b => b.tipo + ' ' + b.valor + '%').join(', ') || '—'}
-- CV de subestadísticas: ${fmt(d.cv)} (no incluye estadísticas principales)
+	const passives = c.aquelarres || [];
+	const aquelarres = passives.filter(
+		t => (t.tipo || (/rito|taumaturg|bruja|aquelarre/i.test(t.nombre) ? 'aquelarre' : 'talento')) === 'aquelarre'
+	);
+	const especiales = passives.filter(t => !aquelarres.includes(t));
 
-## Arma
-${c.arma?.nombre || '—'} · Nv. ${c.arma?.nivel || '—'} · R${c.arma?.refinamiento || 1} · ATQ base ${c.arma?.ataqueBase || 0} · ${c.arma?.subestadistica?.tipo || '—'} ${c.arma?.subestadistica?.valor || 0}
+	const formatPassiveList = list =>
+		list.map(t => `- ${t.nombre} (Nv. ${t.nivel || 1}): ${t.descripcion}`).join('\n');
 
-## Talentos
-Normal ${c.talentos?.normal || 0} · Elemental ${c.talentos?.elemental || 0} · Definitiva ${c.talentos?.definitiva || 0}
+	const passiveSections = [
+		aquelarres.length ? `## Aquelarre\n${formatPassiveList(aquelarres)}` : '',
+		especiales.length ? `## Talentos especiales\n${formatPassiveList(especiales)}` : ''
+	]
+		.filter(Boolean)
+		.join('\n\n');
 
-## Aquelarre / talentos especiales
-${(c.aquelarres || []).map(t => `- ${t.nombre} (Nv. ${t.nivel}): ${t.descripcion}`).join('\n') || 'Ninguno'}
+	const weaponSubTipo = c.arma?.subestadistica?.tipo || '—';
+	const weaponSubVal = c.arma?.subestadistica?.valor || 0;
+	const weaponSubPct = /%/.test(weaponSubTipo) ? '%' : '';
 
-## Conjuntos de artefactos
-${GSets.summary(estado)}
-${GSets.withDescriptions(estado).map(b => `- ${b.conjunto} (${b.piezas} piezas)${b.descripcion ? ': ' + b.descripcion : ''}`).join('\n')}
+	const formatStatVal = (tipo, valor) => {
+		const val = valor ?? 0;
+		const needsPct = /%|bono de da[ñn]o/i.test(tipo || '') && !/%/.test(String(val));
+		return `${val}${needsPct ? '%' : ''}`;
+	};
 
-## Artefactos
-${(c.artefactos || [])
-	.map(
-		t => `### ${t.ranura} · ${t.nombre || 'Sin equipar'} (+${t.nivel})
+	const parts = [
+		`# ${c.nombre} · ${c.elemento} · ${c.rareza}★`,
+		`- Nivel: ${c.nivel} · C${c.constelacion} · Amistad ${c.amistad}\n` +
+			`- Vida: ${fmt(d.vida)} (${fmt(a.vida?.base)} + ${fmt(a.vida?.extra)})\n` +
+			`- ATQ: ${fmt(d.ataque)} (${fmt(a.ataque?.base)} + ${fmt(a.ataque?.extra)})\n` +
+			`- DEF: ${fmt(d.defensa)} (${fmt(a.defensa?.base)} + ${fmt(a.defensa?.extra)})\n` +
+			`- Maestría: ${fmt(a.maestria)} · Prob. CRIT: ${fmt(a.probCrit)}% · Daño CRIT: ${fmt(a.danoCrit)}% · Recarga: ${fmt(a.recarga)}%\n` +
+			`- Bonos: ${(a.bonos || []).map(b => b.tipo + ' ' + b.valor + '%').join(', ') || '—'}\n` +
+			`- CV de subestadísticas: ${fmt(d.cv)} (no incluye estadísticas principales)`,
+		`## Arma\n${c.arma?.nombre || '—'} · Nv. ${c.arma?.nivel || '—'} · R${c.arma?.refinamiento || 1} · ATQ base ${c.arma?.ataqueBase || 0} · ${weaponSubTipo} ${weaponSubVal}${weaponSubPct}`,
+		`## Talentos\nNormal ${c.talentos?.normal || 0} · Elemental ${c.talentos?.elemental || 0} · Definitiva ${c.talentos?.definitiva || 0}`,
+		passiveSections,
+		`## Conjuntos de artefactos\n${GSets.summary(estado)}\n${GSets.withDescriptions(estado)
+			.map(b => `- ${b.conjunto} (${b.piezas} piezas)${b.descripcion ? ': ' + b.descripcion : ''}`)
+			.join('\n')}`,
+		`## Artefactos\n${(c.artefactos || [])
+			.map(
+				t => `### ${t.ranura} · ${t.nombre || 'Sin equipar'} (+${t.nivel})
 - Conjunto: ${t.conjunto || '—'}
-- Principal: ${t.principal?.tipo || '—'} ${t.principal?.valor || 0}
+- Principal: ${t.principal?.tipo || '—'} ${formatStatVal(t.principal?.tipo, t.principal?.valor)}
 - Substats: ${(t.secundarias || [])
-	.map(s => `${s.tipo} +${s.valor}`)
-	.join(' · ') || '—'}
+					.map(s => `${s.tipo} +${s.valor}${/%/.test(s.tipo) ? '%' : ''}`)
+					.join(' · ') || '—'}
 - CV substats: ${fmt(cv(t))}`
-	)
-	.join('\n\n')}`;
+			)
+			.join('\n\n')}`
+	].filter(Boolean);
+
+	return parts.join('\n\n');
 }
