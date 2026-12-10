@@ -4,7 +4,7 @@
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width,initial-scale=1">
 	<meta name="theme-color" content="#111329">
-	<title>Bitácora Genshin 5.0.2</title>
+	<title>Bitácora Genshin</title>
 	<link rel="stylesheet" href="css/tokens.css">
 	<link rel="stylesheet" href="css/base.css">
 	<link rel="stylesheet" href="css/components/sidebar.css">
@@ -18,7 +18,7 @@
 		<span class="sigil">✦</span>
 		<div>
 		  <strong>BITÁCORA <em>GENSHIN</em></strong>
-		  <small>ARCHIVO DE PERSONAJES · V5.0.2</small>
+		  <small>ARCHIVO DE PERSONAJES · <span id="appVersion"></span></small>
 		</div>
 	  </div>
 	  <div class="topactions">
@@ -87,7 +87,7 @@
   <div id="list" class="char-list"></div>
 
   <div class="aside-footer">
-    <button id="exportBtn" class="primary full">⇩ Exportar para IA</button>
+    <button id="exportBtn" class="primary full">⇩ Exportar</button>
     <button id="compareBtn" class="ghost full">⚖ Comparar seleccionados (2)</button>
   </div>
 </aside>
@@ -162,15 +162,20 @@
 	<!-- Diálogo de Exportación con patrón de nombre configurable -->
 	<dialog id="exportDialog" class="small-dialog">
 	  <div class="modal-head">
-		<h2>Exportar para IA</h2>
+		<h2>Exportar</h2>
 		<button type="button" class="x" data-close="exportDialog" aria-label="Cerrar">✕</button>
 	  </div>
 	  <div class="modal-body">
 		<label>Formato
 		  <select id="format">
+			<option value="good">GOOD (Genshin Optimizer)</option>
 			<option value="json">JSON estructurado</option>
 			<option value="md">Markdown · Ficha de estado</option>
 		  </select>
+		</label>
+
+		<label id="exportIncludeImageLabel" class="checkbox-label">
+		  <input type="checkbox" id="exportIncludeImage"> Incluir imágenes (URL / Base64)
 		</label>
 
 		<div class="export-naming-box">

@@ -126,8 +126,13 @@ function findByPath(path) {
 /* ----- Filas dinámicas (talentos de aquelarre y bonos) ----- */
 
 function witchFields(t, i) {
+  const tipo = t.tipo || (/rito|taumaturg|bruja|aquelarre/i.test(t.nombre || '') ? 'aquelarre' : 'talento');
   return (
     `<div class="witch-edit"><div class="fields">` +
+    `${field('Tipo', `aquelarres.${i}.tipo`, tipo, 'text', [
+      { value: 'talento', label: 'Talento especial' },
+      { value: 'aquelarre', label: 'Aquelarre' }
+    ])}` +
     `${field('Nombre', `aquelarres.${i}.nombre`, t.nombre)}` +
     `${field('Nivel', `aquelarres.${i}.nivel`, t.nivel, 'number')}` +
     `${field('Descripción', `aquelarres.${i}.descripcion`, t.descripcion, 'textarea')}` +
@@ -407,7 +412,7 @@ export function open(c) {
         pillField('Habilidad elemental', 'talentos.elemental', TALENT_LEVELS, d.talentos.elemental) +
         pillField('Definitiva', 'talentos.definitiva', TALENT_LEVELS, d.talentos.definitiva)
     ) +
-    `<fieldset><legend>Talentos de Aquelarre <button type="button" id="addWitch" class="ghost">＋ Añadir</button></legend><div id="witchFields">${d.aquelarres.map((t, i) => witchFields(t, i)).join('')}</div></fieldset>`;
+    `<fieldset><legend>Aquelarre / talentos especiales <button type="button" id="addWitch" class="ghost">＋ Añadir</button></legend><div id="witchFields">${d.aquelarres.map((t, i) => witchFields(t, i)).join('')}</div></fieldset>`;
 
   // Pestaña 3: Artefactos (mantiene #editorSetBonuses arriba y renderiza los 5 slots en acordeón)
   $('#editorArtifactsList').innerHTML =
@@ -559,7 +564,7 @@ export function mount({ store, onOpenImageManager }) {
     }
     if (t.closest('#addWitch')) {
       const box = $('#witchFields');
-      box.insertAdjacentHTML('beforeend', witchFields({ nombre: '', nivel: 1, descripcion: '' }, box.children.length));
+      box.insertAdjacentHTML('beforeend', witchFields({ tipo: 'talento', nombre: '', nivel: 1, descripcion: '' }, box.children.length));
       return scheduleEditorLiveUpdate();
     }
     if (t.closest('#addBonus')) {
