@@ -4,7 +4,7 @@
  */
 import { selectSelected } from '../state/store.js';
 import {
-  buildAIExport, extensionFor, getExportPattern, setExportPattern, resolveExportFilename
+  buildAIExport, extensionFor, getExportPattern, setExportPattern, resolveExportFilename, GOODExportError
 } from '../services/exporter.js';
 import { $, toast, download } from './dom.js';
 
@@ -13,7 +13,15 @@ let getState;
 const selected = () => selectSelected(getState());
 const includeImages = () => $('#exportIncludeImage').checked;
 
-const payload = () => buildAIExport(selected(), $('#format').value, new Date(), { includeImages: includeImages() });
+const payload = () => {
+  try {
+    return buildAIExport(selected(), $('#format').value, new Date(), { includeImages: includeImages() });
+  } catch (error) {
+    if (!(error instanceof GOODExportError)) throw error;
+    toast(error.message);
+    return '';
+  }
+};
 
 function refreshFilename() {
   const filename = resolveExportFilename(
@@ -76,10 +84,12 @@ export function mount({ store }) {
       return;
     }
     if (e.target.closest('#downloadBtn')) {
-      download(payload(), refreshFilename(), 'text/plain');
+      const text = payload();
+      if (text) download(text, refreshFilename(), 'text/plain');
       return;
     }
     if (e.target.closest('#copyBtn')) {
+      if (!$('#exportText').value) return;
       try {
         await navigator.clipboard.writeText($('#exportText').value);
         toast('Copiado al portapapeles');
