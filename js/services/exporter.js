@@ -12,8 +12,9 @@
  */
 import { derived, markdown } from '../domain/analyzer.js';
 import {
-  DEFAULT_EXPORT_PATTERN, formatExportFilename, normalizeWithImage, uid, fmt, setSummaryOf
+  DEFAULT_EXPORT_PATTERN, formatExportFilename, normalizeWithImage, uid, fmt, n, setSummaryOf
 } from '../domain/core.js';
+import { SET_CATALOG } from '../../data/sets.js';
 
 /* ---------- Patrón de nombre de archivo ---------- */
 
@@ -42,15 +43,155 @@ export function resolveExportFilename(pattern, target, ext) {
 
 /* ---------- Exportar para IA ---------- */
 
-/** Texto listo para pegar en una IA: JSON con análisis derivado o fichas Markdown. */
-export function buildAIExport(characters, format = 'json', now = new Date()) {
+const GOOD_SLOTS = {
+  Flor: 'flower',
+  Pluma: 'plume',
+  Reloj: 'sands',
+  Cáliz: 'goblet',
+  Tiara: 'circlet'
+};
+
+const GOOD_STATS = {
+  'Vida': 'hp',
+  'Vida %': 'hp_',
+  'ATQ': 'atk',
+  'ATQ %': 'atk_',
+  'DEF': 'def',
+  'DEF %': 'def_',
+  'Maestría Elemental': 'eleMas',
+  'Recarga de Energía %': 'enerRech_',
+  'Prob. CRIT %': 'critRate_',
+  'Daño CRIT %': 'critDMG_',
+  'Bono de Curación %': 'heal_',
+  'Bono de Daño Físico': 'physical_dmg_',
+  'Bono de Daño Pyro': 'pyro_dmg_',
+  'Bono de Daño Hydro': 'hydro_dmg_',
+  'Bono de Daño Electro': 'electro_dmg_',
+  'Bono de Daño Cryo': 'cryo_dmg_',
+  'Bono de Daño Anemo': 'anemo_dmg_',
+  'Bono de Daño Geo': 'geo_dmg_',
+  'Bono de Daño Dendro': 'dendro_dmg_'
+};
+
+const GOOD_ASCENSION_BY_MAX_LEVEL = { 20: 0, 40: 1, 50: 2, 60: 3, 70: 4, 80: 5, 90: 6 };
+const normalizedName = name => String(name ?? '')
+  .normalize('NFD')
+  .replace(/[\u0300-\u036f]/g, '')
+  .toLowerCase()
+  .replace(/[^a-z0-9]+/g, ' ')
+  .trim();
+
+const GOOD_SET_NAMES = new Map(SET_CATALOG.flatMap(set =>
+  [set.nombre, ...(set.aliases || [])].map(name => [normalizedName(name), set.aliases?.[0] || set.nombre])
+));
+
+function goodLevel(value) {
+  return n(String(value ?? '').split('/')[0]);
+}
+
+function goodAscension(value) {
+  const parts = String(value ?? '').split('/');
+  const maxLevel = n(parts[1] ?? parts[0]);
+  return GOOD_ASCENSION_BY_MAX_LEVEL[maxLevel] ?? 0;
+}
+
+function goodStatKey(type) {
+  return GOOD_STATS[String(type ?? '').trim()] || '';
+}
+
+function goodSetKey(name) {
+  const clean = String(name ?? '').trim();
+  return GOOD_SET_NAMES.get(normalizedName(clean)) || (clean || 'Unidentified');
+}
+
+function buildGOODExport(characters, options = {}) {
+  const output = {
+    format: 'GOOD',
+    dbVersion: 26,
+    source: 'Genshin-Bitacory',
+    version: 3,
+    characters: [],
+    weapons: [],
+    artifacts: [],
+    generatedBuildList: {},
+    optConfigs: {},
+    buildTcs: {},
+    charMetas: {},
+    builds: {},
+    teamchars: {},
+    teams: {},
+    dbMeta: {}
+  };
+
+  characters.forEach(character => {
+    const characterKey = String(character.nombre ?? '').trim();
+    if (!characterKey) return;
+
+    const charObj = {
+      key: characterKey,
+      level: goodLevel(character.nivel),
+      ascension: goodAscension(character.nivel),
+      talent: {
+        auto: n(character.talentos?.normal),
+        skill: n(character.talentos?.elemental),
+        burst: n(character.talentos?.definitiva)
+      },
+      constellation: n(character.constelacion),
+      id: character.id
+    };
+
+    if (options?.includeImages && character.imagen) {
+      charObj.imagen = character.imagen;
+    }
+
+    output.characters.push(charObj);
+
+    const weapon = character.arma;
+    if (weapon?.nombre) {
+      output.weapons.push({
+        key: String(weapon.nombre).trim(),
+        level: goodLevel(weapon.nivel),
+        ascension: goodAscension(weapon.nivel),
+        refinement: n(weapon.refinamiento) || 1,
+        location: characterKey
+      });
+    }
+
+    (Array.isArray(character.artefactos) ? character.artefactos : []).forEach(artifact => {
+      const mainStatKey = goodStatKey(artifact?.principal?.tipo);
+      if (!artifact || !mainStatKey) return;
+
+      output.artifacts.push({
+        setKey: goodSetKey(artifact.conjunto),
+        rarity: n(artifact.rareza) || 5,
+        level: n(artifact.nivel),
+        slotKey: GOOD_SLOTS[artifact.ranura],
+        mainStatKey,
+        substats: (Array.isArray(artifact.secundarias) ? artifact.secundarias : [])
+          .map(stat => ({ key: goodStatKey(stat?.tipo), value: n(stat?.valor) }))
+          .filter(stat => stat.key),
+        location: characterKey
+      });
+    });
+  });
+
+  return JSON.stringify(output, null, 2);
+}
+
+/** Texto listo para pegar en una IA: JSON con análisis derivado, ficha Markdown o JSON GOOD. */
+export function buildAIExport(characters, format = 'json', now = new Date(), options = {}) {
+  if (format === 'good') return buildGOODExport(characters, options);
   if (format === 'json') {
     return JSON.stringify(
       {
         schema: 'genshin-bitacora',
         version: 5,
         exportedAt: now.toISOString(),
-        personajes: characters.map(c => ({ ...c, analisis: derived(c) }))
+        personajes: characters.map(c => {
+          const obj = { ...c, analisis: derived(c) };
+          if (!options?.includeImages) delete obj.imagen;
+          return obj;
+        })
       },
       null,
       2
@@ -59,7 +200,7 @@ export function buildAIExport(characters, format = 'json', now = new Date()) {
   return characters.map(markdown).join('\n\n---\n\n');
 }
 
-export const extensionFor = format => (format === 'json' ? 'json' : 'md');
+export const extensionFor = format => (format === 'json' || format === 'good' ? 'json' : 'md');
 
 /* ---------- Respaldo ---------- */
 

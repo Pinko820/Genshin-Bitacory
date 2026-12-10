@@ -11,7 +11,9 @@ import { $, toast, download } from './dom.js';
 let getState;
 
 const selected = () => selectSelected(getState());
-const payload = () => buildAIExport(selected(), $('#format').value);
+const includeImages = () => $('#exportIncludeImage').checked;
+
+const payload = () => buildAIExport(selected(), $('#format').value, new Date(), { includeImages: includeImages() });
 
 function refreshFilename() {
   const filename = resolveExportFilename(
@@ -38,6 +40,20 @@ export function open() {
 export function mount({ store }) {
   getState = store.getState;
   const dialog = $('#exportDialog');
+
+  // Control de visibilidad del checkbox según el formato
+  const formatSelect = $('#format');
+  const includeImageLabel = $('#exportIncludeImageLabel');
+  const updateCheckboxVisibility = () => {
+    if (formatSelect.value === 'json') {
+      includeImageLabel.style.display = 'block';
+    } else {
+      includeImageLabel.style.display = 'none';
+      $('#exportIncludeImage').checked = false;
+    }
+  };
+  formatSelect.addEventListener('change', updateCheckboxVisibility);
+  updateCheckboxVisibility(); // Estado inicial
 
   dialog.addEventListener('change', e => {
     if (e.target.id === 'format') refresh();

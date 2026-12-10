@@ -1,6 +1,6 @@
-# Bitácora Genshin 5.0.0 — arquitectura modular
+# Bitácora Genshin 5.5.0 — arquitectura modular
 
-Aplicación estática (HTML + módulos ES nativos, sin compilación) para llevar la bitácora de tus personajes de Genshin Impact: atributos, arma, talentos, artefactos con bonos de conjunto, historial de builds, comparador, exportación para IA, captura PNG y sincronización opcional con Firebase.
+Aplicación estática (HTML + módulos ES nativos, sin compilación) para llevar la bitácora de tus personajes de Genshin Impact: atributos, arma, talentos, artefactos con bonos de conjunto, historial de builds, comparador, exportación multi-formato (GOOD / JSON con opción de imágenes / Markdown para IA), captura PNG y sincronización opcional con Firebase.
 
 Es **local-first**: toda edición se guarda primero en `localStorage`; Firebase es un transporte asíncrono opcional. Lee los esquemas de datos v1–v5 sin cambios.
 
@@ -36,7 +36,7 @@ js/
     actions.js             única vía para cambiar el estado
   services/                Efectos externos, SIN DOM (devuelven datos, Promesas o eventos)
     storage.js             localStorage: colección, historial, preferencias
-    exporter.js            exportar para IA (JSON/MD), importar JSON, respaldo, captura PNG
+    exporter.js            exportación multi-formato (GOOD, JSON configurable, Markdown), importación, respaldo, captura PNG
     images.js              caché local de imágenes, lectura de archivos
     cloud.js               Firebase Auth + Firestore + Storage, cola, conflictos
     firebase-config.js     configuración Web pública de Firebase
@@ -46,7 +46,7 @@ js/
     characterView.js       ficha Hero, stats, Build Analyzer, arma, artefactos, PNG
     editorModal.js         formulario por pestañas + vista previa en vivo
     compareModal.js        comparador de 2 personajes
-    exportModal.js         diálogo «Exportar para IA»
+    exportModal.js         diálogo «Exportar» (GOOD / JSON con opción de imágenes / Markdown)
     importModal.js         diálogo «Importar JSON»
     historyModal.js        historial de builds (snapshot / restaurar)
     cloudPanel.js          sesión, sincronización, conflictos, gestor de imágenes
@@ -200,6 +200,7 @@ Sin configuración, o si Firebase no carga, la app funciona en modo local.
 | 4.9.5 | `js/state/store.js` (estado único) y `actions.js`. Se acaban las variables globales sueltas. Se recuerdan el personaje activo y la selección al recargar. |
 | 4.9.6 | `app.js` se reparte en `js/ui/*` con delegación de eventos; `js/main.js` orquesta. |
 | 5.0.0 | Se eliminan `js/app.js`, la fachada `js/core.js` (`G`), `css/styles.css` (no se cargaba), los `<select>` ocultos de compatibilidad, el puente `globalThis.RAZOR_SEED` y la API global `window.BitacoraImages`. `index.html` carga `js/main.js`. |
+| 5.5.0 | Soporte para exportación en formato estándar GOOD (Genshin Open Object Data) compatible con herramientas como Genshin Optimizer. Botón y diálogo unificados bajo «Exportar». Nueva opción para incluir u omitir imágenes en la exportación JSON (omisión por defecto, para ahorrar tokens al compartir con modelos de IA). |
 
 ## Límites
 

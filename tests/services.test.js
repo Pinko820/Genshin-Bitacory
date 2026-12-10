@@ -12,7 +12,7 @@ globalThis.localStorage = {
 	setItem: (k, v) => mem.set(k, String(v)),
 	removeItem: k => mem.delete(k)
 };
-const { buildAIExport, parseImport, buildBackup, getExportPattern, setExportPattern, resolveExportFilename, renderSnapshotPNG } =
+const { buildAIExport, extensionFor, parseImport, buildBackup, getExportPattern, setExportPattern, resolveExportFilename, renderSnapshotPNG } =
 	await import('../js/services/exporter.js');
 const images = await import('../js/services/images.js');
 
@@ -37,6 +37,78 @@ test('buildAIExport genera JSON v5 con análisis y Markdown', () => {
 	const md = buildAIExport([razor(), razor()], 'md');
 	assert.match(md, /Razor/);
 	assert.match(md, /\n\n---\n\n/);
+});
+
+test('buildAIExport genera un JSON compatible con GOOD', () => {
+	const character = razor();
+	character.arma = { nombre: 'Espada de prueba', nivel: '80/80', refinamiento: 3 };
+	character.artefactos[0] = {
+		ranura: 'Flor',
+		nombre: 'Flor de prueba',
+		nivel: 20,
+		conjunto: 'Final del Gladiador',
+		principal: { tipo: 'Vida', valor: '4,780' },
+		secundarias: [
+			{ tipo: 'Prob. CRIT %', valor: '3.9%' },
+			{ tipo: 'ATQ %', valor: '5.8' }
+		]
+	};
+
+	const json = JSON.parse(buildAIExport([character], 'good'));
+	assert.equal(json.format, 'GOOD');
+	assert.equal(json.dbVersion, 26);
+	assert.equal(json.source, 'Genshin-Bitacory');
+	assert.equal(json.version, 3);
+	assert.deepEqual(json.characters[0], {
+		key: 'Razor',
+		level: 90,
+		ascension: 6,
+		talent: { auto: 1, skill: 1, burst: 1 },
+		constellation: 0,
+		id: 'r1'
+	});
+	assert.deepEqual(json.weapons[0], {
+		key: 'Espada de prueba',
+		level: 80,
+		ascension: 5,
+		refinement: 3,
+		location: 'Razor'
+	});
+	assert.deepEqual(json.artifacts[0], {
+		setKey: "Gladiator's Finale",
+		rarity: 5,
+		level: 20,
+		slotKey: 'flower',
+		mainStatKey: 'hp',
+		substats: [
+			{ key: 'critRate_', value: 3.9 },
+			{ key: 'atk_', value: 5.8 }
+		],
+		location: 'Razor'
+	});
+	for (const key of ['generatedBuildList', 'optConfigs', 'buildTcs', 'charMetas', 'builds', 'teamchars', 'teams', 'dbMeta'])
+		assert.deepEqual(json[key], {});
+	assert.equal(extensionFor('good'), 'json');
+});
+
+test('buildAIExport incluye o omite imagen según la opción', () => {
+	const character = { nombre: 'Test', elemento: 'Pyro', rareza: 5, nivel: '90/90', imagen: 'data:image/png;base64,abc123' };
+	const jsonDefault = buildAIExport([character], 'json');
+	const parsedDefault = JSON.parse(jsonDefault);
+	assert.ok(!('imagen' in parsedDefault.personajes[0]), 'imagen debe omitirse por defecto');
+	const jsonWithImage = buildAIExport([character], 'json', new Date(), { includeImages: true });
+	const parsedWithImage = JSON.parse(jsonWithImage);
+	assert.equal(parsedWithImage.personajes[0].imagen, 'data:image/png;base64,abc123', 'imagen debe incluirse cuando la opción lo indica');
+});
+
+test('buildAIExport para GOOD incluye o omite imagen según la opción', () => {
+	const character = { nombre: 'Test', elemento: 'Pyro', rareza: 5, nivel: '90/90', imagen: 'data:image/png;base64,abc123' };
+	const goodDefault = buildAIExport([character], 'good');
+	const parsedGoodDefault = JSON.parse(goodDefault);
+	assert.ok(!('imagen' in parsedGoodDefault.characters[0]), 'imagen debe omitirse por defecto en GOOD');
+	const goodWithImage = buildAIExport([character], 'good', new Date(), { includeImages: true });
+	const parsedGoodWithImage = JSON.parse(goodWithImage);
+	assert.equal(parsedGoodWithImage.characters[0].imagen, 'data:image/png;base64,abc123', 'imagen debe incluirse en GOOD cuando la opción lo indica');
 });
 
 test('parseImport valida, fusiona, añade y reemplaza', () => {

@@ -20,6 +20,7 @@ import {
   loadCollection, saveCollection, loadViewMode, saveViewMode, loadUiState, saveUiState, loadTheme, saveTheme
 } from './services/storage.js';
 import { $, toast } from './ui/dom.js';
+import { APP_VERSION } from './version.js';
 import * as sidebar from './ui/sidebar.js';
 import * as characterView from './ui/characterView.js';
 import * as editorModal from './ui/editorModal.js';
@@ -30,6 +31,11 @@ import * as historyModal from './ui/historyModal.js';
 import * as cloudPanel from './ui/cloudPanel.js';
 
 const THEMES = ['hoyolab', 'enkanomiya', 'fontaine', 'natlan'];
+
+/* Versión única (package.json / js/version.js): se inyecta en el título y la cabecera. */
+document.title = `Bitácora Genshin ${APP_VERSION}`;
+const versionBadge = $('#appVersion');
+if (versionBadge) versionBadge.textContent = `V${APP_VERSION}`;
 
 /* ---------- 1. Datos ---------- */
 
