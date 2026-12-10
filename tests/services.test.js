@@ -41,7 +41,7 @@ test('buildAIExport genera JSON v5 con análisis y Markdown', () => {
 
 test('buildAIExport genera un JSON compatible con GOOD', () => {
 	const character = razor();
-	character.arma = { nombre: 'Espada de prueba', nivel: '80/80', refinamiento: 3 };
+	character.arma = { nombre: 'Arco de Favonius', nivel: '80/80', refinamiento: 3 };
 	character.artefactos[0] = {
 		ranura: 'Flor',
 		nombre: 'Flor de prueba',
@@ -52,6 +52,14 @@ test('buildAIExport genera un JSON compatible con GOOD', () => {
 			{ tipo: 'Prob. CRIT %', valor: '3.9%' },
 			{ tipo: 'ATQ %', valor: '5.8' }
 		]
+	};
+	character.artefactos[1] = {
+		ranura: 'Pluma',
+		nombre: 'Pluma de prueba',
+		nivel: 20,
+		conjunto: 'Bruja Carmesí en Llamas',
+		principal: { tipo: 'ATQ', valor: 311 },
+		secundarias: []
 	};
 
 	const json = JSON.parse(buildAIExport([character], 'good'));
@@ -68,14 +76,14 @@ test('buildAIExport genera un JSON compatible con GOOD', () => {
 		id: 'r1'
 	});
 	assert.deepEqual(json.weapons[0], {
-		key: 'Espada de prueba',
+		key: 'FavoniusWarbow',
 		level: 80,
 		ascension: 5,
 		refinement: 3,
 		location: 'Razor'
 	});
 	assert.deepEqual(json.artifacts[0], {
-		setKey: "Gladiator's Finale",
+		setKey: 'GladiatorsFinale',
 		rarity: 5,
 		level: 20,
 		slotKey: 'flower',
@@ -86,20 +94,57 @@ test('buildAIExport genera un JSON compatible con GOOD', () => {
 		],
 		location: 'Razor'
 	});
+	assert.equal(json.artifacts[1].setKey, 'CrimsonWitchOfFlames');
 	for (const key of ['generatedBuildList', 'optConfigs', 'buildTcs', 'charMetas', 'builds', 'teamchars', 'teams', 'dbMeta'])
 		assert.deepEqual(json[key], {});
 	assert.equal(extensionFor('good'), 'json');
 });
 
-test('GOOD traduce los nombres españoles de armas a sus claves en inglés', () => {
+test('GOOD traduce los nombres españoles de armas a claves canónicas', () => {
 	const character = razor();
 	character.arma.nombre = 'Arco de Favonius';
 	const weapon = JSON.parse(buildAIExport([character], 'good')).weapons[0];
-	assert.equal(weapon.key, 'Favonius Warbow');
+	assert.equal(weapon.key, 'FavoniusWarbow');
 
 	character.arma.nombre = 'Argento Estelar de las Nieves';
 	const seededWeapon = JSON.parse(buildAIExport([character], 'good')).weapons[0];
-	assert.equal(seededWeapon.key, 'Snow-Tombed Starsilver');
+	assert.equal(seededWeapon.key, 'SnowTombedStarsilver');
+});
+
+test('GOOD convierte nombres de personajes a claves canónicas y ubicación compatible', () => {
+	const character = razor();
+	character.arma.nombre = 'Arco de Favonius';
+	character.nombre = 'Alhacén';
+	const alhaitham = JSON.parse(buildAIExport([character], 'good'));
+	assert.equal(alhaitham.characters[0].key, 'Alhaitham');
+	assert.equal(alhaitham.weapons[0].location, 'Alhaitham');
+
+	character.nombre = 'Éter';
+	character.elemento = 'Anemo';
+	const traveler = JSON.parse(buildAIExport([character], 'good'));
+	assert.equal(traveler.characters[0].key, 'TravelerAnemo');
+	assert.equal(traveler.weapons[0].location, 'Traveler');
+});
+
+test('GOOD rechaza nombres que no tienen una clave reconocida', () => {
+	const character = razor();
+	character.arma.nombre = 'Arma personalizada';
+	assert.throws(() => buildAIExport([character], 'good'), /No se reconoce el arma/);
+
+	character.arma.nombre = '';
+	character.nombre = 'Personaje personalizado';
+	assert.throws(() => buildAIExport([character], 'good'), /No se reconoce el personaje/);
+
+	character.nombre = 'Razor';
+	character.artefactos[0] = {
+		ranura: 'Flor',
+		nombre: 'Flor de prueba',
+		nivel: 20,
+		conjunto: 'Conjunto personalizado',
+		principal: { tipo: 'Vida', valor: 4780 },
+		secundarias: []
+	};
+	assert.throws(() => buildAIExport([character], 'good'), /No se reconoce el conjunto/);
 });
 
 test('buildAIExport incluye o omite imagen según la opción', () => {
@@ -113,7 +158,7 @@ test('buildAIExport incluye o omite imagen según la opción', () => {
 });
 
 test('buildAIExport para GOOD incluye o omite imagen según la opción', () => {
-	const character = { nombre: 'Test', elemento: 'Pyro', rareza: 5, nivel: '90/90', imagen: 'data:image/png;base64,abc123' };
+	const character = { nombre: 'Diona', elemento: 'Cryo', rareza: 4, nivel: '90/90', imagen: 'data:image/png;base64,abc123' };
 	const goodDefault = buildAIExport([character], 'good');
 	const parsedGoodDefault = JSON.parse(goodDefault);
 	assert.ok(!('imagen' in parsedGoodDefault.characters[0]), 'imagen debe omitirse por defecto en GOOD');

@@ -14,8 +14,8 @@ import { derived, markdown } from '../domain/analyzer.js';
 import {
   DEFAULT_EXPORT_PATTERN, formatExportFilename, normalizeWithImage, uid, fmt, n, setSummaryOf
 } from '../domain/core.js';
-import { SET_CATALOG } from '../../data/sets.js';
 import { GOOD_WEAPON_NAMES } from '../../data/weapons.js';
+import { GOOD_ARTIFACT_SET_NAMES, GOOD_CHARACTER_NAMES } from '../../data/goodNames.js';
 
 /* ---------- Patrón de nombre de archivo ---------- */
 
@@ -74,6 +74,15 @@ const GOOD_STATS = {
   'Bono de Daño Dendro': 'dendro_dmg_'
 };
 
+const GOOD_MAIN_STAT_KEYS = new Set([
+  'hp', 'hp_', 'atk', 'atk_', 'def_', 'eleMas', 'enerRech_', 'critRate_', 'critDMG_',
+  'heal_', 'physical_dmg_', 'pyro_dmg_', 'hydro_dmg_', 'electro_dmg_', 'cryo_dmg_',
+  'anemo_dmg_', 'geo_dmg_', 'dendro_dmg_'
+]);
+const GOOD_SUBSTAT_KEYS = new Set([
+  'hp', 'hp_', 'atk', 'atk_', 'def', 'def_', 'eleMas', 'enerRech_', 'critRate_', 'critDMG_'
+]);
+
 const GOOD_ASCENSION_BY_MAX_LEVEL = { 20: 0, 40: 1, 50: 2, 60: 3, 70: 4, 80: 5, 90: 6 };
 const normalizedName = name => String(name ?? '')
   .normalize('NFD')
@@ -85,9 +94,26 @@ const normalizedName = name => String(name ?? '')
 const GOOD_WEAPON_KEYS = new Map(Object.entries(GOOD_WEAPON_NAMES).map(([name, key]) =>
   [normalizedName(name), key]
 ));
-const GOOD_SET_NAMES = new Map(SET_CATALOG.flatMap(set =>
-  [set.nombre, ...(set.aliases || [])].map(name => [normalizedName(name), set.aliases?.[0] || set.nombre])
+const GOOD_ARTIFACT_SET_KEYS = new Map(Object.entries(GOOD_ARTIFACT_SET_NAMES).map(([name, key]) =>
+  [normalizedName(name), key]
 ));
+const GOOD_CHARACTER_KEYS = new Map(Object.entries(GOOD_CHARACTER_NAMES).map(([name, key]) =>
+  [normalizedName(name), key]
+));
+const GOOD_WEAPON_KEY_SET = new Set(GOOD_WEAPON_KEYS.values());
+const GOOD_ARTIFACT_SET_KEY_SET = new Set(GOOD_ARTIFACT_SET_KEYS.values());
+const GOOD_CHARACTER_KEY_SET = new Set([
+  ...GOOD_CHARACTER_KEYS.values(),
+  'TravelerAnemo', 'TravelerGeo', 'TravelerElectro', 'TravelerHydro', 'TravelerPyro',
+  'TravelerCryo', 'TravelerDendro'
+]);
+
+export class GOODExportError extends Error {
+  constructor(message) {
+    super(message);
+    this.name = 'GOODExportError';
+  }
+}
 
 function goodLevel(value) {
   return n(String(value ?? '').split('/')[0]);
@@ -103,14 +129,53 @@ function goodStatKey(type) {
   return GOOD_STATS[String(type ?? '').trim()] || '';
 }
 
+function goodInternalKey(value) {
+  return String(value ?? '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-zA-Z0-9]/g, '');
+}
+
 function goodSetKey(name) {
   const clean = String(name ?? '').trim();
-  return GOOD_SET_NAMES.get(normalizedName(clean)) || (clean || 'Unidentified');
+  const key = GOOD_ARTIFACT_SET_KEYS.get(normalizedName(clean)) || goodInternalKey(clean);
+  if (!GOOD_ARTIFACT_SET_KEY_SET.has(key))
+    throw new GOODExportError(`No se reconoce el conjunto "${clean}" para GOOD.`);
+  return key;
 }
 
 function goodWeaponKey(name) {
   const clean = String(name ?? '').trim();
-  return GOOD_WEAPON_KEYS.get(normalizedName(clean)) || clean;
+  const key = GOOD_WEAPON_KEYS.get(normalizedName(clean)) || goodInternalKey(clean);
+  if (!GOOD_WEAPON_KEY_SET.has(key))
+    throw new GOODExportError(`No se reconoce el arma "${clean}" para GOOD.`);
+  return key;
+}
+
+function goodCharacterKey(character) {
+  const clean = String(character.nombre ?? '').trim();
+  const nameKey = normalizedName(clean);
+  const knownKey = GOOD_CHARACTER_KEYS.get(nameKey);
+  if (knownKey) return knownKey;
+
+  if (['aether', 'eter', 'lumine', 'lumina', 'traveler', 'viajero', 'viator', 'viatrix'].includes(nameKey)) {
+    const element = String(character.elemento ?? '').toLowerCase();
+    const suffix = {
+      anemo: 'Anemo',
+      geo: 'Geo',
+      electro: 'Electro',
+      hydro: 'Hydro',
+      pyro: 'Pyro',
+      cryo: 'Cryo',
+      dendro: 'Dendro'
+    }[element];
+    if (suffix) return 'Traveler' + suffix;
+  }
+
+  const key = goodInternalKey(clean);
+  if (!GOOD_CHARACTER_KEY_SET.has(key))
+    throw new GOODExportError(`No se reconoce el personaje "${clean}" para GOOD.`);
+  return key;
 }
 
 function buildGOODExport(characters, options = {}) {
@@ -133,7 +198,7 @@ function buildGOODExport(characters, options = {}) {
   };
 
   characters.forEach(character => {
-    const characterKey = String(character.nombre ?? '').trim();
+    const characterKey = goodCharacterKey(character);
     if (!characterKey) return;
 
     const charObj = {
@@ -162,24 +227,33 @@ function buildGOODExport(characters, options = {}) {
         level: goodLevel(weapon.nivel),
         ascension: goodAscension(weapon.nivel),
         refinement: n(weapon.refinamiento) || 1,
-        location: characterKey
+        location: characterKey.startsWith('Traveler') ? 'Traveler' : characterKey
       });
     }
 
     (Array.isArray(character.artefactos) ? character.artefactos : []).forEach(artifact => {
-      const mainStatKey = goodStatKey(artifact?.principal?.tipo);
-      if (!artifact || !mainStatKey) return;
+      if (!artifact) return;
+      const hasData = artifact.nombre || artifact.conjunto || n(artifact.nivel) ||
+        artifact.principal?.tipo || (Array.isArray(artifact.secundarias) && artifact.secundarias.length);
+      if (!hasData) return;
+
+      const mainStatKey = goodStatKey(artifact.principal?.tipo);
+      if (!GOOD_MAIN_STAT_KEYS.has(mainStatKey))
+        throw new GOODExportError(`La estadística principal del artefacto "${artifact.nombre || artifact.ranura}" no es válida para GOOD.`);
+      const slotKey = GOOD_SLOTS[artifact.ranura];
+      if (!slotKey)
+        throw new GOODExportError(`La ranura del artefacto "${artifact.nombre || artifact.ranura}" no es válida para GOOD.`);
 
       output.artifacts.push({
         setKey: goodSetKey(artifact.conjunto),
-        rarity: n(artifact.rareza) || 5,
+        rarity: [3, 4, 5].includes(n(artifact.rareza)) ? n(artifact.rareza) : 5,
         level: n(artifact.nivel),
-        slotKey: GOOD_SLOTS[artifact.ranura],
+        slotKey,
         mainStatKey,
         substats: (Array.isArray(artifact.secundarias) ? artifact.secundarias : [])
           .map(stat => ({ key: goodStatKey(stat?.tipo), value: n(stat?.valor) }))
-          .filter(stat => stat.key),
-        location: characterKey
+          .filter(stat => GOOD_SUBSTAT_KEYS.has(stat.key)),
+        location: characterKey.startsWith('Traveler') ? 'Traveler' : characterKey
       });
     });
   });
