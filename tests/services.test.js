@@ -91,6 +91,17 @@ test('buildAIExport genera un JSON compatible con GOOD', () => {
 	assert.equal(extensionFor('good'), 'json');
 });
 
+test('GOOD traduce los nombres españoles de armas a sus claves en inglés', () => {
+	const character = razor();
+	character.arma.nombre = 'Arco de Favonius';
+	const weapon = JSON.parse(buildAIExport([character], 'good')).weapons[0];
+	assert.equal(weapon.key, 'Favonius Warbow');
+
+	character.arma.nombre = 'Argento Estelar de las Nieves';
+	const seededWeapon = JSON.parse(buildAIExport([character], 'good')).weapons[0];
+	assert.equal(seededWeapon.key, 'Snow-Tombed Starsilver');
+});
+
 test('buildAIExport incluye o omite imagen según la opción', () => {
 	const character = { nombre: 'Test', elemento: 'Pyro', rareza: 5, nivel: '90/90', imagen: 'data:image/png;base64,abc123' };
 	const jsonDefault = buildAIExport([character], 'json');

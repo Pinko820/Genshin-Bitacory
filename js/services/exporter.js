@@ -15,6 +15,7 @@ import {
   DEFAULT_EXPORT_PATTERN, formatExportFilename, normalizeWithImage, uid, fmt, n, setSummaryOf
 } from '../domain/core.js';
 import { SET_CATALOG } from '../../data/sets.js';
+import { GOOD_WEAPON_NAMES } from '../../data/weapons.js';
 
 /* ---------- Patrón de nombre de archivo ---------- */
 
@@ -81,6 +82,9 @@ const normalizedName = name => String(name ?? '')
   .replace(/[^a-z0-9]+/g, ' ')
   .trim();
 
+const GOOD_WEAPON_KEYS = new Map(Object.entries(GOOD_WEAPON_NAMES).map(([name, key]) =>
+  [normalizedName(name), key]
+));
 const GOOD_SET_NAMES = new Map(SET_CATALOG.flatMap(set =>
   [set.nombre, ...(set.aliases || [])].map(name => [normalizedName(name), set.aliases?.[0] || set.nombre])
 ));
@@ -102,6 +106,11 @@ function goodStatKey(type) {
 function goodSetKey(name) {
   const clean = String(name ?? '').trim();
   return GOOD_SET_NAMES.get(normalizedName(clean)) || (clean || 'Unidentified');
+}
+
+function goodWeaponKey(name) {
+  const clean = String(name ?? '').trim();
+  return GOOD_WEAPON_KEYS.get(normalizedName(clean)) || clean;
 }
 
 function buildGOODExport(characters, options = {}) {
@@ -149,7 +158,7 @@ function buildGOODExport(characters, options = {}) {
     const weapon = character.arma;
     if (weapon?.nombre) {
       output.weapons.push({
-        key: String(weapon.nombre).trim(),
+        key: goodWeaponKey(weapon.nombre),
         level: goodLevel(weapon.nivel),
         ascension: goodAscension(weapon.nivel),
         refinement: n(weapon.refinamiento) || 1,
