@@ -111,6 +111,17 @@ export function deleteCharacter(id) {
   notifyLocalChange();
 }
 
+/** Borra TODOS los personajes, historial y limpia selección/activo. */
+export function deleteAllCharacters() {
+  store.setState({
+    characters: [],
+    history: {},
+    activeId: null,
+    selectedIds: new Set()
+  });
+  notifyLocalChange();
+}
+
 /** Resultado de exporter.parseImport: reemplaza la colección y limpia la selección. */
 export function importCollection({ characters, activeId }) {
   store.setState({ characters, activeId, selectedIds: new Set() });

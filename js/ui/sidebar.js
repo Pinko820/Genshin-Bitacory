@@ -7,7 +7,7 @@
 import { esc as E } from '../domain/core.js';
 import { selectVisible, selectVisibleSelection } from '../state/store.js';
 import * as actions from '../state/actions.js';
-import { $, $$, avatarMarkup } from './dom.js';
+import { $, $$, avatarMarkup, toast } from './dom.js';
 
 /** Claves del store que obligan a repintar la barra lateral. */
 export const KEYS = ['characters', 'activeId', 'selectedIds', 'filters', 'viewMode'];
@@ -29,6 +29,13 @@ export function mount({ onExport, onCompare }) {
     if (view) return actions.setViewMode(view.dataset.view);
     if (t.closest('#exportBtn')) return onExport();
     if (t.closest('#compareBtn')) return onCompare();
+    if (t.closest('#clearAllBtn')) {
+      if (confirm('¿Borrar TODOS los personajes, historial y builds guardados?\nEsta acción no se puede deshacer.')) {
+        actions.deleteAllCharacters();
+        toast('Bitácora vaciada');
+      }
+      return;
+    }
   });
 
   root.addEventListener('change', e => {

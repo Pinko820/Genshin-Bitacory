@@ -140,6 +140,34 @@ function goodCharacterKey(character) {
   return key;
 }
 
+/**
+ * Calcula el valor principal aproximado de un artefacto según su stat, nivel y rareza.
+ * Basado en fórmulas estándar de Genshin Impact.
+ */
+function calcMainStat(statKey, level, rarity) {
+  // Valores base por rareza en nivel 0
+  const baseByRarity = {
+    3: { hp: 299, hp_: 4.1, atk: 19, atk_: 4.1, def: 19, def_: 5.1, eleMas: 19, enerRech_: 4.5, critRate_: 3.1, critDMG_: 6.2, heal_: 3.5 },
+    4: { hp: 399, hp_: 4.7, atk: 23, atk_: 4.7, def: 23, def_: 5.8, eleMas: 21, enerRech_: 5.2, critRate_: 3.5, critDMG_: 7.0, heal_: 3.9 },
+    5: { hp: 478, hp_: 5.3, atk: 28, atk_: 5.3, def: 28, def_: 6.6, eleMas: 23, enerRech_: 5.8, critRate_: 3.9, critDMG_: 7.8, heal_: 4.7 }
+  };
+
+  // Incremento por nivel (aproximado)
+  const incPerLevel = {
+    hp: 24.5, hp_: 0.34, atk: 1.6, atk_: 0.34, def: 1.6, def_: 0.42,
+    eleMas: 1.7, enerRech_: 0.4, critRate_: 0.28, critDMG_: 0.56, heal_: 0.28,
+    pyro_dmg_: 0.34, hydro_dmg_: 0.34, electro_dmg_: 0.34, cryo_dmg_: 0.34,
+    anemo_dmg_: 0.34, geo_dmg_: 0.34, dendro_dmg_: 0.34, physical_dmg_: 0.34
+  };
+
+  const base = baseByRarity[rarity] || baseByRarity[5];
+  const inc = incPerLevel[statKey] || 0;
+  const baseVal = base[statKey] || 0;
+  const effectiveLevel = level > 0 ? level : 0;
+
+  return Math.round(baseVal + inc * effectiveLevel);
+}
+
 export function buildGOODExport(characters, options = {}) {
   const output = {
     format: 'GOOD',
@@ -306,7 +334,7 @@ export function parseGOODImport(rawObj) {
         ...artifacts.map(a => a?.location)
       ].filter(Boolean))].map(key => ({ key, level: 90, ascension: 6, constellation: 0 }));
 
-  return charEntries.map(c => {
+  return charEntries.map((c, charIndex) => {
     const rawKey = String(c.key ?? '').trim();
     const isTraveler = rawKey.startsWith('Traveler');
     const travelerElement = TRAVELER_ELEMENT_MAP[rawKey];
@@ -318,7 +346,11 @@ export function parseGOODImport(rawObj) {
 
     const maxLvl = ASCENSION_MAX_LEVEL[n(c.ascension)] ?? 90;
     const nivel = `${n(c.level) || 1}/${maxLvl}`;
-    const matchesLocation = loc => loc === rawKey || (isTraveler && loc === 'Traveler');
+    // Match location: exact key, or Traveler alias, or empty location (assign to first/only char)
+    const matchesLocation = loc => {
+      if (!loc) return charEntries.length === 1 || charIndex === 0;
+      return loc === rawKey || (isTraveler && loc === 'Traveler');
+    };
 
     const equippedWeapon = weapons.find(w => matchesLocation(w?.location));
     const arma = equippedWeapon
@@ -331,22 +363,31 @@ export function parseGOODImport(rawObj) {
 
     const artefactos = artifacts
       .filter(a => matchesLocation(a?.location))
-      .map(a => ({
-        ranura: GOOD_TO_SLOT[a.slotKey] || 'Flor',
-        conjunto: GOOD_KEY_TO_SET.get(a.setKey) || a.setKey,
-        rareza: [3, 4, 5].includes(n(a.rarity)) ? n(a.rarity) : 5,
-        nivel: n(a.level),
-        principal: {
-          tipo: GOOD_TO_STAT[a.mainStatKey] || a.mainStatKey || 'Vida',
-          valor: 0
-        },
-        secundarias: (Array.isArray(a.substats) ? a.substats : [])
-          .filter(s => s?.key)
-          .map(s => ({
-            tipo: GOOD_TO_STAT[s.key] || s.key,
-            valor: n(s.value)
-          }))
-      }));
+      .map(a => {
+        const goodMainStatKey = a.mainStatKey || 'hp';
+        const mainStatKey = GOOD_TO_STAT[goodMainStatKey] || goodMainStatKey || 'Vida';
+        // Calcular valor principal basado en nivel, rareza y tipo de stat (aprox. Genshin)
+        const lvl = n(a.level) || 0;
+        const rar = [3, 4, 5].includes(n(a.rarity)) ? n(a.rarity) : 5;
+        const mainStatValue = a.mainStatValue ?? a.value ?? calcMainStat(goodMainStatKey, lvl, rar);
+
+        return {
+          ranura: GOOD_TO_SLOT[a.slotKey] || 'Flor',
+          conjunto: GOOD_KEY_TO_SET.get(a.setKey) || a.setKey,
+          rareza: rar,
+          nivel: lvl,
+          principal: {
+            tipo: mainStatKey,
+            valor: mainStatValue
+          },
+          secundarias: (Array.isArray(a.substats) ? a.substats : [])
+            .filter(s => s?.key)
+            .map(s => ({
+              tipo: GOOD_TO_STAT[s.key] || s.key,
+              valor: n(s.value)
+            }))
+        };
+      });
 
     return {
       ...(c.id ? { id: c.id } : {}),

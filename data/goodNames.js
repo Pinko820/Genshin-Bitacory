@@ -260,6 +260,14 @@ export const GOOD_CHARACTER_NAMES = {
   "Vesna": "Vesna",
   "Vodyanitsa": "Vodyanitsa",
   "Wanderer": "Wanderer",
+  "Aino": "Aino",
+  "Alyosha": "Aliosha",
+  "Jahoda": "Jahoda",
+  "LanYan": "LanYan",
+  "Linnea": "Linnea",
+  "Manekina": "Manekina",
+  "Prune": "Prune",
+  "Valeriy": "Valeriy",
   "Wriothesley": "Wriothesley",
   "Xiangling": "Xiangling",
   "Xianyun": "Xianyun",
@@ -336,5 +344,10 @@ export const GOOD_CHARACTER_METADATA = {
   Xinyan: { elemento: 'Pyro', rareza: 4 },
   Yanfei: { elemento: 'Pyro', rareza: 4 },
   Yaoyao: { elemento: 'Dendro', rareza: 4 },
-  YunJin: { elemento: 'Geo', rareza: 4 }
+  YunJin: { elemento: 'Geo', rareza: 4 },
+  Aliosha: { elemento: 'Anemo', rareza: 4 },
+  Manekina: { elemento: 'Anemo', rareza: 4 },
+  Prune: { elemento: 'Anemo', rareza: 4 },
+  Valeriy: { elemento: 'Anemo', rareza: 4 },
+  Vodyanitsa: { elemento: 'Hydro', rareza: 4 }
 };
