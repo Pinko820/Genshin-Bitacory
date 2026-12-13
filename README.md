@@ -1,8 +1,10 @@
-# Bitácora Genshin 5.5.0 — arquitectura modular
+# Bitácora Genshin 5.8.0 — arquitectura modular
 
 Aplicación estática (HTML + módulos ES nativos, sin compilación) para llevar la bitácora de tus personajes de Genshin Impact: atributos, arma, talentos, artefactos con bonos de conjunto, historial de builds, comparador, exportación multi-formato (GOOD / JSON con opción de imágenes / Markdown para IA), captura PNG y sincronización opcional con Firebase.
 
 Es **local-first**: toda edición se guarda primero en `localStorage`; Firebase es un transporte asíncrono opcional. Lee los esquemas de datos v1–v5 sin cambios.
+
+> Para trabajar sobre el proyecto con una IA, comienza por [ARCHITECTURE.md](./ARCHITECTURE.md). Ese documento funciona como mapa de contexto: indica qué módulos leer según la tarea y evita recorrer todo el repositorio.
 
 ## Cómo ejecutarla
 
@@ -23,6 +25,8 @@ css/                       tokens.css · base.css · layout.css · components/{s
 data/
   razor.js                 Personaje semilla (primer arranque)
   sets.js                  Catálogo de conjuntos de artefactos
+  goodNames.js             Claves GOOD de personajes y conjuntos
+  weapons.js               Claves GOOD de armas
 js/
   main.js                  Orquestador: carga datos, monta la UI, suscribe vistas, arranca la nube
   version.js               Versión visible (cabecera de la captura PNG)
@@ -37,14 +41,25 @@ js/
   services/                Efectos externos, SIN DOM (devuelven datos, Promesas o eventos)
     storage.js             localStorage: colección, historial, preferencias
     exporter.js            exportación multi-formato (GOOD, JSON configurable, Markdown), importación, respaldo, captura PNG
+    goodExporter.js        conversión hacia/desde el formato GOOD
     images.js              caché local de imágenes, lectura de archivos
     cloud.js               Firebase Auth + Firestore + Storage, cola, conflictos
+    cloud/
+      queue.js             estado, persistencia y resolución de la cola local
+      firestoreSync.js     transacciones, sincronización y migración de documentos
+      auth.js              ciclo de vida de Firebase Auth
+      imageStorage.js      subida, descarga y resolución de imágenes
     firebase-config.js     configuración Web pública de Firebase
   ui/                      Lo único que toca el DOM
     dom.js                 utilidades compartidas: $, toast, download, avatar, iconos
     sidebar.js             lista/cuadrícula, filtros, selección, botones exportar/comparar
     characterView.js       ficha Hero, stats, Build Analyzer, arma, artefactos, PNG
-    editorModal.js         formulario por pestañas + vista previa en vivo
+    editorModal.js         coordinador del modal: ciclo de vida, validación, guardado y listeners
+    editor/
+      formMarkup.js        campos, píldoras, filas dinámicas y HTML del formulario
+      draft.js             controlador del borrador y lectura de [data-path]
+      livePreview.js       vista previa en vivo y resúmenes de acordeones
+      images.js            carga, validación, caché y subida de imágenes
     compareModal.js        comparador de 2 personajes
     exportModal.js         diálogo «Exportar» (GOOD / JSON con opción de imágenes / Markdown)
     importModal.js         diálogo «Importar JSON»
@@ -63,7 +78,8 @@ flowchart TD
     subgraph UI["js/ui/ (DOM)"]
         SB[sidebar.js]
         CV[characterView.js]
-        ED[editorModal.js]
+        ED[editorModal.js<br/>coordinador]
+        EDF[editor/<br/>formMarkup · draft<br/>livePreview · images]
         CM[compareModal.js]
         MOD[export / import / history<br/>Modal.js]
         CP[cloudPanel.js]
@@ -88,6 +104,7 @@ flowchart TD
     end
 
     MAIN -->|mount| UI
+    ED --> EDF
     MAIN -->|subscribe| STORE
     UI -->|evento delegado| ACT
     ACT -->|setState| STORE
@@ -153,7 +170,14 @@ Versión en texto:
 
 **Editar y guardar**
 
-`editorModal` mantiene un borrador efímero (no va al store) para la vista previa en vivo. Al guardar valida con `normalize` y llama a `actions.saveCharacter(valid)`. Esa acción mueve la versión anterior al historial, actualiza `characters` y `activeId` y avisa a `onLocalChange`. Los suscriptores guardan en `localStorage` y la cola de `cloud.js` sube el cambio.
+`editorModal.js` coordina el modal, pero el formulario se reparte en `js/ui/editor/`:
+
+- `formMarkup.js` genera el HTML y las filas dinámicas.
+- `draft.js` encapsula el borrador efímero y lee los controles `[data-path]`.
+- `livePreview.js` calcula la vista previa y actualiza los acordeones.
+- `images.js` valida, cachea y sube imágenes.
+
+Al guardar, el coordinador valida con `normalize` y llama a `actions.saveCharacter(valid)`. Esa acción mueve la versión anterior al historial, actualiza `characters` y `activeId` y avisa a `onLocalChange`. Los suscriptores guardan en `localStorage` y la cola de `cloud.js` sube el cambio.
 
 **Cambios que llegan de Firebase**
 
@@ -201,6 +225,9 @@ Sin configuración, o si Firebase no carga, la app funciona en modo local.
 | 4.9.6 | `app.js` se reparte en `js/ui/*` con delegación de eventos; `js/main.js` orquesta. |
 | 5.0.0 | Se eliminan `js/app.js`, la fachada `js/core.js` (`G`), `css/styles.css` (no se cargaba), los `<select>` ocultos de compatibilidad, el puente `globalThis.RAZOR_SEED` y la API global `window.BitacoraImages`. `index.html` carga `js/main.js`. |
 | 5.5.0 | Soporte para exportación en formato estándar GOOD (Genshin Open Object Data) compatible con herramientas como Genshin Optimizer. Botón y diálogo unificados bajo «Exportar». Nueva opción para incluir u omitir imágenes en la exportación JSON (omisión por defecto, para ahorrar tokens al compartir con modelos de IA). |
+| 5.6.0 | Se refactoriza `exporter.js` para mantener la fachada pública de exportación/importación y extraer la conversión GOOD a `js/services/goodExporter.js`. Se crean `data/goodNames.js` (personajes y conjuntos) y `data/weapons.js` (armas), con nombres españoles e ingleses asociados a las claves estándar GOOD. |
+| 5.7.0 | `editorModal.js` se divide en submódulos bajo `js/ui/editor/` para separar renderizado, borrador, vista previa e imágenes sin cambiar la interfaz ni las APIs públicas. |
+| 5.8.0 | `cloud.js` se mantiene como fachada pública y sus responsabilidades se separan en `js/services/cloud/` para cola, Firestore, Auth y Storage. |
 
 ## Límites
 
