@@ -188,6 +188,52 @@ test('parseImport valida, fusiona, añade y reemplaza', () => {
 	assert.throws(() => parseImport('{malo'));
 });
 
+test('parseImport importa formato GOOD con nombres, metadatos y equipos', () => {
+	const raw = JSON.stringify({
+		format: 'GOOD',
+		version: 3,
+		characters: [
+			{ key: 'TravelerCryo', level: 90, ascension: 6, constellation: 5, talent: { auto: 5, skill: 6, burst: 9 } },
+			{ key: 'Clorinde', level: 80, ascension: 5, constellation: 0, talent: { auto: 2, skill: 6, burst: 6 } }
+		],
+		weapons: [
+			{
+				key: 'ExaiphanesBlade',
+				level: 90,
+				ascension: 6,
+				refinement: 5,
+				location: 'Traveler'
+			}
+		],
+		artifacts: [
+			{
+				setKey: 'DisenchantmentInDeepShadow',
+				slotKey: 'flower',
+				level: 12,
+				rarity: 5,
+				mainStatKey: 'hp',
+				location: 'Traveler',
+				substats: [{ key: 'critRate_', value: 3.9 }]
+			}
+		]
+	});
+
+	const imported = parseImport(raw, { mode: 'replace' });
+	const traveler = imported.characters[0];
+	const clorinde = imported.characters[1];
+
+	assert.equal(imported.characters.length, 2);
+	assert.equal(traveler.nombre, 'Viajero Cryo');
+	assert.equal(traveler.elemento, 'Cryo');
+	assert.equal(traveler.rareza, 5);
+	assert.equal(traveler.arma.nombre, 'Hoja de Exáifanes');
+	assert.equal(traveler.artefactos[0].conjunto, 'Desilusión Congelada en las Sombras');
+	assert.equal(traveler.artefactos[0].principal.tipo, 'Vida');
+	assert.equal(traveler.artefactos[0].secundarias[0].tipo, 'Prob. CRIT %');
+	assert.equal(clorinde.elemento, 'Electro');
+	assert.equal(clorinde.rareza, 5);
+});
+
 test('patrón de exportación persistente y nombre de archivo', () => {
 	assert.equal(getExportPattern(), '{Personaje}_Nv{Nivel}_{Fecha}');
 	setExportPattern('{Personaje}_X');

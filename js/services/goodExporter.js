@@ -1,7 +1,9 @@
 /* Exportación e importación de personajes en formato GOOD. Módulo puro, sin DOM ni almacenamiento. */
 import { n } from '../domain/core.js';
 import { GOOD_WEAPON_NAMES } from '../../data/weapons.js';
-import { GOOD_ARTIFACT_SET_NAMES, GOOD_CHARACTER_NAMES } from '../../data/goodNames.js';
+import {
+  GOOD_ARTIFACT_SET_NAMES, GOOD_CHARACTER_NAMES, GOOD_CHARACTER_METADATA
+} from '../../data/goodNames.js';
 
 const GOOD_SLOTS = {
   Flor: 'flower',
@@ -258,15 +260,29 @@ const TRAVELER_ELEMENT_MAP = {
   TravelerDendro: 'Dendro'
 };
 
-const GOOD_KEY_TO_CHAR = new Map(
-  Object.entries(GOOD_CHARACTER_NAMES).map(([esName, key]) => [key, esName])
-);
-const GOOD_KEY_TO_WEAPON = new Map(
-  Object.entries(GOOD_WEAPON_NAMES).map(([esName, key]) => [key, esName])
-);
-const GOOD_KEY_TO_SET = new Map(
-  Object.entries(GOOD_ARTIFACT_SET_NAMES).map(([esName, key]) => [key, esName])
-);
+const spanishNameScore = name => {
+  const clean = String(name ?? '');
+  if (/[áéíóúñü]/i.test(clean)) return 2;
+  if (/\b(de|del|la|el|los|las|y|en|por|para|con|sin|gran|hoja|espada|lanza|arco|báculo|códice|grimorio|guía|púa|garrote|flauta|cazadora|cazador|reina|rey|sombra|juramento|oración|canto|huso|corte|perdición|luna|cielo|mar|agua|hielo|fuego|trueno|viento|bosque|caída|relicario)\b/i.test(clean)) return 2;
+  return 0;
+};
+
+const reverseKeyMap = names => {
+  const map = new Map();
+  const scores = new Map();
+  for (const [name, key] of Object.entries(names)) {
+    const score = spanishNameScore(name) || (normalizedName(name) !== normalizedName(key) ? 1 : 0);
+    if (!map.has(key) || score > scores.get(key)) {
+      map.set(key, name);
+      scores.set(key, score);
+    }
+  }
+  return map;
+};
+
+const GOOD_KEY_TO_CHAR = reverseKeyMap(GOOD_CHARACTER_NAMES);
+const GOOD_KEY_TO_WEAPON = reverseKeyMap(GOOD_WEAPON_NAMES);
+const GOOD_KEY_TO_SET = reverseKeyMap(GOOD_ARTIFACT_SET_NAMES);
 
 const ASCENSION_MAX_LEVEL = [20, 40, 50, 60, 70, 80, 90];
 
@@ -295,7 +311,10 @@ export function parseGOODImport(rawObj) {
     const isTraveler = rawKey.startsWith('Traveler');
     const travelerElement = TRAVELER_ELEMENT_MAP[rawKey];
     const lookupKey = isTraveler ? 'Traveler' : rawKey;
-    const nombre = GOOD_KEY_TO_CHAR.get(rawKey) || GOOD_KEY_TO_CHAR.get(lookupKey) || rawKey;
+    const metadata = GOOD_CHARACTER_METADATA[rawKey] || {};
+    const nombre = GOOD_KEY_TO_CHAR.get(rawKey)
+      || GOOD_KEY_TO_CHAR.get(lookupKey)
+      || (travelerElement ? `Viajero ${travelerElement}` : rawKey);
 
     const maxLvl = ASCENSION_MAX_LEVEL[n(c.ascension)] ?? 90;
     const nivel = `${n(c.level) || 1}/${maxLvl}`;
@@ -332,7 +351,8 @@ export function parseGOODImport(rawObj) {
     return {
       ...(c.id ? { id: c.id } : {}),
       nombre,
-      ...(travelerElement ? { elemento: travelerElement } : {}),
+      elemento: c.elemento || metadata.elemento || travelerElement || 'Anemo',
+      rareza: c.rareza ?? metadata.rareza ?? 4,
       nivel,
       constelacion: n(c.constellation),
       talentos: {

@@ -1,4 +1,4 @@
-# Bitácora Genshin 5.8.0 — arquitectura modular
+# Bitácora Genshin 6.0.0 — arquitectura modular
 
 Aplicación estática (HTML + módulos ES nativos, sin compilación) para llevar la bitácora de tus personajes de Genshin Impact: atributos, arma, talentos, artefactos con bonos de conjunto, historial de builds, comparador, exportación multi-formato (GOOD / JSON con opción de imágenes / Markdown para IA), captura PNG y sincronización opcional con Firebase.
 
@@ -228,6 +228,8 @@ Sin configuración, o si Firebase no carga, la app funciona en modo local.
 | 5.6.0 | Se refactoriza `exporter.js` para mantener la fachada pública de exportación/importación y extraer la conversión GOOD a `js/services/goodExporter.js`. Se crean `data/goodNames.js` (personajes y conjuntos) y `data/weapons.js` (armas), con nombres españoles e ingleses asociados a las claves estándar GOOD. |
 | 5.7.0 | `editorModal.js` se divide en submódulos bajo `js/ui/editor/` para separar renderizado, borrador, vista previa e imágenes sin cambiar la interfaz ni las APIs públicas. |
 | 5.8.0 | `cloud.js` se mantiene como fachada pública y sus responsabilidades se separan en `js/services/cloud/` para cola, Firestore, Auth y Storage. |
+| 5.9.0 | Se añaden pruebas unitarias con `node:test` para el borrador del editor y la cola de nube, incluyendo cambios locales/remotos, conflictos y persistencia. |
+| 6.0.0 | Se habilita la importación de archivos GOOD: se traducen personajes, viajero elemental, armas, conjuntos y estadísticas, conservando nombres españoles y metadatos inferidos. |
 
 ## Límites
 
