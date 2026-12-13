@@ -14,7 +14,7 @@ import { derived, markdown } from '../domain/analyzer.js';
 import {
   DEFAULT_EXPORT_PATTERN, formatExportFilename, normalizeWithImage, uid, fmt, setSummaryOf
 } from '../domain/core.js';
-import { buildGOODExport, GOODExportError } from './goodExporter.js';
+import { buildGOODExport, GOODExportError, isGOODFormat, parseGOODImport } from './goodExporter.js';
 
 export { GOODExportError };
 
@@ -86,25 +86,40 @@ export const IMPORT_MAX_BYTES = 5e6;
 export const IMPORT_MAX_CHARACTERS = 500;
 
 /**
- * Valida un JSON (v1–v5, arreglo o personaje individual) y lo combina con la colección actual.
- * mode: 'merge' (actualiza IDs coincidentes) | 'append' (copias nuevas) | 'replace'.
+ * Valida un JSON (v1–v5, formato GOOD, arreglo o personaje individual) y lo combina con la colección actual.
+ * mode: 'merge' (actualiza IDs o nombres coincidentes) | 'append' (copias nuevas) | 'replace'.
  * Devuelve { characters, incoming, activeId }. Lanza Error con mensaje para el usuario.
  */
 export function parseImport(raw, { mode = 'merge', current = [] } = {}) {
   const text = String(raw ?? '');
   if (text.length > IMPORT_MAX_BYTES) throw Error('El JSON supera el límite de 5 MB');
   const obj = JSON.parse(text);
-  if (obj && obj.schema && obj.schema !== 'genshin-bitacora') throw Error('Esquema JSON no reconocido');
-  const arr = Array.isArray(obj) ? obj : Array.isArray(obj?.personajes) ? obj.personajes : [obj];
+
+  let arr;
+  if (isGOODFormat(obj)) {
+    arr = parseGOODImport(obj);
+  } else {
+    if (obj && obj.schema && obj.schema !== 'genshin-bitacora') throw Error('Esquema JSON no reconocido');
+    arr = Array.isArray(obj) ? obj : Array.isArray(obj?.personajes) ? obj.personajes : [obj];
+  }
+
   if (!arr.length) throw Error('No hay personajes en el archivo');
   if (arr.length > IMPORT_MAX_CHARACTERS) throw Error('Máximo 500 personajes por importación');
   const incoming = arr.map(normalizeWithImage);
   const next = mode === 'replace' ? [] : [...current];
   incoming.forEach(c => {
-    if (mode === 'append') c.id = uid();
-    const idx = next.findIndex(x => x.id === c.id);
-    if (idx >= 0) next[idx] = c;
-    else next.push(c);
+    if (mode === 'append') {
+      c.id = uid();
+      next.push(c);
+      return;
+    }
+    const idx = next.findIndex(x => x.id === c.id || x.nombre.toLowerCase() === c.nombre.toLowerCase());
+    if (idx >= 0) {
+      c.id = next[idx].id;
+      next[idx] = c;
+    } else {
+      next.push(c);
+    }
   });
   return { characters: next, incoming, activeId: incoming[0]?.id || next[0]?.id || null };
 }

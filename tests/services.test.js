@@ -4,6 +4,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { normalize } from '../js/domain/core.js';
+import {
+	createQueueState, markChanges, applyRemote, resolveConflict
+} from '../js/services/cloud/queue.js';
 
 // Stub mínimo de localStorage para Node (el servicio guarda el patrón de exportación).
 const mem = new Map();
@@ -217,4 +220,49 @@ test('caché de imágenes tolera los dos formatos históricos', () => {
 	images.removeCachedImage('razor');
 	assert.equal(images.getCachedImage('Razor'), '');
 	assert.equal(images.resolveCharacterImage({ nombre: 'X', imagen: 'u' }), 'u');
+});
+
+test('cola de nube: markChanges, applyRemote y resolución reciben dependencias', () => {
+	const canonical = c => JSON.stringify(c);
+	const state = createQueueState();
+	state.local.a = canonical({ id: 'a', nombre: 'Anterior' });
+	state.known.a = state.local.a;
+
+	markChanges(state, [{ id: 'a', nombre: 'Actual' }], canonical);
+	assert.equal(state.pending.a.kind, 'upsert');
+	assert.equal(state.pending.a.value.nombre, 'Actual');
+	assert.equal(state.pending.a.base, state.known.a);
+
+	delete state.pending.a;
+	const applied = [];
+	applyRemote(state, [{ id: 'a', data: () => ({ id: 'a', nombre: 'Remoto' }) }], {
+		getCharacters: () => [{ id: 'a', nombre: 'Actual' }],
+		applyCharacters: chars => applied.push(chars),
+		canonical,
+		parseDocument: raw => raw,
+		buildDocId: () => 'a'
+	});
+	assert.equal(applied[0][0].nombre, 'Remoto');
+
+	const remote = { id: 'a', nombre: 'Remoto' };
+	state.conflicts.a = {
+		id: 'a',
+		local: { id: 'a', nombre: 'Local' },
+		remote
+	};
+	let backup;
+	let scheduled = false;
+	const result = resolveConflict(state, 'a', 'local', {
+		getCharacters: () => [{ id: 'a', nombre: 'Actual' }],
+		applyCharacters: chars => applied.push(chars),
+		canonical,
+		writeBackup: value => (backup = value, true),
+		saveState: () => {},
+		schedule: () => scheduled = true
+	});
+	assert.equal(result.ok, true);
+	assert.equal(backup.characters[0].nombre, 'Actual');
+	assert.equal(applied.at(-1)[0].nombre, 'Local');
+	assert.equal(state.pending.a.base, canonical(remote));
+	assert.equal(scheduled, true);
 });

@@ -1,4 +1,4 @@
-/* Exportación de personajes al formato GOOD. Módulo puro, sin DOM ni almacenamiento. */
+/* Exportación e importación de personajes en formato GOOD. Módulo puro, sin DOM ni almacenamiento. */
 import { n } from '../domain/core.js';
 import { GOOD_WEAPON_NAMES } from '../../data/weapons.js';
 import { GOOD_ARTIFACT_SET_NAMES, GOOD_CHARACTER_NAMES } from '../../data/goodNames.js';
@@ -214,4 +214,134 @@ export function buildGOODExport(characters, options = {}) {
   });
 
   return JSON.stringify(output, null, 2);
+}
+
+/* ---------- Importación desde formato GOOD (Irminsul / GO) ---------- */
+
+const GOOD_TO_SLOT = {
+  flower: 'Flor',
+  plume: 'Pluma',
+  sands: 'Reloj',
+  goblet: 'Cáliz',
+  circlet: 'Tiara'
+};
+
+const GOOD_TO_STAT = {
+  hp: 'Vida',
+  hp_: 'Vida %',
+  atk: 'ATQ',
+  atk_: 'ATQ %',
+  def: 'DEF',
+  def_: 'DEF %',
+  eleMas: 'Maestría Elemental',
+  enerRech_: 'Recarga de Energía %',
+  critRate_: 'Prob. CRIT %',
+  critDMG_: 'Daño CRIT %',
+  heal_: 'Bono de Curación %',
+  physical_dmg_: 'Bono de Daño Físico',
+  pyro_dmg_: 'Bono de Daño Pyro',
+  hydro_dmg_: 'Bono de Daño Hydro',
+  electro_dmg_: 'Bono de Daño Electro',
+  cryo_dmg_: 'Bono de Daño Cryo',
+  anemo_dmg_: 'Bono de Daño Anemo',
+  geo_dmg_: 'Bono de Daño Geo',
+  dendro_dmg_: 'Bono de Daño Dendro'
+};
+
+const TRAVELER_ELEMENT_MAP = {
+  TravelerAnemo: 'Anemo',
+  TravelerGeo: 'Geo',
+  TravelerElectro: 'Electro',
+  TravelerHydro: 'Hydro',
+  TravelerPyro: 'Pyro',
+  TravelerCryo: 'Cryo',
+  TravelerDendro: 'Dendro'
+};
+
+const GOOD_KEY_TO_CHAR = new Map(
+  Object.entries(GOOD_CHARACTER_NAMES).map(([esName, key]) => [key, esName])
+);
+const GOOD_KEY_TO_WEAPON = new Map(
+  Object.entries(GOOD_WEAPON_NAMES).map(([esName, key]) => [key, esName])
+);
+const GOOD_KEY_TO_SET = new Map(
+  Object.entries(GOOD_ARTIFACT_SET_NAMES).map(([esName, key]) => [key, esName])
+);
+
+const ASCENSION_MAX_LEVEL = [20, 40, 50, 60, 70, 80, 90];
+
+export function isGOODFormat(obj) {
+  if (!obj || typeof obj !== 'object') return false;
+  if (obj.format === 'GOOD') return true;
+  if (Array.isArray(obj.characters) || Array.isArray(obj.artifacts) || Array.isArray(obj.weapons)) return true;
+  return Array.isArray(obj) && obj.length > 0 && ('setKey' in obj[0] || ('key' in obj[0] && 'ascension' in obj[0]));
+}
+
+export function parseGOODImport(rawObj) {
+  const isBareArtifacts = Array.isArray(rawObj) && rawObj[0]?.setKey;
+  const chars = Array.isArray(rawObj?.characters) ? rawObj.characters : [];
+  const weapons = Array.isArray(rawObj?.weapons) ? rawObj.weapons : [];
+  const artifacts = isBareArtifacts ? rawObj : (Array.isArray(rawObj?.artifacts) ? rawObj.artifacts : []);
+
+  const charEntries = chars.length
+    ? chars
+    : [...new Set([
+        ...weapons.map(w => w?.location),
+        ...artifacts.map(a => a?.location)
+      ].filter(Boolean))].map(key => ({ key, level: 90, ascension: 6, constellation: 0 }));
+
+  return charEntries.map(c => {
+    const rawKey = String(c.key ?? '').trim();
+    const isTraveler = rawKey.startsWith('Traveler');
+    const travelerElement = TRAVELER_ELEMENT_MAP[rawKey];
+    const lookupKey = isTraveler ? 'Traveler' : rawKey;
+    const nombre = GOOD_KEY_TO_CHAR.get(rawKey) || GOOD_KEY_TO_CHAR.get(lookupKey) || rawKey;
+
+    const maxLvl = ASCENSION_MAX_LEVEL[n(c.ascension)] ?? 90;
+    const nivel = `${n(c.level) || 1}/${maxLvl}`;
+    const matchesLocation = loc => loc === rawKey || (isTraveler && loc === 'Traveler');
+
+    const equippedWeapon = weapons.find(w => matchesLocation(w?.location));
+    const arma = equippedWeapon
+      ? {
+          nombre: GOOD_KEY_TO_WEAPON.get(equippedWeapon.key) || equippedWeapon.key,
+          nivel: `${n(equippedWeapon.level) || 1}/${ASCENSION_MAX_LEVEL[n(equippedWeapon.ascension)] ?? 90}`,
+          refinamiento: n(equippedWeapon.refinement) || 1
+        }
+      : undefined;
+
+    const artefactos = artifacts
+      .filter(a => matchesLocation(a?.location))
+      .map(a => ({
+        ranura: GOOD_TO_SLOT[a.slotKey] || 'Flor',
+        conjunto: GOOD_KEY_TO_SET.get(a.setKey) || a.setKey,
+        rareza: [3, 4, 5].includes(n(a.rarity)) ? n(a.rarity) : 5,
+        nivel: n(a.level),
+        principal: {
+          tipo: GOOD_TO_STAT[a.mainStatKey] || a.mainStatKey || 'Vida',
+          valor: 0
+        },
+        secundarias: (Array.isArray(a.substats) ? a.substats : [])
+          .filter(s => s?.key)
+          .map(s => ({
+            tipo: GOOD_TO_STAT[s.key] || s.key,
+            valor: n(s.value)
+          }))
+      }));
+
+    return {
+      ...(c.id ? { id: c.id } : {}),
+      nombre,
+      ...(travelerElement ? { elemento: travelerElement } : {}),
+      nivel,
+      constelacion: n(c.constellation),
+      talentos: {
+        normal: n(c.talent?.auto) || 1,
+        elemental: n(c.talent?.skill) || 1,
+        definitiva: n(c.talent?.burst) || 1
+      },
+      ...(arma ? { arma } : {}),
+      ...(artefactos.length ? { artefactos } : {})
+    };
+  });
 }
