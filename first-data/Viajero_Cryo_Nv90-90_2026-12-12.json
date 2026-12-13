@@ -1,0 +1,253 @@
+{
+  "schema": "genshin-bitacora",
+  "version": 5,
+  "exportedAt": "2026-12-13T04:29:32.256Z",
+  "personajes": [
+    {
+      "id": "a03f5ad6-284c-4274-9bba-fe88cab813c1",
+      "nombre": "Viajero Cryo",
+      "nivel": "90/90",
+      "elemento": "Cryo",
+      "rareza": 5,
+      "constelacion": 4,
+      "amistad": 1,
+      "aquelarres": [],
+      "atributos": {
+        "vida": {
+          "base": 10875,
+          "extra": 5740
+        },
+        "ataque": {
+          "base": 823,
+          "extra": 1253
+        },
+        "defensa": {
+          "base": 683,
+          "extra": 268
+        },
+        "maestria": 16,
+        "probCrit": 51.3,
+        "danoCrit": 104.2,
+        "recarga": 120.1,
+        "bonos": [
+          {
+            "tipo": "Bono de Daño Cryo",
+            "valor": 0
+          }
+        ]
+      },
+      "arma": {
+        "nombre": "Hoja de Exáifanes",
+        "nivel": "90/90",
+        "refinamiento": 5,
+        "ataqueBase": 608,
+        "subestadistica": {
+          "tipo": "Prob. CRIT %",
+          "valor": 33.1
+        }
+      },
+      "talentos": {
+        "normal": 5,
+        "elemental": 2,
+        "definitiva": 9
+      },
+      "artefactos": [
+        {
+          "ranura": "Flor",
+          "nombre": "Satén Detenido en la Gloria",
+          "nivel": 12,
+          "conjunto": "Desilusión Congelada en las Sombras",
+          "principal": {
+            "tipo": "Vida",
+            "valor": 3155
+          },
+          "secundarias": [
+            {
+              "tipo": "DEF %",
+              "valor": 6.6
+            },
+            {
+              "tipo": "Prob. CRIT %",
+              "valor": 3.9
+            },
+            {
+              "tipo": "Vida %",
+              "valor": 8.7
+            },
+            {
+              "tipo": "Recarga de Energía %",
+              "valor": 9.7
+            }
+          ]
+        },
+        {
+          "ranura": "Pluma",
+          "nombre": "Pluma Detenida en la Creación",
+          "nivel": 12,
+          "conjunto": "Desilusión Congelada en las Sombras",
+          "principal": {
+            "tipo": "ATQ",
+            "valor": 205
+          },
+          "secundarias": [
+            {
+              "tipo": "Prob. CRIT %",
+              "valor": 3.1
+            },
+            {
+              "tipo": "DEF %",
+              "valor": 16
+            },
+            {
+              "tipo": "ATQ %",
+              "valor": 4.1
+            },
+            {
+              "tipo": "Vida",
+              "valor": 239
+            }
+          ]
+        },
+        {
+          "ranura": "Reloj",
+          "nombre": "Hora Detenida en el Despertar de un Gran Sueño",
+          "nivel": 13,
+          "conjunto": "Desilusión Congelada en las Sombras",
+          "principal": {
+            "tipo": "Porcentaje de ATQ %",
+            "valor": 32.8
+          },
+          "secundarias": [
+            {
+              "tipo": "Vida %",
+              "valor": 4.1
+            },
+            {
+              "tipo": "DEF %",
+              "valor": 12.4
+            },
+            {
+              "tipo": "Prob. CRIT %",
+              "valor": 6.2
+            },
+            {
+              "tipo": "Vida",
+              "valor": 239
+            }
+          ]
+        },
+        {
+          "ranura": "Cáliz",
+          "nombre": "Celebración Detenida en el Clamor",
+          "nivel": 16,
+          "conjunto": "Desilusión Congelada en las Sombras",
+          "principal": {
+            "tipo": "Porcentaje de ATQ %",
+            "valor": 38.7
+          },
+          "secundarias": [
+            {
+              "tipo": "ATQ",
+              "valor": 45
+            },
+            {
+              "tipo": "Maestría Elemental",
+              "valor": 16
+            },
+            {
+              "tipo": "Daño CRIT %",
+              "valor": 7.8
+            },
+            {
+              "tipo": "Recarga de Energía %",
+              "valor": 10.4
+            }
+          ]
+        },
+        {
+          "ranura": "Tiara",
+          "nombre": "Péndulos Detenidos en la Oscilación",
+          "nivel": 16,
+          "conjunto": "Desilusión Congelada en las Sombras",
+          "principal": {
+            "tipo": "Daño CRIT %",
+            "valor": 46.4
+          },
+          "secundarias": [
+            {
+              "tipo": "ATQ %",
+              "valor": 4.2
+            },
+            {
+              "tipo": "DEF",
+              "valor": 30
+            },
+            {
+              "tipo": "Vida",
+              "valor": 359
+            },
+            {
+              "tipo": "Vida %",
+              "valor": 3.3
+            }
+          ]
+        }
+      ],
+      "perfil": "personalizado",
+      "conjuntosActivos": {
+        "version": 1,
+        "tipo": "cuatro_piezas",
+        "patron": "5",
+        "equipadas": 5,
+        "maxPiezas": 5,
+        "sinConjunto": [],
+        "conjuntos": [
+          {
+            "nombre": "Desilusión Congelada en las Sombras",
+            "clave": "desilusion congelada en las sombras",
+            "piezas": 5,
+            "ranuras": [
+              "Flor",
+              "Pluma",
+              "Reloj",
+              "Cáliz",
+              "Tiara"
+            ],
+            "umbrales": [
+              2,
+              4
+            ],
+            "bonosActivos": [
+              2,
+              4
+            ],
+            "activo": true,
+            "faltanParaSiguiente": 0,
+            "catalogo": true
+          }
+        ],
+        "bonosActivos": [
+          {
+            "conjunto": "Desilusión Congelada en las Sombras",
+            "clave": "desilusion congelada en las sombras",
+            "piezas": 2
+          },
+          {
+            "conjunto": "Desilusión Congelada en las Sombras",
+            "clave": "desilusion congelada en las sombras",
+            "piezas": 4
+          }
+        ],
+        "sueltas": []
+      },
+      "analisis": {
+        "vida": 16615,
+        "ataque": 2076,
+        "defensa": 951,
+        "cv": 34.199999999999996,
+        "ratio": 2.0311890838206628,
+        "critExpected": 1.534546
+      }
+    }
+  ]
+}

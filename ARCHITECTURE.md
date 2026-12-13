@@ -180,9 +180,11 @@ Las pruebas actuales cubren:
 - `tests/domain.test.js`: modelo, normalización y métricas.
 - `tests/filters.test.js`: filtros y selección.
 - `tests/sets.test.js`: conjuntos y catálogo.
-- `tests/services.test.js`: exportación, importación, imágenes y restricciones de servicios.
+- `tests/services.test.js`: exportación, importación GOOD, imágenes y restricciones de servicios.
 - `tests/store.test.js`: store y acciones.
 - `tests/ui.test.js`: restricciones de UI y estado.
+- `tests/editorDraft.test.js`: rutas, sincronización y aislamiento del borrador.
+- `tests/cloudQueue.test.js`: cola local, cambios remotos, conflictos y persistencia.
 
 Si una tarea cambia comportamiento, añade una prueba enfocada al archivo existente correspondiente. No cambies una prueba solo para aceptar una refactorización.
 
