@@ -328,5 +328,21 @@ export const SET_CATALOG = [
 			2: 'Mientras el portador está en estado de bendición noctámbula y en combate, el daño que inflige aumenta en un 15%.',
 			4: 'Cuando el portador consume 1 pt. de noctambulismo mientras está en combate, su Prob. CRIT aumenta en un 40% durante 6 s (máximo una vez cada 1 s).'
 		}
+	},
+	{
+		nombre: 'Serenata de la Luna de Seda',
+		aliases: ["Silken Moon's Serenade"],
+		bonos: {
+			2: 'Recarga de Energía +20%.',
+			4: 'Al infligir Daño Elemental, otorga el efecto de «luna refulgente: devoción» durante 8 s: cuando el presagio lunar del equipo es resplandor naciente o resplandor ascendente, aumenta la Maestría Elemental de todos los miembros del equipo en 60 o 120 pts. respectivamente (puede activarse incluso si el portador está en el equipo pero no en combate). Además, el daño de las Reacciones Lunares de todos los miembros del equipo aumenta en un 10% por cada efecto de «luna refulgente» distinto que tengan los personajes. Los efectos de «luna refulgente» no pueden acumularse.'
+		}
+	},
+	{
+		nombre: 'Instructor',
+		aliases: ['Instructor'],
+		bonos: {
+			2: 'Maestría Elemental +80 pts.',
+			4: 'Después de activar una Reacción Elemental, aumenta la Maestría Elemental de todos los miembros del equipo en 120 pts. durante 8 s.'
+		}
 	}
 ];

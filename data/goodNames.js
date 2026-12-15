@@ -260,6 +260,14 @@ export const GOOD_CHARACTER_NAMES = {
   "Vesna": "Vesna",
   "Vodyanitsa": "Vodyanitsa",
   "Wanderer": "Wanderer",
+  "Aino": "Aino",
+  "Alyosha": "Aliosha",
+  "Jahoda": "Jahoda",
+  "LanYan": "LanYan",
+  "Linnea": "Linnea",
+  "Manekina": "Manekina",
+  "Prune": "Prune",
+  "Valeriy": "Valeriy",
   "Wriothesley": "Wriothesley",
   "Xiangling": "Xiangling",
   "Xianyun": "Xianyun",
@@ -316,7 +324,7 @@ export const GOOD_CHARACTER_METADATA = {
   KujouSara: { elemento: 'Electro', rareza: 4 },
   KukiShinobu: { elemento: 'Electro', rareza: 4 },
   LanYan: { elemento: 'Anemo', rareza: 4 },
-  Linnea: { elemento: 'Cryo', rareza: 5 },
+  Linnea: { elemento: 'Geo', rareza: 5 },
   Lisa: { elemento: 'Electro', rareza: 4 },
   Lynette: { elemento: 'Anemo', rareza: 4 },
   Mika: { elemento: 'Cryo', rareza: 4 },
@@ -336,5 +344,13 @@ export const GOOD_CHARACTER_METADATA = {
   Xinyan: { elemento: 'Pyro', rareza: 4 },
   Yanfei: { elemento: 'Pyro', rareza: 4 },
   Yaoyao: { elemento: 'Dendro', rareza: 4 },
-  YunJin: { elemento: 'Geo', rareza: 4 }
+  YunJin: { elemento: 'Geo', rareza: 4 },
+  Alyosha: { elemento: 'Electro', rareza: 4 },
+  Aliosha: { elemento: 'Electro', rareza: 4 },
+  Manekina: { elemento: 'Cryo', rareza: 4 },
+  Prune: { elemento: 'Anemo', rareza: 4 },
+  Valeriy: { elemento: 'Electro', rareza: 4 },
+  
+  Valeriy: { elemento: 'Electro', rareza: 4 },
+  Vodyanitsa: { elemento: 'Hydro', rareza: 5 }
 };

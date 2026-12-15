@@ -4,6 +4,14 @@ import { GOOD_WEAPON_NAMES } from '../../data/weapons.js';
 import {
   GOOD_ARTIFACT_SET_NAMES, GOOD_CHARACTER_NAMES, GOOD_CHARACTER_METADATA
 } from '../../data/goodNames.js';
+import { FIVE_STAR_CHARACTERS } from '../../data/characterBaseStats.js';
+import { calculateWeaponStats } from '../../data/weaponBaseStats.js';
+import {
+  calculateBuildStats,
+  computeSetBonuses,
+  computeDerivedAnalysis,
+  calculateArtifactMainStat
+} from './buildCalculator.js';
 
 const GOOD_SLOTS = {
   Flor: 'flower',
@@ -75,6 +83,7 @@ export class GOODExportError extends Error {
     super(message);
     this.name = 'GOODExportError';
   }
+
 }
 
 function goodLevel(value) {
@@ -306,7 +315,7 @@ export function parseGOODImport(rawObj) {
         ...artifacts.map(a => a?.location)
       ].filter(Boolean))].map(key => ({ key, level: 90, ascension: 6, constellation: 0 }));
 
-  return charEntries.map(c => {
+  return charEntries.map((c, charIndex) => {
     const rawKey = String(c.key ?? '').trim();
     const isTraveler = rawKey.startsWith('Traveler');
     const travelerElement = TRAVELER_ELEMENT_MAP[rawKey];
@@ -316,29 +325,59 @@ export function parseGOODImport(rawObj) {
       || GOOD_KEY_TO_CHAR.get(lookupKey)
       || (travelerElement ? `Viajero ${travelerElement}` : rawKey);
 
-    const maxLvl = ASCENSION_MAX_LEVEL[n(c.ascension)] ?? 90;
-    const nivel = `${n(c.level) || 1}/${maxLvl}`;
-    const matchesLocation = loc => loc === rawKey || (isTraveler && loc === 'Traveler');
+    const charLevel = n(c.level) || 1;
+    const charAscension = n(c.ascension) || 0;
+    const maxLvl = ASCENSION_MAX_LEVEL[charAscension] ?? 90;
+    const nivel = `${charLevel}/${maxLvl}`;
+
+    // Match location: exact key, or Traveler alias, or empty location (assign to first/only char)
+    const matchesLocation = loc => {
+      if (!loc) return charEntries.length === 1 || charIndex === 0;
+      return loc === rawKey || (isTraveler && loc === 'Traveler');
+    };
 
     const equippedWeapon = weapons.find(w => matchesLocation(w?.location));
-    const arma = equippedWeapon
-      ? {
-          nombre: GOOD_KEY_TO_WEAPON.get(equippedWeapon.key) || equippedWeapon.key,
-          nivel: `${n(equippedWeapon.level) || 1}/${ASCENSION_MAX_LEVEL[n(equippedWeapon.ascension)] ?? 90}`,
-          refinamiento: n(equippedWeapon.refinement) || 1
-        }
-      : undefined;
+    let arma = undefined;
+    if (equippedWeapon) {
+      const weaponGoodKey = equippedWeapon.key;
+      const weaponName = GOOD_KEY_TO_WEAPON.get(weaponGoodKey) || weaponGoodKey;
+      const weaponLevel = n(equippedWeapon.level) || 1;
+      const weaponAscension = n(equippedWeapon.ascension) || 0;
+      const weaponMaxLvl = ASCENSION_MAX_LEVEL[weaponAscension] ?? 90;
+      const weaponStats = calculateWeaponStats(weaponGoodKey, weaponLevel, weaponAscension);
+      
+      arma = {
+        nombre: weaponName,
+        nivel: `${weaponLevel}/${weaponMaxLvl}`,
+        refinamiento: n(equippedWeapon.refinement) || 1,
+        ataqueBase: weaponStats.ataqueBase,
+        subestadistica: weaponStats.subestadistica
+      };
+    }
 
-    const artefactos = artifacts
-      .filter(a => matchesLocation(a?.location))
-      .map(a => ({
-        ranura: GOOD_TO_SLOT[a.slotKey] || 'Flor',
-        conjunto: GOOD_KEY_TO_SET.get(a.setKey) || a.setKey,
-        rareza: [3, 4, 5].includes(n(a.rarity)) ? n(a.rarity) : 5,
-        nivel: n(a.level),
+    const artefactsGOOD = artifacts.filter(a => matchesLocation(a?.location));
+
+    const artefactos = artefactsGOOD.map(a => {
+      const goodMainStatKey = a.mainStatKey || 'hp';
+      const mainStatKey = GOOD_TO_STAT[goodMainStatKey] || goodMainStatKey || 'Vida';
+      const lvl = n(a.level) || 0;
+      const rar = [3, 4, 5].includes(n(a.rarity)) ? n(a.rarity) : 5;
+      const mainStatValue = a.mainStatValue ?? a.value ?? calculateArtifactMainStat(goodMainStatKey, lvl, rar);
+
+      // Generate artifact name from set + slot
+      const setName = GOOD_KEY_TO_SET.get(a.setKey) || a.setKey;
+      const slotName = GOOD_TO_SLOT[a.slotKey] || 'Flor';
+      const artifactName = `${slotName} del ${setName}`;
+
+      return {
+        ranura: slotName,
+        nombre: artifactName,
+        conjunto: setName,
+        rareza: rar,
+        nivel: lvl,
         principal: {
-          tipo: GOOD_TO_STAT[a.mainStatKey] || a.mainStatKey || 'Vida',
-          valor: 0
+          tipo: mainStatKey,
+          valor: mainStatValue
         },
         secundarias: (Array.isArray(a.substats) ? a.substats : [])
           .filter(s => s?.key)
@@ -346,22 +385,57 @@ export function parseGOODImport(rawObj) {
             tipo: GOOD_TO_STAT[s.key] || s.key,
             valor: n(s.value)
           }))
-      }));
+      };
+    });
+
+    // Prepare weapon object for calculator
+    const weaponForCalc = arma ? {
+      key: equippedWeapon.key,
+      nombre: arma.nombre,
+      nivel: n(arma.nivel?.split('/')[0]) || 1,
+      ascension: n(arma.nivel?.split('/')[1]) ? goodAscension(arma.nivel) : 0
+    } : null;
+
+    // Calculate full build stats using the new calculator
+    const fullStats = calculateBuildStats({
+      characterKey: rawKey,
+      level: charLevel,
+      ascension: charAscension,
+      weapon: weaponForCalc,
+      artifacts: artefactsGOOD
+    });
+
+    // Compute set bonuses
+    const { conjuntosActivos } = computeSetBonuses(artefactsGOOD);
+
+    // Compute derived analysis
+    const analisis = computeDerivedAnalysis(fullStats, artefactsGOOD);
+
+    // Generate UUID if not provided
+    const characterId = c.id || crypto.randomUUID();
+
+    const is5Star = FIVE_STAR_CHARACTERS.has(rawKey);
+    const defaultPerfil = 'personalizado';
 
     return {
-      ...(c.id ? { id: c.id } : {}),
+      id: characterId,
       nombre,
       elemento: c.elemento || metadata.elemento || travelerElement || 'Anemo',
-      rareza: c.rareza ?? metadata.rareza ?? 4,
+      rareza: c.rareza ?? metadata.rareza ?? (is5Star ? 5 : 4),
       nivel,
       constelacion: n(c.constellation),
+      aquelarres: [],
       talentos: {
         normal: n(c.talent?.auto) || 1,
         elemental: n(c.talent?.skill) || 1,
         definitiva: n(c.talent?.burst) || 1
       },
+      atributos: fullStats,
       ...(arma ? { arma } : {}),
-      ...(artefactos.length ? { artefactos } : {})
+      ...(artefactos.length ? { artefactos } : {}),
+      perfil: defaultPerfil,
+      conjuntosActivos,
+      analisis
     };
   });
 }

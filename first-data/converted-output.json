@@ -1,0 +1,9004 @@
+[
+  {
+    "id": "a07c4938-e2bf-4570-a6fa-1a34bb08e0d1",
+    "nombre": "Viajero Cryo",
+    "elemento": "Cryo",
+    "rareza": 5,
+    "nivel": "90/90",
+    "constelacion": 5,
+    "aquelarres": [],
+    "talentos": {
+      "normal": 5,
+      "elemental": 6,
+      "definitiva": 9
+    },
+    "atributos": {
+      "vida": {
+        "base": 2047,
+        "extra": 2338
+      },
+      "ataque": {
+        "base": 49,
+        "extra": 138
+      },
+      "defensa": {
+        "base": 123,
+        "extra": 73
+      },
+      "maestria": 16,
+      "probCrit": 18.2,
+      "danoCrit": 72.3,
+      "recarga": 120.1,
+      "bonos": []
+    },
+    "artefactos": [
+      {
+        "ranura": "Flor",
+        "nombre": "Flor del Desilusión Congelada en las Sombras",
+        "conjunto": "Desilusión Congelada en las Sombras",
+        "rareza": 5,
+        "nivel": 12,
+        "principal": {
+          "tipo": "Vida",
+          "valor": 1171
+        },
+        "secundarias": [
+          {
+            "tipo": "DEF %",
+            "valor": 6.6
+          },
+          {
+            "tipo": "Prob. CRIT %",
+            "valor": 3.9
+          },
+          {
+            "tipo": "Vida %",
+            "valor": 8.7
+          },
+          {
+            "tipo": "Recarga de Energía %",
+            "valor": 9.7
+          }
+        ]
+      },
+      {
+        "ranura": "Pluma",
+        "nombre": "Pluma del Desilusión Congelada en las Sombras",
+        "conjunto": "Desilusión Congelada en las Sombras",
+        "rareza": 5,
+        "nivel": 12,
+        "principal": {
+          "tipo": "ATQ",
+          "valor": 70
+        },
+        "secundarias": [
+          {
+            "tipo": "Prob. CRIT %",
+            "valor": 3.1
+          },
+          {
+            "tipo": "DEF %",
+            "valor": 16
+          },
+          {
+            "tipo": "ATQ %",
+            "valor": 4.1
+          },
+          {
+            "tipo": "Vida",
+            "valor": 239
+          }
+        ]
+      },
+      {
+        "ranura": "Reloj",
+        "nombre": "Reloj del Virtuoso Corredor de Lava",
+        "conjunto": "Virtuoso Corredor de Lava",
+        "rareza": 5,
+        "nivel": 13,
+        "principal": {
+          "tipo": "ATQ %",
+          "valor": 9.2
+        },
+        "secundarias": [
+          {
+            "tipo": "Vida %",
+            "valor": 4.1
+          },
+          {
+            "tipo": "DEF %",
+            "valor": 12.4
+          },
+          {
+            "tipo": "Prob. CRIT %",
+            "valor": 6.2
+          },
+          {
+            "tipo": "Vida",
+            "valor": 239
+          }
+        ]
+      },
+      {
+        "ranura": "Cáliz",
+        "nombre": "Cáliz del Desilusión Congelada en las Sombras",
+        "conjunto": "Desilusión Congelada en las Sombras",
+        "rareza": 5,
+        "nivel": 16,
+        "principal": {
+          "tipo": "ATQ %",
+          "valor": 10.5
+        },
+        "secundarias": [
+          {
+            "tipo": "ATQ",
+            "valor": 45
+          },
+          {
+            "tipo": "Maestría Elemental",
+            "valor": 16
+          },
+          {
+            "tipo": "Daño CRIT %",
+            "valor": 7.8
+          },
+          {
+            "tipo": "Recarga de Energía %",
+            "valor": 10.4
+          }
+        ]
+      },
+      {
+        "ranura": "Tiara",
+        "nombre": "Tiara del Desilusión Congelada en las Sombras",
+        "conjunto": "Desilusión Congelada en las Sombras",
+        "rareza": 4,
+        "nivel": 16,
+        "principal": {
+          "tipo": "Daño CRIT %",
+          "valor": 14.5
+        },
+        "secundarias": [
+          {
+            "tipo": "ATQ %",
+            "valor": 4.2
+          },
+          {
+            "tipo": "DEF",
+            "valor": 30
+          },
+          {
+            "tipo": "Vida",
+            "valor": 359
+          },
+          {
+            "tipo": "Vida %",
+            "valor": 3.3
+          }
+        ]
+      }
+    ],
+    "perfil": "personalizado",
+    "conjuntosActivos": {
+      "version": 1,
+      "tipo": "cuatro_piezas",
+      "patron": "5",
+      "equipadas": 5,
+      "maxPiezas": 4,
+      "sinConjunto": [
+        "Reloj"
+      ],
+      "conjuntos": [
+        {
+          "nombre": "Desilusión Congelada en las Sombras",
+          "clave": "disenchantmentindeepshadow",
+          "piezas": 4,
+          "ranuras": [
+            "Flor",
+            "Pluma",
+            "Cáliz",
+            "Tiara"
+          ],
+          "umbrales": [
+            2,
+            4
+          ],
+          "bonosActivos": [
+            2,
+            4
+          ],
+          "activo": true,
+          "faltanParaSiguiente": 0,
+          "catalogo": true
+        }
+      ],
+      "bonosActivos": [
+        {
+          "conjunto": "Desilusión Congelada en las Sombras",
+          "clave": "disenchantmentindeepshadow",
+          "piezas": 4
+        },
+        {
+          "conjunto": "Desilusión Congelada en las Sombras",
+          "clave": "disenchantmentindeepshadow",
+          "piezas": 2
+        }
+      ],
+      "sueltas": [
+        {
+          "ranura": "Reloj",
+          "conjunto": "Virtuoso Corredor de Lava"
+        }
+      ]
+    },
+    "analisis": {
+      "cv": 108.7,
+      "ratio": 3.9725,
+      "critExpected": 1.131586
+    }
+  },
+  {
+    "id": "5028ff79-281c-4460-9d9b-3ecce3860da7",
+    "nombre": "Clorinde",
+    "elemento": "Electro",
+    "rareza": 5,
+    "nivel": "80/80",
+    "constelacion": 0,
+    "aquelarres": [],
+    "talentos": {
+      "normal": 2,
+      "elemental": 6,
+      "definitiva": 6
+    },
+    "atributos": {
+      "vida": {
+        "base": 2119,
+        "extra": 1910
+      },
+      "ataque": {
+        "base": 58,
+        "extra": 219
+      },
+      "defensa": {
+        "base": 126,
+        "extra": 133
+      },
+      "maestria": 40,
+      "probCrit": 21.2,
+      "danoCrit": 77.9,
+      "recarga": 125.9,
+      "bonos": [
+        {
+          "tipo": "Bono de Daño Electro",
+          "valor": 10.4
+        }
+      ]
+    },
+    "artefactos": [
+      {
+        "ranura": "Flor",
+        "nombre": "Flor del Fragmento de la Armonía Fantasiosa",
+        "conjunto": "Fragmento de la Armonía Fantasiosa",
+        "rareza": 5,
+        "nivel": 17,
+        "principal": {
+          "tipo": "Vida",
+          "valor": 1402
+        },
+        "secundarias": [
+          {
+            "tipo": "ATQ %",
+            "valor": 9.9
+          },
+          {
+            "tipo": "Daño CRIT %",
+            "valor": 12.4
+          },
+          {
+            "tipo": "Prob. CRIT %",
+            "valor": 6.2
+          },
+          {
+            "tipo": "DEF",
+            "valor": 16
+          }
+        ]
+      },
+      {
+        "ranura": "Pluma",
+        "nombre": "Pluma del Fragmento de la Armonía Fantasiosa",
+        "conjunto": "Fragmento de la Armonía Fantasiosa",
+        "rareza": 5,
+        "nivel": 16,
+        "principal": {
+          "tipo": "ATQ",
+          "valor": 84
+        },
+        "secundarias": [
+          {
+            "tipo": "Recarga de Energía %",
+            "valor": 16.8
+          },
+          {
+            "tipo": "Maestría Elemental",
+            "valor": 21
+          },
+          {
+            "tipo": "ATQ %",
+            "valor": 9.3
+          },
+          {
+            "tipo": "DEF",
+            "valor": 39
+          }
+        ]
+      },
+      {
+        "ranura": "Reloj",
+        "nombre": "Reloj del Fragmento de la Armonía Fantasiosa",
+        "conjunto": "Fragmento de la Armonía Fantasiosa",
+        "rareza": 5,
+        "nivel": 16,
+        "principal": {
+          "tipo": "ATQ %",
+          "valor": 10.5
+        },
+        "secundarias": [
+          {
+            "tipo": "DEF %",
+            "valor": 11.7
+          },
+          {
+            "tipo": "Prob. CRIT %",
+            "valor": 3.9
+          },
+          {
+            "tipo": "Vida",
+            "valor": 508
+          },
+          {
+            "tipo": "ATQ",
+            "valor": 37
+          }
+        ]
+      },
+      {
+        "ranura": "Cáliz",
+        "nombre": "Cáliz del Fragmento de la Armonía Fantasiosa",
+        "conjunto": "Fragmento de la Armonía Fantasiosa",
+        "rareza": 5,
+        "nivel": 16,
+        "principal": {
+          "tipo": "Bono de Daño Electro",
+          "valor": 5.2
+        },
+        "secundarias": [
+          {
+            "tipo": "Maestría Elemental",
+            "valor": 19
+          },
+          {
+            "tipo": "DEF",
+            "valor": 44
+          },
+          {
+            "tipo": "ATQ",
+            "valor": 53
+          },
+          {
+            "tipo": "Recarga de Energía %",
+            "valor": 9.1
+          }
+        ]
+      },
+      {
+        "ranura": "Tiara",
+        "nombre": "Tiara del Final del Gladiador",
+        "conjunto": "Final del Gladiador",
+        "rareza": 5,
+        "nivel": 8,
+        "principal": {
+          "tipo": "Prob. CRIT %",
+          "valor": 6.1
+        },
+        "secundarias": [
+          {
+            "tipo": "ATQ",
+            "valor": 14
+          },
+          {
+            "tipo": "Daño CRIT %",
+            "valor": 15.5
+          },
+          {
+            "tipo": "ATQ %",
+            "valor": 5.3
+          },
+          {
+            "tipo": "DEF",
+            "valor": 19
+          }
+        ]
+      }
+    ],
+    "perfil": "personalizado",
+    "conjuntosActivos": {
+      "version": 1,
+      "tipo": "cuatro_piezas",
+      "patron": "5",
+      "equipadas": 5,
+      "maxPiezas": 4,
+      "sinConjunto": [
+        "Tiara"
+      ],
+      "conjuntos": [
+        {
+          "nombre": "Fragmento de la Armonía Fantasiosa",
+          "clave": "fragmentofharmonicwhimsy",
+          "piezas": 4,
+          "ranuras": [
+            "Flor",
+            "Pluma",
+            "Reloj",
+            "Cáliz"
+          ],
+          "umbrales": [
+            2,
+            4
+          ],
+          "bonosActivos": [
+            2,
+            4
+          ],
+          "activo": true,
+          "faltanParaSiguiente": 0,
+          "catalogo": true
+        }
+      ],
+      "bonosActivos": [
+        {
+          "conjunto": "Fragmento de la Armonía Fantasiosa",
+          "clave": "fragmentofharmonicwhimsy",
+          "piezas": 4
+        },
+        {
+          "conjunto": "Fragmento de la Armonía Fantasiosa",
+          "clave": "fragmentofharmonicwhimsy",
+          "piezas": 2
+        }
+      ],
+      "sueltas": [
+        {
+          "ranura": "Tiara",
+          "conjunto": "Final del Gladiador"
+        }
+      ]
+    },
+    "analisis": {
+      "cv": 120.3,
+      "ratio": 3.6745,
+      "critExpected": 1.165148
+    }
+  },
+  {
+    "id": "495a4808-696f-4d3b-8a08-146bd5c0c708",
+    "nombre": "Diluc",
+    "elemento": "Pyro",
+    "rareza": 5,
+    "nivel": "80/80",
+    "constelacion": 1,
+    "aquelarres": [],
+    "talentos": {
+      "normal": 4,
+      "elemental": 8,
+      "definitiva": 8
+    },
+    "atributos": {
+      "vida": {
+        "base": 2214,
+        "extra": 1649
+      },
+      "ataque": {
+        "base": 396,
+        "extra": 326
+      },
+      "defensa": {
+        "base": 126,
+        "extra": 67
+      },
+      "maestria": 100,
+      "probCrit": 46.4,
+      "danoCrit": 61.6,
+      "recarga": 116.9,
+      "bonos": [
+        {
+          "tipo": "Bono de Daño Pyro",
+          "valor": 20.2
+        }
+      ]
+    },
+    "arma": {
+      "nombre": "Médula de la Serpiente Marina",
+      "nivel": "60/60",
+      "refinamiento": 1,
+      "ataqueBase": 340,
+      "subestadistica": {
+        "tipo": "Prob. CRIT %",
+        "valor": 27.6
+      }
+    },
+    "artefactos": [
+      {
+        "ranura": "Flor",
+        "nombre": "Flor del Bruja Carmesí en Llamas",
+        "conjunto": "Bruja Carmesí en Llamas",
+        "rareza": 5,
+        "nivel": 12,
+        "principal": {
+          "tipo": "Vida",
+          "valor": 1171
+        },
+        "secundarias": [
+          {
+            "tipo": "Maestría Elemental",
+            "valor": 21
+          },
+          {
+            "tipo": "ATQ",
+            "valor": 37
+          },
+          {
+            "tipo": "ATQ %",
+            "valor": 8.2
+          },
+          {
+            "tipo": "Prob. CRIT %",
+            "valor": 3.1
+          }
+        ]
+      },
+      {
+        "ranura": "Pluma",
+        "nombre": "Pluma del Bruja Carmesí en Llamas",
+        "conjunto": "Bruja Carmesí en Llamas",
+        "rareza": 5,
+        "nivel": 12,
+        "principal": {
+          "tipo": "ATQ",
+          "valor": 70
+        },
+        "secundarias": [
+          {
+            "tipo": "DEF",
+            "valor": 23
+          },
+          {
+            "tipo": "ATQ %",
+            "valor": 5.8
+          },
+          {
+            "tipo": "Maestría Elemental",
+            "valor": 58
+          },
+          {
+            "tipo": "Daño CRIT %",
+            "valor": 5.4
+          }
+        ]
+      },
+      {
+        "ranura": "Reloj",
+        "nombre": "Reloj del Bruja Carmesí en Llamas",
+        "conjunto": "Bruja Carmesí en Llamas",
+        "rareza": 5,
+        "nivel": 12,
+        "principal": {
+          "tipo": "ATQ %",
+          "valor": 9.2
+        },
+        "secundarias": [
+          {
+            "tipo": "Vida",
+            "valor": 209
+          },
+          {
+            "tipo": "Recarga de Energía %",
+            "valor": 10.4
+          },
+          {
+            "tipo": "Prob. CRIT %",
+            "valor": 3.5
+          },
+          {
+            "tipo": "ATQ",
+            "valor": 37
+          }
+        ]
+      },
+      {
+        "ranura": "Cáliz",
+        "nombre": "Cáliz del Cazador Fantasmal",
+        "conjunto": "Cazador Fantasmal",
+        "rareza": 5,
+        "nivel": 8,
+        "principal": {
+          "tipo": "Bono de Daño Pyro",
+          "valor": 2.6
+        },
+        "secundarias": [
+          {
+            "tipo": "Daño CRIT %",
+            "valor": 6.2
+          },
+          {
+            "tipo": "Recarga de Energía %",
+            "valor": 6.5
+          },
+          {
+            "tipo": "ATQ",
+            "valor": 35
+          },
+          {
+            "tipo": "Maestría Elemental",
+            "valor": 21
+          }
+        ]
+      },
+      {
+        "ranura": "Tiara",
+        "nombre": "Tiara del Bruja Carmesí en Llamas",
+        "conjunto": "Bruja Carmesí en Llamas",
+        "rareza": 5,
+        "nivel": 12,
+        "principal": {
+          "tipo": "Prob. CRIT %",
+          "valor": 7.2
+        },
+        "secundarias": [
+          {
+            "tipo": "ATQ",
+            "valor": 37
+          },
+          {
+            "tipo": "DEF",
+            "valor": 44
+          },
+          {
+            "tipo": "ATQ %",
+            "valor": 4.7
+          },
+          {
+            "tipo": "Vida",
+            "valor": 269
+          }
+        ]
+      }
+    ],
+    "perfil": "personalizado",
+    "conjuntosActivos": {
+      "version": 1,
+      "tipo": "cuatro_piezas",
+      "patron": "5",
+      "equipadas": 5,
+      "maxPiezas": 4,
+      "sinConjunto": [
+        "Cáliz"
+      ],
+      "conjuntos": [
+        {
+          "nombre": "Bruja Carmesí en Llamas",
+          "clave": "crimsonwitchofflames",
+          "piezas": 4,
+          "ranuras": [
+            "Flor",
+            "Pluma",
+            "Reloj",
+            "Tiara"
+          ],
+          "umbrales": [
+            2,
+            4
+          ],
+          "bonosActivos": [
+            2,
+            4
+          ],
+          "activo": true,
+          "faltanParaSiguiente": 0,
+          "catalogo": true
+        }
+      ],
+      "bonosActivos": [
+        {
+          "conjunto": "Bruja Carmesí en Llamas",
+          "clave": "crimsonwitchofflames",
+          "piezas": 4
+        },
+        {
+          "conjunto": "Bruja Carmesí en Llamas",
+          "clave": "crimsonwitchofflames",
+          "piezas": 2
+        }
+      ],
+      "sueltas": [
+        {
+          "ranura": "Cáliz",
+          "conjunto": "Cazador Fantasmal"
+        }
+      ]
+    },
+    "analisis": {
+      "cv": 154.4,
+      "ratio": 1.3276,
+      "critExpected": 1.285824
+    }
+  },
+  {
+    "id": "b46fc2f7-17eb-47bf-a365-e660304480a5",
+    "nombre": "Kamisato Ayaka",
+    "elemento": "Cryo",
+    "rareza": 5,
+    "nivel": "80/80",
+    "constelacion": 0,
+    "aquelarres": [],
+    "talentos": {
+      "normal": 6,
+      "elemental": 6,
+      "definitiva": 1
+    },
+    "atributos": {
+      "vida": {
+        "base": 1981,
+        "extra": 1757
+      },
+      "ataque": {
+        "base": 508,
+        "extra": 263
+      },
+      "defensa": {
+        "base": 122,
+        "extra": 185
+      },
+      "maestria": 60,
+      "probCrit": 21.4,
+      "danoCrit": 81.1,
+      "recarga": 116.2,
+      "bonos": [
+        {
+          "tipo": "Bono de Daño Cryo",
+          "valor": 25.4
+        }
+      ]
+    },
+    "arma": {
+      "nombre": "Espada Amenoma Gemela",
+      "nivel": "90/90",
+      "refinamiento": 1,
+      "ataqueBase": 454,
+      "subestadistica": {
+        "tipo": "ATQ %",
+        "valor": 55.1
+      }
+    },
+    "artefactos": [
+      {
+        "ranura": "Flor",
+        "nombre": "Flor del Nómada del Invierno",
+        "conjunto": "Nómada del Invierno",
+        "rareza": 5,
+        "nivel": 12,
+        "principal": {
+          "tipo": "Vida",
+          "valor": 1171
+        },
+        "secundarias": [
+          {
+            "tipo": "ATQ %",
+            "valor": 4.7
+          },
+          {
+            "tipo": "DEF %",
+            "valor": 5.8
+          },
+          {
+            "tipo": "ATQ",
+            "valor": 18
+          },
+          {
+            "tipo": "Daño CRIT %",
+            "valor": 17.1
+          }
+        ]
+      },
+      {
+        "ranura": "Pluma",
+        "nombre": "Pluma del Nómada del Invierno",
+        "conjunto": "Nómada del Invierno",
+        "rareza": 5,
+        "nivel": 20,
+        "principal": {
+          "tipo": "ATQ",
+          "valor": 119
+        },
+        "secundarias": [
+          {
+            "tipo": "Recarga de Energía %",
+            "valor": 16.2
+          },
+          {
+            "tipo": "Prob. CRIT %",
+            "valor": 2.7
+          },
+          {
+            "tipo": "Daño CRIT %",
+            "valor": 14
+          },
+          {
+            "tipo": "DEF %",
+            "valor": 13.1
+          }
+        ]
+      },
+      {
+        "ranura": "Reloj",
+        "nombre": "Reloj del Nómada del Invierno",
+        "conjunto": "Nómada del Invierno",
+        "rareza": 5,
+        "nivel": 16,
+        "principal": {
+          "tipo": "ATQ %",
+          "valor": 10.5
+        },
+        "secundarias": [
+          {
+            "tipo": "Maestría Elemental",
+            "valor": 23
+          },
+          {
+            "tipo": "DEF",
+            "valor": 37
+          },
+          {
+            "tipo": "Vida",
+            "valor": 239
+          },
+          {
+            "tipo": "Vida %",
+            "valor": 13.4
+          }
+        ]
+      },
+      {
+        "ranura": "Cáliz",
+        "nombre": "Cáliz del Virtuoso Corredor de Lava",
+        "conjunto": "Virtuoso Corredor de Lava",
+        "rareza": 5,
+        "nivel": 17,
+        "principal": {
+          "tipo": "Bono de Daño Cryo",
+          "valor": 5.2
+        },
+        "secundarias": [
+          {
+            "tipo": "ATQ",
+            "valor": 14
+          },
+          {
+            "tipo": "Vida %",
+            "valor": 4.1
+          },
+          {
+            "tipo": "Prob. CRIT %",
+            "valor": 5.4
+          },
+          {
+            "tipo": "DEF",
+            "valor": 74
+          }
+        ]
+      },
+      {
+        "ranura": "Tiara",
+        "nombre": "Tiara del Nómada del Invierno",
+        "conjunto": "Nómada del Invierno",
+        "rareza": 5,
+        "nivel": 16,
+        "principal": {
+          "tipo": "Prob. CRIT %",
+          "valor": 8.3
+        },
+        "secundarias": [
+          {
+            "tipo": "DEF %",
+            "valor": 13.1
+          },
+          {
+            "tipo": "DEF",
+            "valor": 35
+          },
+          {
+            "tipo": "ATQ",
+            "valor": 35
+          },
+          {
+            "tipo": "Maestría Elemental",
+            "valor": 37
+          }
+        ]
+      }
+    ],
+    "perfil": "personalizado",
+    "conjuntosActivos": {
+      "version": 1,
+      "tipo": "cuatro_piezas",
+      "patron": "5",
+      "equipadas": 5,
+      "maxPiezas": 4,
+      "sinConjunto": [
+        "Cáliz"
+      ],
+      "conjuntos": [
+        {
+          "nombre": "Nómada del Invierno",
+          "clave": "blizzardstrayer",
+          "piezas": 4,
+          "ranuras": [
+            "Flor",
+            "Pluma",
+            "Reloj",
+            "Tiara"
+          ],
+          "umbrales": [
+            2,
+            4
+          ],
+          "bonosActivos": [
+            2,
+            4
+          ],
+          "activo": true,
+          "faltanParaSiguiente": 0,
+          "catalogo": true
+        }
+      ],
+      "bonosActivos": [
+        {
+          "conjunto": "Nómada del Invierno",
+          "clave": "blizzardstrayer",
+          "piezas": 4
+        },
+        {
+          "conjunto": "Nómada del Invierno",
+          "clave": "blizzardstrayer",
+          "piezas": 2
+        }
+      ],
+      "sueltas": [
+        {
+          "ranura": "Cáliz",
+          "conjunto": "Virtuoso Corredor de Lava"
+        }
+      ]
+    },
+    "analisis": {
+      "cv": 123.9,
+      "ratio": 3.7897,
+      "critExpected": 1.173554
+    }
+  },
+  {
+    "id": "45cf20b8-f47f-4ac4-8b2e-54855a595f81",
+    "nombre": "Furina",
+    "elemento": "Hydro",
+    "rareza": 5,
+    "nivel": "70/70",
+    "constelacion": 0,
+    "aquelarres": [],
+    "talentos": {
+      "normal": 1,
+      "elemental": 6,
+      "definitiva": 5
+    },
+    "atributos": {
+      "vida": {
+        "base": 1973,
+        "extra": 2671
+      },
+      "ataque": {
+        "base": 645,
+        "extra": 332
+      },
+      "defensa": {
+        "base": 102,
+        "extra": 133
+      },
+      "maestria": 44,
+      "probCrit": 38.9,
+      "danoCrit": 71,
+      "recarga": 114.9,
+      "bonos": []
+    },
+    "arma": {
+      "nombre": "Vado del Río Ceniciento",
+      "nivel": "80/90",
+      "refinamiento": 5,
+      "ataqueBase": 599,
+      "subestadistica": {
+        "tipo": "Prob. CRIT %",
+        "valor": 22.1
+      }
+    },
+    "artefactos": [
+      {
+        "ranura": "Flor",
+        "nombre": "Flor del Compañía Dorada",
+        "conjunto": "Compañía Dorada",
+        "rareza": 5,
+        "nivel": 12,
+        "principal": {
+          "tipo": "Vida",
+          "valor": 1171
+        },
+        "secundarias": [
+          {
+            "tipo": "Daño CRIT %",
+            "valor": 7.8
+          },
+          {
+            "tipo": "DEF",
+            "valor": 56
+          },
+          {
+            "tipo": "Recarga de Energía %",
+            "valor": 5.2
+          },
+          {
+            "tipo": "Prob. CRIT %",
+            "valor": 3.5
+          }
+        ]
+      },
+      {
+        "ranura": "Pluma",
+        "nombre": "Pluma del Compañía Dorada",
+        "conjunto": "Compañía Dorada",
+        "rareza": 5,
+        "nivel": 4,
+        "principal": {
+          "tipo": "ATQ",
+          "valor": 42
+        },
+        "secundarias": [
+          {
+            "tipo": "Daño CRIT %",
+            "valor": 5.4
+          },
+          {
+            "tipo": "ATQ %",
+            "valor": 4.7
+          },
+          {
+            "tipo": "DEF %",
+            "valor": 5.8
+          },
+          {
+            "tipo": "Vida",
+            "valor": 239
+          }
+        ]
+      },
+      {
+        "ranura": "Reloj",
+        "nombre": "Reloj del Doncella Amada",
+        "conjunto": "Doncella Amada",
+        "rareza": 5,
+        "nivel": 12,
+        "principal": {
+          "tipo": "Vida %",
+          "valor": 9.2
+        },
+        "secundarias": [
+          {
+            "tipo": "Vida",
+            "valor": 598
+          },
+          {
+            "tipo": "DEF %",
+            "valor": 13.1
+          },
+          {
+            "tipo": "ATQ %",
+            "valor": 5.8
+          },
+          {
+            "tipo": "Maestría Elemental",
+            "valor": 23
+          }
+        ]
+      },
+      {
+        "ranura": "Cáliz",
+        "nombre": "Cáliz del Compañía Dorada",
+        "conjunto": "Compañía Dorada",
+        "rareza": 5,
+        "nivel": 12,
+        "principal": {
+          "tipo": "Vida %",
+          "valor": 9.2
+        },
+        "secundarias": [
+          {
+            "tipo": "DEF",
+            "valor": 37
+          },
+          {
+            "tipo": "ATQ %",
+            "valor": 9.3
+          },
+          {
+            "tipo": "Recarga de Energía %",
+            "valor": 9.7
+          },
+          {
+            "tipo": "Daño CRIT %",
+            "valor": 7.8
+          }
+        ]
+      },
+      {
+        "ranura": "Tiara",
+        "nombre": "Tiara del Compañía Dorada",
+        "conjunto": "Compañía Dorada",
+        "rareza": 5,
+        "nivel": 16,
+        "principal": {
+          "tipo": "Prob. CRIT %",
+          "valor": 8.3
+        },
+        "secundarias": [
+          {
+            "tipo": "ATQ",
+            "valor": 33
+          },
+          {
+            "tipo": "DEF",
+            "valor": 21
+          },
+          {
+            "tipo": "Vida %",
+            "valor": 15.2
+          },
+          {
+            "tipo": "Maestría Elemental",
+            "valor": 21
+          }
+        ]
+      }
+    ],
+    "perfil": "personalizado",
+    "conjuntosActivos": {
+      "version": 1,
+      "tipo": "cuatro_piezas",
+      "patron": "5",
+      "equipadas": 5,
+      "maxPiezas": 4,
+      "sinConjunto": [
+        "Reloj"
+      ],
+      "conjuntos": [
+        {
+          "nombre": "Compañía Dorada",
+          "clave": "goldentroupe",
+          "piezas": 4,
+          "ranuras": [
+            "Flor",
+            "Pluma",
+            "Cáliz",
+            "Tiara"
+          ],
+          "umbrales": [
+            2,
+            4
+          ],
+          "bonosActivos": [
+            2,
+            4
+          ],
+          "activo": true,
+          "faltanParaSiguiente": 0,
+          "catalogo": true
+        }
+      ],
+      "bonosActivos": [
+        {
+          "conjunto": "Compañía Dorada",
+          "clave": "goldentroupe",
+          "piezas": 4
+        },
+        {
+          "conjunto": "Compañía Dorada",
+          "clave": "goldentroupe",
+          "piezas": 2
+        }
+      ],
+      "sueltas": [
+        {
+          "ranura": "Reloj",
+          "conjunto": "Doncella Amada"
+        }
+      ]
+    },
+    "analisis": {
+      "cv": 148.8,
+      "ratio": 1.8252,
+      "critExpected": 1.27619
+    }
+  },
+  {
+    "id": "f4e6e681-a69b-43c8-9147-c8e0bfa6027c",
+    "nombre": "Baizhu",
+    "elemento": "Dendro",
+    "rareza": 5,
+    "nivel": "70/70",
+    "constelacion": 0,
+    "aquelarres": [],
+    "talentos": {
+      "normal": 1,
+      "elemental": 6,
+      "definitiva": 3
+    },
+    "atributos": {
+      "vida": {
+        "base": 2050,
+        "extra": 3173
+      },
+      "ataque": {
+        "base": 374,
+        "extra": 98
+      },
+      "defensa": {
+        "base": 98,
+        "extra": 37
+      },
+      "maestria": 77,
+      "probCrit": 11.2,
+      "danoCrit": 74.8,
+      "recarga": 167.5,
+      "bonos": [
+        {
+          "tipo": "Bono de Daño Dendro",
+          "valor": 15
+        }
+      ]
+    },
+    "arma": {
+      "nombre": "Prototipo Ámbar",
+      "nivel": "60/70",
+      "refinamiento": 1,
+      "ataqueBase": 340,
+      "subestadistica": {
+        "tipo": "Recarga de Energía %",
+        "valor": 41.3
+      }
+    },
+    "artefactos": [
+      {
+        "ranura": "Flor",
+        "nombre": "Flor del Tenacidad de la Geoarmada",
+        "conjunto": "Tenacidad de la Geoarmada",
+        "rareza": 5,
+        "nivel": 16,
+        "principal": {
+          "tipo": "Vida",
+          "valor": 1402
+        },
+        "secundarias": [
+          {
+            "tipo": "Recarga de Energía %",
+            "valor": 6.5
+          },
+          {
+            "tipo": "Vida %",
+            "valor": 18.7
+          },
+          {
+            "tipo": "Daño CRIT %",
+            "valor": 5.4
+          },
+          {
+            "tipo": "ATQ %",
+            "valor": 5.8
+          }
+        ]
+      },
+      {
+        "ranura": "Pluma",
+        "nombre": "Pluma del Recuerdos del Bosque",
+        "conjunto": "Recuerdos del Bosque",
+        "rareza": 5,
+        "nivel": 4,
+        "principal": {
+          "tipo": "ATQ",
+          "valor": 42
+        },
+        "secundarias": [
+          {
+            "tipo": "Recarga de Energía %",
+            "valor": 5.8
+          },
+          {
+            "tipo": "DEF",
+            "valor": 16
+          },
+          {
+            "tipo": "Vida %",
+            "valor": 5.8
+          },
+          {
+            "tipo": "Vida",
+            "valor": 239
+          }
+        ]
+      },
+      {
+        "ranura": "Reloj",
+        "nombre": "Reloj del Recuerdos del Bosque",
+        "conjunto": "Recuerdos del Bosque",
+        "rareza": 5,
+        "nivel": 4,
+        "principal": {
+          "tipo": "Recarga de Energía %",
+          "valor": 8.1
+        },
+        "secundarias": [
+          {
+            "tipo": "Vida",
+            "valor": 299
+          },
+          {
+            "tipo": "ATQ",
+            "valor": 18
+          },
+          {
+            "tipo": "Daño CRIT %",
+            "valor": 5.4
+          },
+          {
+            "tipo": "Vida %",
+            "valor": 4.1
+          }
+        ]
+      },
+      {
+        "ranura": "Cáliz",
+        "nombre": "Cáliz del Recuerdos del Bosque",
+        "conjunto": "Recuerdos del Bosque",
+        "rareza": 5,
+        "nivel": 12,
+        "principal": {
+          "tipo": "Vida %",
+          "valor": 9.2
+        },
+        "secundarias": [
+          {
+            "tipo": "Prob. CRIT %",
+            "valor": 6.2
+          },
+          {
+            "tipo": "Maestría Elemental",
+            "valor": 37
+          },
+          {
+            "tipo": "Vida",
+            "valor": 269
+          },
+          {
+            "tipo": "ATQ",
+            "valor": 16
+          }
+        ]
+      },
+      {
+        "ranura": "Tiara",
+        "nombre": "Tiara del Recuerdos del Bosque",
+        "conjunto": "Recuerdos del Bosque",
+        "rareza": 5,
+        "nivel": 12,
+        "principal": {
+          "tipo": "Vida %",
+          "valor": 9.2
+        },
+        "secundarias": [
+          {
+            "tipo": "DEF",
+            "valor": 21
+          },
+          {
+            "tipo": "Daño CRIT %",
+            "valor": 14
+          },
+          {
+            "tipo": "Recarga de Energía %",
+            "valor": 5.8
+          },
+          {
+            "tipo": "Maestría Elemental",
+            "valor": 40
+          }
+        ]
+      }
+    ],
+    "perfil": "personalizado",
+    "conjuntosActivos": {
+      "version": 1,
+      "tipo": "cuatro_piezas",
+      "patron": "5",
+      "equipadas": 5,
+      "maxPiezas": 4,
+      "sinConjunto": [
+        "Flor"
+      ],
+      "conjuntos": [
+        {
+          "nombre": "Recuerdos del Bosque",
+          "clave": "deepwoodmemories",
+          "piezas": 4,
+          "ranuras": [
+            "Pluma",
+            "Reloj",
+            "Cáliz",
+            "Tiara"
+          ],
+          "umbrales": [
+            2,
+            4
+          ],
+          "bonosActivos": [
+            2,
+            4
+          ],
+          "activo": true,
+          "faltanParaSiguiente": 0,
+          "catalogo": true
+        }
+      ],
+      "bonosActivos": [
+        {
+          "conjunto": "Recuerdos del Bosque",
+          "clave": "deepwoodmemories",
+          "piezas": 4
+        },
+        {
+          "conjunto": "Recuerdos del Bosque",
+          "clave": "deepwoodmemories",
+          "piezas": 2
+        }
+      ],
+      "sueltas": [
+        {
+          "ranura": "Flor",
+          "conjunto": "Tenacidad de la Geoarmada"
+        }
+      ]
+    },
+    "analisis": {
+      "cv": 97.2,
+      "ratio": 6.6786,
+      "critExpected": 1.083776
+    }
+  },
+  {
+    "id": "6ecac220-6fac-4f01-b7b2-dac88042d5a9",
+    "nombre": "Shenhe",
+    "elemento": "Cryo",
+    "rareza": 5,
+    "nivel": "70/70",
+    "constelacion": 0,
+    "aquelarres": [],
+    "talentos": {
+      "normal": 1,
+      "elemental": 6,
+      "definitiva": 6
+    },
+    "atributos": {
+      "vida": {
+        "base": 1971,
+        "extra": 2510
+      },
+      "ataque": {
+        "base": 477,
+        "extra": 458
+      },
+      "defensa": {
+        "base": 113,
+        "extra": 169
+      },
+      "maestria": 0,
+      "probCrit": 16.7,
+      "danoCrit": 72.6,
+      "recarga": 158.4,
+      "bonos": []
+    },
+    "arma": {
+      "nombre": "Lanza de Favonius",
+      "nivel": "70/80",
+      "refinamiento": 1,
+      "ataqueBase": 439,
+      "subestadistica": {
+        "tipo": "Recarga de Energía %",
+        "valor": 30.6
+      }
+    },
+    "artefactos": [
+      {
+        "ranura": "Flor",
+        "nombre": "Flor del Reminiscencia de la Purificación",
+        "conjunto": "Reminiscencia de la Purificación",
+        "rareza": 5,
+        "nivel": 12,
+        "principal": {
+          "tipo": "Vida",
+          "valor": 1171
+        },
+        "secundarias": [
+          {
+            "tipo": "ATQ %",
+            "valor": 5.3
+          },
+          {
+            "tipo": "DEF %",
+            "valor": 12.4
+          },
+          {
+            "tipo": "DEF",
+            "valor": 37
+          },
+          {
+            "tipo": "Recarga de Energía %",
+            "valor": 11
+          }
+        ]
+      },
+      {
+        "ranura": "Pluma",
+        "nombre": "Pluma del Reminiscencia de la Purificación",
+        "conjunto": "Reminiscencia de la Purificación",
+        "rareza": 5,
+        "nivel": 12,
+        "principal": {
+          "tipo": "ATQ",
+          "valor": 70
+        },
+        "secundarias": [
+          {
+            "tipo": "Vida",
+            "valor": 478
+          },
+          {
+            "tipo": "Vida %",
+            "valor": 5.8
+          },
+          {
+            "tipo": "Prob. CRIT %",
+            "valor": 7.8
+          },
+          {
+            "tipo": "Daño CRIT %",
+            "valor": 14.8
+          }
+        ]
+      },
+      {
+        "ranura": "Reloj",
+        "nombre": "Reloj del Final del Gladiador",
+        "conjunto": "Final del Gladiador",
+        "rareza": 5,
+        "nivel": 12,
+        "principal": {
+          "tipo": "ATQ %",
+          "valor": 9.2
+        },
+        "secundarias": [
+          {
+            "tipo": "DEF %",
+            "valor": 7.3
+          },
+          {
+            "tipo": "DEF",
+            "valor": 58
+          },
+          {
+            "tipo": "Daño CRIT %",
+            "valor": 7.8
+          },
+          {
+            "tipo": "Recarga de Energía %",
+            "valor": 5.8
+          }
+        ]
+      },
+      {
+        "ranura": "Cáliz",
+        "nombre": "Cáliz del Doncella Amada",
+        "conjunto": "Doncella Amada",
+        "rareza": 5,
+        "nivel": 12,
+        "principal": {
+          "tipo": "ATQ %",
+          "valor": 9.2
+        },
+        "secundarias": [
+          {
+            "tipo": "Prob. CRIT %",
+            "valor": 3.9
+          },
+          {
+            "tipo": "DEF %",
+            "valor": 7.3
+          },
+          {
+            "tipo": "ATQ",
+            "valor": 35
+          },
+          {
+            "tipo": "Recarga de Energía %",
+            "valor": 11
+          }
+        ]
+      },
+      {
+        "ranura": "Tiara",
+        "nombre": "Tiara del Final del Gladiador",
+        "conjunto": "Final del Gladiador",
+        "rareza": 5,
+        "nivel": 18,
+        "principal": {
+          "tipo": "ATQ %",
+          "valor": 10.5
+        },
+        "secundarias": [
+          {
+            "tipo": "DEF",
+            "valor": 35
+          },
+          {
+            "tipo": "Vida",
+            "valor": 747
+          },
+          {
+            "tipo": "DEF %",
+            "valor": 7.3
+          },
+          {
+            "tipo": "ATQ",
+            "valor": 18
+          }
+        ]
+      }
+    ],
+    "perfil": "personalizado",
+    "conjuntosActivos": {
+      "version": 1,
+      "tipo": "dos_mas_dos",
+      "patron": "2+2+1",
+      "equipadas": 5,
+      "maxPiezas": 2,
+      "sinConjunto": [
+        "Cáliz"
+      ],
+      "conjuntos": [
+        {
+          "nombre": "Reminiscencia de la Purificación",
+          "clave": "shimenawasreminiscence",
+          "piezas": 2,
+          "ranuras": [
+            "Flor",
+            "Pluma"
+          ],
+          "umbrales": [
+            2,
+            4
+          ],
+          "bonosActivos": [
+            2
+          ],
+          "activo": true,
+          "faltanParaSiguiente": 2,
+          "catalogo": true
+        },
+        {
+          "nombre": "Final del Gladiador",
+          "clave": "gladiatorsfinale",
+          "piezas": 2,
+          "ranuras": [
+            "Reloj",
+            "Tiara"
+          ],
+          "umbrales": [
+            2,
+            4
+          ],
+          "bonosActivos": [
+            2
+          ],
+          "activo": true,
+          "faltanParaSiguiente": 2,
+          "catalogo": true
+        }
+      ],
+      "bonosActivos": [
+        {
+          "conjunto": "Reminiscencia de la Purificación",
+          "clave": "shimenawasreminiscence",
+          "piezas": 2
+        },
+        {
+          "conjunto": "Final del Gladiador",
+          "clave": "gladiatorsfinale",
+          "piezas": 2
+        }
+      ],
+      "sueltas": [
+        {
+          "ranura": "Cáliz",
+          "conjunto": "Doncella Amada"
+        }
+      ]
+    },
+    "analisis": {
+      "cv": 106,
+      "ratio": 4.3473,
+      "critExpected": 1.121242
+    }
+  },
+  {
+    "id": "713ad7ea-0356-414e-a37a-6d0d0ec77e12",
+    "nombre": "Sangonomiya Kokomi",
+    "elemento": "Hydro",
+    "rareza": 5,
+    "nivel": "70/70",
+    "constelacion": 0,
+    "aquelarres": [],
+    "talentos": {
+      "normal": 1,
+      "elemental": 6,
+      "definitiva": 5
+    },
+    "atributos": {
+      "vida": {
+        "base": 2218,
+        "extra": 4238
+      },
+      "ataque": {
+        "base": 471,
+        "extra": 141
+      },
+      "defensa": {
+        "base": 104,
+        "extra": 86
+      },
+      "maestria": 93,
+      "probCrit": 14.7,
+      "danoCrit": 64.8,
+      "recarga": 124,
+      "bonos": [
+        {
+          "tipo": "Bono de Curación",
+          "valor": 23
+        }
+      ]
+    },
+    "arma": {
+      "nombre": "Cuentos de Cazadores de Dragones",
+      "nivel": "70/70",
+      "refinamiento": 5,
+      "ataqueBase": 439,
+      "subestadistica": {
+        "tipo": "ATQ %",
+        "valor": 27.6
+      }
+    },
+    "artefactos": [
+      {
+        "ranura": "Flor",
+        "nombre": "Flor del Perla Oceánica",
+        "conjunto": "Perla Oceánica",
+        "rareza": 5,
+        "nivel": 12,
+        "principal": {
+          "tipo": "Vida",
+          "valor": 1171
+        },
+        "secundarias": [
+          {
+            "tipo": "DEF",
+            "valor": 16
+          },
+          {
+            "tipo": "Recarga de Energía %",
+            "valor": 11.7
+          },
+          {
+            "tipo": "Daño CRIT %",
+            "valor": 14.8
+          },
+          {
+            "tipo": "ATQ",
+            "valor": 16
+          }
+        ]
+      },
+      {
+        "ranura": "Pluma",
+        "nombre": "Pluma del Perla Oceánica",
+        "conjunto": "Perla Oceánica",
+        "rareza": 5,
+        "nivel": 16,
+        "principal": {
+          "tipo": "ATQ",
+          "valor": 84
+        },
+        "secundarias": [
+          {
+            "tipo": "DEF",
+            "valor": 21
+          },
+          {
+            "tipo": "Maestría Elemental",
+            "valor": 56
+          },
+          {
+            "tipo": "Vida",
+            "valor": 568
+          },
+          {
+            "tipo": "ATQ %",
+            "valor": 5.8
+          }
+        ]
+      },
+      {
+        "ranura": "Reloj",
+        "nombre": "Reloj del Emblema del Destino",
+        "conjunto": "Emblema del Destino",
+        "rareza": 5,
+        "nivel": 12,
+        "principal": {
+          "tipo": "Vida %",
+          "valor": 9.2
+        },
+        "secundarias": [
+          {
+            "tipo": "Recarga de Energía %",
+            "valor": 6.5
+          },
+          {
+            "tipo": "Maestría Elemental",
+            "valor": 37
+          },
+          {
+            "tipo": "Vida",
+            "valor": 538
+          },
+          {
+            "tipo": "DEF",
+            "valor": 21
+          }
+        ]
+      },
+      {
+        "ranura": "Cáliz",
+        "nombre": "Cáliz del Perla Oceánica",
+        "conjunto": "Perla Oceánica",
+        "rareza": 5,
+        "nivel": 16,
+        "principal": {
+          "tipo": "Vida %",
+          "valor": 10.5
+        },
+        "secundarias": [
+          {
+            "tipo": "Recarga de Energía %",
+            "valor": 5.8
+          },
+          {
+            "tipo": "Prob. CRIT %",
+            "valor": 7
+          },
+          {
+            "tipo": "ATQ",
+            "valor": 14
+          },
+          {
+            "tipo": "Vida",
+            "valor": 747
+          }
+        ]
+      },
+      {
+        "ranura": "Tiara",
+        "nombre": "Tiara del Perla Oceánica",
+        "conjunto": "Perla Oceánica",
+        "rareza": 5,
+        "nivel": 12,
+        "principal": {
+          "tipo": "Bono de Curación %",
+          "valor": 8
+        },
+        "secundarias": [
+          {
+            "tipo": "Vida",
+            "valor": 777
+          },
+          {
+            "tipo": "DEF %",
+            "valor": 6.6
+          },
+          {
+            "tipo": "Prob. CRIT %",
+            "valor": 2.7
+          },
+          {
+            "tipo": "DEF",
+            "valor": 21
+          }
+        ]
+      }
+    ],
+    "perfil": "personalizado",
+    "conjuntosActivos": {
+      "version": 1,
+      "tipo": "cuatro_piezas",
+      "patron": "5",
+      "equipadas": 5,
+      "maxPiezas": 4,
+      "sinConjunto": [
+        "Reloj"
+      ],
+      "conjuntos": [
+        {
+          "nombre": "Perla Oceánica",
+          "clave": "oceanhuedclam",
+          "piezas": 4,
+          "ranuras": [
+            "Flor",
+            "Pluma",
+            "Cáliz",
+            "Tiara"
+          ],
+          "umbrales": [
+            2,
+            4
+          ],
+          "bonosActivos": [
+            2,
+            4
+          ],
+          "activo": true,
+          "faltanParaSiguiente": 0,
+          "catalogo": true
+        }
+      ],
+      "bonosActivos": [
+        {
+          "conjunto": "Perla Oceánica",
+          "clave": "oceanhuedclam",
+          "piezas": 4
+        },
+        {
+          "conjunto": "Perla Oceánica",
+          "clave": "oceanhuedclam",
+          "piezas": 2
+        }
+      ],
+      "sueltas": [
+        {
+          "ranura": "Reloj",
+          "conjunto": "Emblema del Destino"
+        }
+      ]
+    },
+    "analisis": {
+      "cv": 94.2,
+      "ratio": 4.4082,
+      "critExpected": 1.095256
+    }
+  },
+  {
+    "id": "dfdad889-846e-410c-94d9-c6f080e3bc6a",
+    "nombre": "Chevreuse",
+    "elemento": "Pyro",
+    "rareza": 4,
+    "nivel": "70/70",
+    "constelacion": 1,
+    "aquelarres": [],
+    "talentos": {
+      "normal": 1,
+      "elemental": 6,
+      "definitiva": 3
+    },
+    "atributos": {
+      "vida": {
+        "base": 1909,
+        "extra": 3256
+      },
+      "ataque": {
+        "base": 440,
+        "extra": 300
+      },
+      "defensa": {
+        "base": 109,
+        "extra": 77
+      },
+      "maestria": 23,
+      "probCrit": 40.4,
+      "danoCrit": 50,
+      "recarga": 127.8,
+      "bonos": []
+    },
+    "arma": {
+      "nombre": "Retribución de la Justicia",
+      "nivel": "70/70",
+      "refinamiento": 1,
+      "ataqueBase": 397,
+      "subestadistica": {
+        "tipo": "Prob. CRIT %",
+        "valor": 27.6
+      }
+    },
+    "artefactos": [
+      {
+        "ranura": "Flor",
+        "nombre": "Flor del Son de Antaño",
+        "conjunto": "Son de Antaño",
+        "rareza": 5,
+        "nivel": 8,
+        "principal": {
+          "tipo": "Vida",
+          "valor": 940
+        },
+        "secundarias": [
+          {
+            "tipo": "ATQ %",
+            "valor": 9.9
+          },
+          {
+            "tipo": "ATQ",
+            "valor": 18
+          },
+          {
+            "tipo": "Maestría Elemental",
+            "valor": 23
+          },
+          {
+            "tipo": "DEF %",
+            "valor": 6.6
+          }
+        ]
+      },
+      {
+        "ranura": "Pluma",
+        "nombre": "Pluma del Son de Antaño",
+        "conjunto": "Son de Antaño",
+        "rareza": 5,
+        "nivel": 4,
+        "principal": {
+          "tipo": "ATQ",
+          "valor": 42
+        },
+        "secundarias": [
+          {
+            "tipo": "DEF",
+            "valor": 46
+          },
+          {
+            "tipo": "Vida %",
+            "valor": 4.1
+          },
+          {
+            "tipo": "Recarga de Energía %",
+            "valor": 5.2
+          },
+          {
+            "tipo": "ATQ %",
+            "valor": 5.8
+          }
+        ]
+      },
+      {
+        "ranura": "Reloj",
+        "nombre": "Reloj del Son de Antaño",
+        "conjunto": "Son de Antaño",
+        "rareza": 5,
+        "nivel": 16,
+        "principal": {
+          "tipo": "Vida %",
+          "valor": 10.5
+        },
+        "secundarias": [
+          {
+            "tipo": "Recarga de Energía %",
+            "valor": 4.5
+          },
+          {
+            "tipo": "Prob. CRIT %",
+            "valor": 7.8
+          },
+          {
+            "tipo": "Vida",
+            "valor": 269
+          },
+          {
+            "tipo": "ATQ %",
+            "valor": 15.8
+          }
+        ]
+      },
+      {
+        "ranura": "Cáliz",
+        "nombre": "Cáliz del Son de Antaño",
+        "conjunto": "Son de Antaño",
+        "rareza": 5,
+        "nivel": 16,
+        "principal": {
+          "tipo": "Vida %",
+          "valor": 10.5
+        },
+        "secundarias": [
+          {
+            "tipo": "Vida",
+            "valor": 508
+          },
+          {
+            "tipo": "ATQ %",
+            "valor": 5.8
+          },
+          {
+            "tipo": "Recarga de Energía %",
+            "valor": 18.1
+          },
+          {
+            "tipo": "DEF %",
+            "valor": 14.6
+          }
+        ]
+      },
+      {
+        "ranura": "Tiara",
+        "nombre": "Tiara del Perla Oceánica",
+        "conjunto": "Perla Oceánica",
+        "rareza": 5,
+        "nivel": 16,
+        "principal": {
+          "tipo": "Vida %",
+          "valor": 10.5
+        },
+        "secundarias": [
+          {
+            "tipo": "ATQ %",
+            "valor": 5.3
+          },
+          {
+            "tipo": "ATQ",
+            "valor": 53
+          },
+          {
+            "tipo": "Vida",
+            "valor": 478
+          },
+          {
+            "tipo": "DEF %",
+            "valor": 7.3
+          }
+        ]
+      }
+    ],
+    "perfil": "personalizado",
+    "conjuntosActivos": {
+      "version": 1,
+      "tipo": "cuatro_piezas",
+      "patron": "5",
+      "equipadas": 5,
+      "maxPiezas": 4,
+      "sinConjunto": [
+        "Tiara"
+      ],
+      "conjuntos": [
+        {
+          "nombre": "Son de Antaño",
+          "clave": "songofdayspast",
+          "piezas": 4,
+          "ranuras": [
+            "Flor",
+            "Pluma",
+            "Reloj",
+            "Cáliz"
+          ],
+          "umbrales": [
+            2,
+            4
+          ],
+          "bonosActivos": [
+            2,
+            4
+          ],
+          "activo": true,
+          "faltanParaSiguiente": 0,
+          "catalogo": true
+        }
+      ],
+      "bonosActivos": [
+        {
+          "conjunto": "Son de Antaño",
+          "clave": "songofdayspast",
+          "piezas": 4
+        },
+        {
+          "conjunto": "Son de Antaño",
+          "clave": "songofdayspast",
+          "piezas": 2
+        }
+      ],
+      "sueltas": [
+        {
+          "ranura": "Tiara",
+          "conjunto": "Perla Oceánica"
+        }
+      ]
+    },
+    "analisis": {
+      "cv": 130.8,
+      "ratio": 1.2376,
+      "critExpected": 1.202
+    }
+  },
+  {
+    "id": "0689088c-7527-48f5-8173-2eec6cabfb11",
+    "nombre": "Sacarosa",
+    "elemento": "Anemo",
+    "rareza": 4,
+    "nivel": "70/70",
+    "constelacion": 4,
+    "aquelarres": [],
+    "talentos": {
+      "normal": 2,
+      "elemental": 6,
+      "definitiva": 6
+    },
+    "atributos": {
+      "vida": {
+        "base": 1669,
+        "extra": 2661
+      },
+      "ataque": {
+        "base": 480,
+        "extra": 204
+      },
+      "defensa": {
+        "base": 95,
+        "extra": 101
+      },
+      "maestria": 227,
+      "probCrit": 11.2,
+      "danoCrit": 66.2,
+      "recarga": 163.6,
+      "bonos": [
+        {
+          "tipo": "Bono de Daño Anemo",
+          "valor": 22.8
+        }
+      ]
+    },
+    "arma": {
+      "nombre": "Memorias de Sacrificios",
+      "nivel": "70/70",
+      "refinamiento": 2,
+      "ataqueBase": 439,
+      "subestadistica": {
+        "tipo": "Recarga de Energía %",
+        "valor": 30.6
+      }
+    },
+    "artefactos": [
+      {
+        "ranura": "Flor",
+        "nombre": "Flor del Cáscara de Sueños Opulentos",
+        "conjunto": "Cáscara de Sueños Opulentos",
+        "rareza": 5,
+        "nivel": 15,
+        "principal": {
+          "tipo": "Vida",
+          "valor": 1171
+        },
+        "secundarias": [
+          {
+            "tipo": "Daño CRIT %",
+            "valor": 6.2
+          },
+          {
+            "tipo": "Maestría Elemental",
+            "valor": 42
+          },
+          {
+            "tipo": "DEF",
+            "valor": 39
+          },
+          {
+            "tipo": "Recarga de Energía %",
+            "valor": 5.8
+          }
+        ]
+      },
+      {
+        "ranura": "Pluma",
+        "nombre": "Pluma del Sombra Verde Esmeralda",
+        "conjunto": "Sombra Verde Esmeralda",
+        "rareza": 5,
+        "nivel": 14,
+        "principal": {
+          "tipo": "ATQ",
+          "valor": 70
+        },
+        "secundarias": [
+          {
+            "tipo": "ATQ %",
+            "valor": 4.7
+          },
+          {
+            "tipo": "Vida",
+            "valor": 598
+          },
+          {
+            "tipo": "Recarga de Energía %",
+            "valor": 10.4
+          },
+          {
+            "tipo": "Prob. CRIT %",
+            "valor": 6.2
+          }
+        ]
+      },
+      {
+        "ranura": "Reloj",
+        "nombre": "Reloj del Sombra Verde Esmeralda",
+        "conjunto": "Sombra Verde Esmeralda",
+        "rareza": 5,
+        "nivel": 16,
+        "principal": {
+          "tipo": "Maestría Elemental",
+          "valor": 99
+        },
+        "secundarias": [
+          {
+            "tipo": "ATQ %",
+            "valor": 8.2
+          },
+          {
+            "tipo": "Vida",
+            "valor": 538
+          },
+          {
+            "tipo": "DEF %",
+            "valor": 6.6
+          },
+          {
+            "tipo": "ATQ",
+            "valor": 56
+          }
+        ]
+      },
+      {
+        "ranura": "Cáliz",
+        "nombre": "Cáliz del Sombra Verde Esmeralda",
+        "conjunto": "Sombra Verde Esmeralda",
+        "rareza": 5,
+        "nivel": 12,
+        "principal": {
+          "tipo": "Bono de Daño Anemo",
+          "valor": 3.9
+        },
+        "secundarias": [
+          {
+            "tipo": "ATQ",
+            "valor": 16
+          },
+          {
+            "tipo": "Vida",
+            "valor": 299
+          },
+          {
+            "tipo": "Recarga de Energía %",
+            "valor": 16.8
+          },
+          {
+            "tipo": "DEF",
+            "valor": 23
+          }
+        ]
+      },
+      {
+        "ranura": "Tiara",
+        "nombre": "Tiara del Sombra Verde Esmeralda",
+        "conjunto": "Sombra Verde Esmeralda",
+        "rareza": 4,
+        "nivel": 16,
+        "principal": {
+          "tipo": "Maestría Elemental",
+          "valor": 85.6
+        },
+        "secundarias": [
+          {
+            "tipo": "Daño CRIT %",
+            "valor": 10
+          },
+          {
+            "tipo": "DEF %",
+            "valor": 4.7
+          },
+          {
+            "tipo": "DEF",
+            "valor": 28
+          },
+          {
+            "tipo": "Vida %",
+            "valor": 3.3
+          }
+        ]
+      }
+    ],
+    "perfil": "personalizado",
+    "conjuntosActivos": {
+      "version": 1,
+      "tipo": "cuatro_piezas",
+      "patron": "5",
+      "equipadas": 5,
+      "maxPiezas": 4,
+      "sinConjunto": [
+        "Flor"
+      ],
+      "conjuntos": [
+        {
+          "nombre": "Sombra Verde Esmeralda",
+          "clave": "viridescentvenerer",
+          "piezas": 4,
+          "ranuras": [
+            "Pluma",
+            "Reloj",
+            "Cáliz",
+            "Tiara"
+          ],
+          "umbrales": [
+            2,
+            4
+          ],
+          "bonosActivos": [
+            2,
+            4
+          ],
+          "activo": true,
+          "faltanParaSiguiente": 0,
+          "catalogo": true
+        }
+      ],
+      "bonosActivos": [
+        {
+          "conjunto": "Sombra Verde Esmeralda",
+          "clave": "viridescentvenerer",
+          "piezas": 4
+        },
+        {
+          "conjunto": "Sombra Verde Esmeralda",
+          "clave": "viridescentvenerer",
+          "piezas": 2
+        }
+      ],
+      "sueltas": [
+        {
+          "ranura": "Flor",
+          "conjunto": "Cáscara de Sueños Opulentos"
+        }
+      ]
+    },
+    "analisis": {
+      "cv": 88.6,
+      "ratio": 5.9107,
+      "critExpected": 1.074144
+    }
+  },
+  {
+    "id": "db0b44c6-0cb1-41a2-bef5-b291b35775bd",
+    "nombre": "Diona",
+    "elemento": "Cryo",
+    "rareza": 4,
+    "nivel": "70/70",
+    "constelacion": 6,
+    "aquelarres": [],
+    "talentos": {
+      "normal": 2,
+      "elemental": 6,
+      "definitiva": 6
+    },
+    "atributos": {
+      "vida": {
+        "base": 1728,
+        "extra": 3860
+      },
+      "ataque": {
+        "base": 261,
+        "extra": 119
+      },
+      "defensa": {
+        "base": 102,
+        "extra": 113
+      },
+      "maestria": 130,
+      "probCrit": 25.2,
+      "danoCrit": 64.8,
+      "recarga": 173.8,
+      "bonos": [
+        {
+          "tipo": "Bono de Curación",
+          "valor": 15
+        }
+      ]
+    },
+    "arma": {
+      "nombre": "Arco de Favonius",
+      "nivel": "40/50",
+      "refinamiento": 1,
+      "ataqueBase": 227,
+      "subestadistica": {
+        "tipo": "Recarga de Energía %",
+        "valor": 41.3
+      }
+    },
+    "artefactos": [
+      {
+        "ranura": "Flor",
+        "nombre": "Flor del Doncella Amada",
+        "conjunto": "Doncella Amada",
+        "rareza": 5,
+        "nivel": 20,
+        "principal": {
+          "tipo": "Vida",
+          "valor": 1980
+        },
+        "secundarias": [
+          {
+            "tipo": "Prob. CRIT %",
+            "valor": 10.5
+          },
+          {
+            "tipo": "DEF",
+            "valor": 53
+          },
+          {
+            "tipo": "Maestría Elemental",
+            "valor": 16
+          },
+          {
+            "tipo": "Vida %",
+            "valor": 11.1
+          }
+        ]
+      },
+      {
+        "ranura": "Pluma",
+        "nombre": "Pluma del Caballería Sanguinaria",
+        "conjunto": "Caballería Sanguinaria",
+        "rareza": 5,
+        "nivel": 8,
+        "principal": {
+          "tipo": "ATQ",
+          "valor": 56
+        },
+        "secundarias": [
+          {
+            "tipo": "Vida %",
+            "valor": 5.8
+          },
+          {
+            "tipo": "Recarga de Energía %",
+            "valor": 6.5
+          },
+          {
+            "tipo": "Daño CRIT %",
+            "valor": 14.8
+          },
+          {
+            "tipo": "Prob. CRIT %",
+            "valor": 3.5
+          }
+        ]
+      },
+      {
+        "ranura": "Reloj",
+        "nombre": "Reloj del Doncella Amada",
+        "conjunto": "Doncella Amada",
+        "rareza": 5,
+        "nivel": 16,
+        "principal": {
+          "tipo": "Recarga de Energía %",
+          "valor": 15
+        },
+        "secundarias": [
+          {
+            "tipo": "Vida",
+            "valor": 508
+          },
+          {
+            "tipo": "ATQ",
+            "valor": 16
+          },
+          {
+            "tipo": "Maestría Elemental",
+            "valor": 56
+          },
+          {
+            "tipo": "Prob. CRIT %",
+            "valor": 6.2
+          }
+        ]
+      },
+      {
+        "ranura": "Cáliz",
+        "nombre": "Cáliz del Doncella Amada",
+        "conjunto": "Doncella Amada",
+        "rareza": 5,
+        "nivel": 16,
+        "principal": {
+          "tipo": "Vida %",
+          "valor": 10.5
+        },
+        "secundarias": [
+          {
+            "tipo": "DEF",
+            "valor": 21
+          },
+          {
+            "tipo": "ATQ",
+            "valor": 33
+          },
+          {
+            "tipo": "Vida",
+            "valor": 508
+          },
+          {
+            "tipo": "Recarga de Energía %",
+            "valor": 11
+          }
+        ]
+      },
+      {
+        "ranura": "Tiara",
+        "nombre": "Tiara del Doncella Amada",
+        "conjunto": "Doncella Amada",
+        "rareza": 5,
+        "nivel": 16,
+        "principal": {
+          "tipo": "Vida %",
+          "valor": 10.5
+        },
+        "secundarias": [
+          {
+            "tipo": "ATQ",
+            "valor": 14
+          },
+          {
+            "tipo": "Vida",
+            "valor": 209
+          },
+          {
+            "tipo": "Maestría Elemental",
+            "valor": 58
+          },
+          {
+            "tipo": "DEF",
+            "valor": 39
+          }
+        ]
+      }
+    ],
+    "perfil": "personalizado",
+    "conjuntosActivos": {
+      "version": 1,
+      "tipo": "cuatro_piezas",
+      "patron": "5",
+      "equipadas": 5,
+      "maxPiezas": 4,
+      "sinConjunto": [
+        "Pluma"
+      ],
+      "conjuntos": [
+        {
+          "nombre": "Doncella Amada",
+          "clave": "maidenbeloved",
+          "piezas": 4,
+          "ranuras": [
+            "Flor",
+            "Reloj",
+            "Cáliz",
+            "Tiara"
+          ],
+          "umbrales": [
+            2,
+            4
+          ],
+          "bonosActivos": [
+            2,
+            4
+          ],
+          "activo": true,
+          "faltanParaSiguiente": 0,
+          "catalogo": true
+        }
+      ],
+      "bonosActivos": [
+        {
+          "conjunto": "Doncella Amada",
+          "clave": "maidenbeloved",
+          "piezas": 4
+        },
+        {
+          "conjunto": "Doncella Amada",
+          "clave": "maidenbeloved",
+          "piezas": 2
+        }
+      ],
+      "sueltas": [
+        {
+          "ranura": "Pluma",
+          "conjunto": "Caballería Sanguinaria"
+        }
+      ]
+    },
+    "analisis": {
+      "cv": 115.2,
+      "ratio": 2.5714,
+      "critExpected": 1.163296
+    }
+  },
+  {
+    "id": "73a9e2aa-5281-45ad-91e4-b89b3cfced14",
+    "nombre": "Bennett",
+    "elemento": "Pyro",
+    "rareza": 4,
+    "nivel": "70/70",
+    "constelacion": 2,
+    "aquelarres": [],
+    "talentos": {
+      "normal": 2,
+      "elemental": 6,
+      "definitiva": 6
+    },
+    "atributos": {
+      "vida": {
+        "base": 1934,
+        "extra": 2559
+      },
+      "ataque": {
+        "base": 324,
+        "extra": 242
+      },
+      "defensa": {
+        "base": 105,
+        "extra": 130
+      },
+      "maestria": 70,
+      "probCrit": 11.2,
+      "danoCrit": 61.4,
+      "recarga": 160.1,
+      "bonos": [
+        {
+          "tipo": "Bono de Curación",
+          "valor": 9.1
+        }
+      ]
+    },
+    "arma": {
+      "nombre": "Espada de Madera",
+      "nivel": "50/50",
+      "refinamiento": 1,
+      "ataqueBase": 283,
+      "subestadistica": {
+        "tipo": "Recarga de Energía %",
+        "valor": 41.3
+      }
+    },
+    "artefactos": [
+      {
+        "ranura": "Flor",
+        "nombre": "Flor del Ritual Antiguo de la Nobleza",
+        "conjunto": "Ritual Antiguo de la Nobleza",
+        "rareza": 5,
+        "nivel": 12,
+        "principal": {
+          "tipo": "Vida",
+          "valor": 1171
+        },
+        "secundarias": [
+          {
+            "tipo": "ATQ",
+            "valor": 18
+          },
+          {
+            "tipo": "Prob. CRIT %",
+            "valor": 6.2
+          },
+          {
+            "tipo": "Vida %",
+            "valor": 5.3
+          },
+          {
+            "tipo": "Maestría Elemental",
+            "valor": 40
+          }
+        ]
+      },
+      {
+        "ranura": "Pluma",
+        "nombre": "Pluma del Ritual Antiguo de la Nobleza",
+        "conjunto": "Ritual Antiguo de la Nobleza",
+        "rareza": 5,
+        "nivel": 8,
+        "principal": {
+          "tipo": "ATQ",
+          "valor": 56
+        },
+        "secundarias": [
+          {
+            "tipo": "DEF %",
+            "valor": 5.8
+          },
+          {
+            "tipo": "Vida",
+            "valor": 299
+          },
+          {
+            "tipo": "DEF",
+            "valor": 37
+          },
+          {
+            "tipo": "Recarga de Energía %",
+            "valor": 6.5
+          }
+        ]
+      },
+      {
+        "ranura": "Reloj",
+        "nombre": "Reloj del Ritual Antiguo de la Nobleza",
+        "conjunto": "Ritual Antiguo de la Nobleza",
+        "rareza": 4,
+        "nivel": 16,
+        "principal": {
+          "tipo": "Vida %",
+          "valor": 9.1
+        },
+        "secundarias": [
+          {
+            "tipo": "Vida",
+            "valor": 215
+          },
+          {
+            "tipo": "Daño CRIT %",
+            "valor": 4.4
+          },
+          {
+            "tipo": "DEF",
+            "valor": 31
+          },
+          {
+            "tipo": "Maestría Elemental",
+            "valor": 30
+          }
+        ]
+      },
+      {
+        "ranura": "Cáliz",
+        "nombre": "Cáliz del Ritual Antiguo de la Nobleza",
+        "conjunto": "Ritual Antiguo de la Nobleza",
+        "rareza": 5,
+        "nivel": 12,
+        "principal": {
+          "tipo": "Vida %",
+          "valor": 9.2
+        },
+        "secundarias": [
+          {
+            "tipo": "ATQ",
+            "valor": 53
+          },
+          {
+            "tipo": "ATQ %",
+            "valor": 5.8
+          },
+          {
+            "tipo": "DEF",
+            "valor": 37
+          },
+          {
+            "tipo": "Daño CRIT %",
+            "valor": 7
+          }
+        ]
+      },
+      {
+        "ranura": "Tiara",
+        "nombre": "Tiara del Caballería Sanguinaria",
+        "conjunto": "Caballería Sanguinaria",
+        "rareza": 5,
+        "nivel": 18,
+        "principal": {
+          "tipo": "Bono de Curación %",
+          "valor": 9.1
+        },
+        "secundarias": [
+          {
+            "tipo": "ATQ",
+            "valor": 31
+          },
+          {
+            "tipo": "Recarga de Energía %",
+            "valor": 12.3
+          },
+          {
+            "tipo": "DEF",
+            "valor": 19
+          },
+          {
+            "tipo": "Vida",
+            "valor": 418
+          }
+        ]
+      }
+    ],
+    "perfil": "personalizado",
+    "conjuntosActivos": {
+      "version": 1,
+      "tipo": "cuatro_piezas",
+      "patron": "5",
+      "equipadas": 5,
+      "maxPiezas": 4,
+      "sinConjunto": [
+        "Tiara"
+      ],
+      "conjuntos": [
+        {
+          "nombre": "Ritual Antiguo de la Nobleza",
+          "clave": "noblesseoblige",
+          "piezas": 4,
+          "ranuras": [
+            "Flor",
+            "Pluma",
+            "Reloj",
+            "Cáliz"
+          ],
+          "umbrales": [
+            2,
+            4
+          ],
+          "bonosActivos": [
+            2,
+            4
+          ],
+          "activo": true,
+          "faltanParaSiguiente": 0,
+          "catalogo": true
+        }
+      ],
+      "bonosActivos": [
+        {
+          "conjunto": "Ritual Antiguo de la Nobleza",
+          "clave": "noblesseoblige",
+          "piezas": 4
+        },
+        {
+          "conjunto": "Ritual Antiguo de la Nobleza",
+          "clave": "noblesseoblige",
+          "piezas": 2
+        }
+      ],
+      "sueltas": [
+        {
+          "ranura": "Tiara",
+          "conjunto": "Caballería Sanguinaria"
+        }
+      ]
+    },
+    "analisis": {
+      "cv": 83.8,
+      "ratio": 5.4821,
+      "critExpected": 1.068768
+    }
+  },
+  {
+    "id": "6c9ee018-8292-415c-8ec2-bfc0e30522ed",
+    "nombre": "Fischl",
+    "elemento": "Electro",
+    "rareza": 4,
+    "nivel": "70/70",
+    "constelacion": 0,
+    "aquelarres": [],
+    "talentos": {
+      "normal": 1,
+      "elemental": 6,
+      "definitiva": 6
+    },
+    "atributos": {
+      "vida": {
+        "base": 1667,
+        "extra": 806
+      },
+      "ataque": {
+        "base": 545,
+        "extra": 385
+      },
+      "defensa": {
+        "base": 91,
+        "extra": 70
+      },
+      "maestria": 293,
+      "probCrit": 23.8,
+      "danoCrit": 64,
+      "recarga": 109.7,
+      "bonos": [
+        {
+          "tipo": "Bono de Daño Electro",
+          "valor": 7.8
+        }
+      ]
+    },
+    "arma": {
+      "nombre": "Último Acorde",
+      "nivel": "80/80",
+      "refinamiento": 1,
+      "ataqueBase": 502,
+      "subestadistica": {
+        "tipo": "Maestría Elemental",
+        "valor": 221
+      }
+    },
+    "artefactos": [
+      {
+        "ranura": "Flor",
+        "nombre": "Flor del Compañía Dorada",
+        "conjunto": "Compañía Dorada",
+        "rareza": 5,
+        "nivel": 4,
+        "principal": {
+          "tipo": "Vida",
+          "valor": 709
+        },
+        "secundarias": [
+          {
+            "tipo": "DEF",
+            "valor": 23
+          },
+          {
+            "tipo": "Maestría Elemental",
+            "valor": 23
+          },
+          {
+            "tipo": "Daño CRIT %",
+            "valor": 7.8
+          },
+          {
+            "tipo": "DEF %",
+            "valor": 7.3
+          }
+        ]
+      },
+      {
+        "ranura": "Pluma",
+        "nombre": "Pluma del Compañía Dorada",
+        "conjunto": "Compañía Dorada",
+        "rareza": 5,
+        "nivel": 8,
+        "principal": {
+          "tipo": "ATQ",
+          "valor": 56
+        },
+        "secundarias": [
+          {
+            "tipo": "ATQ %",
+            "valor": 5.8
+          },
+          {
+            "tipo": "Vida %",
+            "valor": 5.8
+          },
+          {
+            "tipo": "DEF %",
+            "valor": 11.7
+          },
+          {
+            "tipo": "Maestría Elemental",
+            "valor": 16
+          }
+        ]
+      },
+      {
+        "ranura": "Reloj",
+        "nombre": "Reloj del Compañía Dorada",
+        "conjunto": "Compañía Dorada",
+        "rareza": 5,
+        "nivel": 12,
+        "principal": {
+          "tipo": "ATQ %",
+          "valor": 9.2
+        },
+        "secundarias": [
+          {
+            "tipo": "Recarga de Energía %",
+            "valor": 4.5
+          },
+          {
+            "tipo": "Daño CRIT %",
+            "valor": 6.2
+          },
+          {
+            "tipo": "ATQ",
+            "valor": 27
+          },
+          {
+            "tipo": "Prob. CRIT %",
+            "valor": 8.9
+          }
+        ]
+      },
+      {
+        "ranura": "Cáliz",
+        "nombre": "Cáliz del Desilusión Congelada en las Sombras",
+        "conjunto": "Desilusión Congelada en las Sombras",
+        "rareza": 5,
+        "nivel": 12,
+        "principal": {
+          "tipo": "Bono de Daño Electro",
+          "valor": 3.9
+        },
+        "secundarias": [
+          {
+            "tipo": "Maestría Elemental",
+            "valor": 33
+          },
+          {
+            "tipo": "ATQ",
+            "valor": 47
+          },
+          {
+            "tipo": "DEF",
+            "valor": 19
+          },
+          {
+            "tipo": "Prob. CRIT %",
+            "valor": 2.7
+          }
+        ]
+      },
+      {
+        "ranura": "Tiara",
+        "nombre": "Tiara del Compañía Dorada",
+        "conjunto": "Compañía Dorada",
+        "rareza": 5,
+        "nivel": 12,
+        "principal": {
+          "tipo": "Prob. CRIT %",
+          "valor": 7.2
+        },
+        "secundarias": [
+          {
+            "tipo": "ATQ",
+            "valor": 35
+          },
+          {
+            "tipo": "DEF %",
+            "valor": 11.7
+          },
+          {
+            "tipo": "ATQ %",
+            "valor": 5.3
+          },
+          {
+            "tipo": "Recarga de Energía %",
+            "valor": 5.2
+          }
+        ]
+      }
+    ],
+    "perfil": "personalizado",
+    "conjuntosActivos": {
+      "version": 1,
+      "tipo": "cuatro_piezas",
+      "patron": "5",
+      "equipadas": 5,
+      "maxPiezas": 4,
+      "sinConjunto": [
+        "Cáliz"
+      ],
+      "conjuntos": [
+        {
+          "nombre": "Compañía Dorada",
+          "clave": "goldentroupe",
+          "piezas": 4,
+          "ranuras": [
+            "Flor",
+            "Pluma",
+            "Reloj",
+            "Tiara"
+          ],
+          "umbrales": [
+            2,
+            4
+          ],
+          "bonosActivos": [
+            2,
+            4
+          ],
+          "activo": true,
+          "faltanParaSiguiente": 0,
+          "catalogo": true
+        }
+      ],
+      "bonosActivos": [
+        {
+          "conjunto": "Compañía Dorada",
+          "clave": "goldentroupe",
+          "piezas": 4
+        },
+        {
+          "conjunto": "Compañía Dorada",
+          "clave": "goldentroupe",
+          "piezas": 2
+        }
+      ],
+      "sueltas": [
+        {
+          "ranura": "Cáliz",
+          "conjunto": "Desilusión Congelada en las Sombras"
+        }
+      ]
+    },
+    "analisis": {
+      "cv": 111.6,
+      "ratio": 2.6891,
+      "critExpected": 1.15232
+    }
+  },
+  {
+    "id": "4c9df7b6-f43f-435f-aa65-56621c4481ad",
+    "nombre": "Ninguang",
+    "elemento": "Geo",
+    "rareza": 4,
+    "nivel": "70/70",
+    "constelacion": 4,
+    "aquelarres": [],
+    "talentos": {
+      "normal": 6,
+      "elemental": 2,
+      "definitiva": 6
+    },
+    "atributos": {
+      "vida": {
+        "base": 1732,
+        "extra": 1608
+      },
+      "ataque": {
+        "base": 640,
+        "extra": 318
+      },
+      "defensa": {
+        "base": 91,
+        "extra": 106
+      },
+      "maestria": 21,
+      "probCrit": 11.2,
+      "danoCrit": 67.6,
+      "recarga": 111,
+      "bonos": [
+        {
+          "tipo": "Bono de Daño Geo",
+          "valor": 17.6
+        }
+      ]
+    },
+    "arma": {
+      "nombre": "Pergamino Celestial",
+      "nivel": "80/80",
+      "refinamiento": 1,
+      "ataqueBase": 599,
+      "subestadistica": {
+        "tipo": "ATQ %",
+        "valor": 22.1
+      }
+    },
+    "artefactos": [
+      {
+        "ranura": "Flor",
+        "nombre": "Flor del Final del Gladiador",
+        "conjunto": "Final del Gladiador",
+        "rareza": 5,
+        "nivel": 8,
+        "principal": {
+          "tipo": "Vida",
+          "valor": 940
+        },
+        "secundarias": [
+          {
+            "tipo": "Prob. CRIT %",
+            "valor": 3.5
+          },
+          {
+            "tipo": "DEF %",
+            "valor": 13.1
+          },
+          {
+            "tipo": "Daño CRIT %",
+            "valor": 5.4
+          },
+          {
+            "tipo": "Vida %",
+            "valor": 5.3
+          }
+        ]
+      },
+      {
+        "ranura": "Pluma",
+        "nombre": "Pluma del Archaic Petra",
+        "conjunto": "Archaic Petra",
+        "rareza": 4,
+        "nivel": 0,
+        "principal": {
+          "tipo": "ATQ",
+          "valor": 23
+        },
+        "secundarias": [
+          {
+            "tipo": "Vida",
+            "valor": 215
+          },
+          {
+            "tipo": "DEF",
+            "valor": 15
+          }
+        ]
+      },
+      {
+        "ranura": "Reloj",
+        "nombre": "Reloj del Final del Gladiador",
+        "conjunto": "Final del Gladiador",
+        "rareza": 5,
+        "nivel": 8,
+        "principal": {
+          "tipo": "ATQ %",
+          "valor": 7.9
+        },
+        "secundarias": [
+          {
+            "tipo": "DEF %",
+            "valor": 5.8
+          },
+          {
+            "tipo": "Recarga de Energía %",
+            "valor": 4.5
+          },
+          {
+            "tipo": "Vida %",
+            "valor": 5.3
+          },
+          {
+            "tipo": "DEF",
+            "valor": 63
+          }
+        ]
+      },
+      {
+        "ranura": "Cáliz",
+        "nombre": "Cáliz del Orquesta del Errante",
+        "conjunto": "Orquesta del Errante",
+        "rareza": 5,
+        "nivel": 4,
+        "principal": {
+          "tipo": "Bono de Daño Geo",
+          "valor": 1.3
+        },
+        "secundarias": [
+          {
+            "tipo": "Recarga de Energía %",
+            "valor": 6.5
+          },
+          {
+            "tipo": "ATQ %",
+            "valor": 8.7
+          },
+          {
+            "tipo": "Maestría Elemental",
+            "valor": 21
+          },
+          {
+            "tipo": "ATQ",
+            "valor": 18
+          }
+        ]
+      },
+      {
+        "ranura": "Tiara",
+        "nombre": "Tiara del Archaic Petra",
+        "conjunto": "Archaic Petra",
+        "rareza": 5,
+        "nivel": 8,
+        "principal": {
+          "tipo": "Daño CRIT %",
+          "valor": 12.2
+        },
+        "secundarias": [
+          {
+            "tipo": "DEF %",
+            "valor": 12.4
+          },
+          {
+            "tipo": "Prob. CRIT %",
+            "valor": 2.7
+          },
+          {
+            "tipo": "ATQ %",
+            "valor": 8.7
+          },
+          {
+            "tipo": "Vida",
+            "valor": 269
+          }
+        ]
+      }
+    ],
+    "perfil": "personalizado",
+    "conjuntosActivos": {
+      "version": 1,
+      "tipo": "dos_mas_dos",
+      "patron": "2+2+1",
+      "equipadas": 5,
+      "maxPiezas": 2,
+      "sinConjunto": [
+        "Cáliz"
+      ],
+      "conjuntos": [
+        {
+          "nombre": "Final del Gladiador",
+          "clave": "gladiatorsfinale",
+          "piezas": 2,
+          "ranuras": [
+            "Flor",
+            "Reloj"
+          ],
+          "umbrales": [
+            2,
+            4
+          ],
+          "bonosActivos": [
+            2
+          ],
+          "activo": true,
+          "faltanParaSiguiente": 2,
+          "catalogo": true
+        },
+        {
+          "nombre": "Archaic Petra",
+          "clave": "archaicpetra",
+          "piezas": 2,
+          "ranuras": [
+            "Pluma",
+            "Tiara"
+          ],
+          "umbrales": [
+            2,
+            4
+          ],
+          "bonosActivos": [
+            2
+          ],
+          "activo": true,
+          "faltanParaSiguiente": 2,
+          "catalogo": true
+        }
+      ],
+      "bonosActivos": [
+        {
+          "conjunto": "Final del Gladiador",
+          "clave": "gladiatorsfinale",
+          "piezas": 2
+        },
+        {
+          "conjunto": "Archaic Petra",
+          "clave": "archaicpetra",
+          "piezas": 2
+        }
+      ],
+      "sueltas": [
+        {
+          "ranura": "Cáliz",
+          "conjunto": "Orquesta del Errante"
+        }
+      ]
+    },
+    "analisis": {
+      "cv": 90,
+      "ratio": 6.0357,
+      "critExpected": 1.075712
+    }
+  },
+  {
+    "id": "df8944b5-6b66-4715-af07-d3028e488c71",
+    "nombre": "Beidou",
+    "elemento": "Electro",
+    "rareza": 4,
+    "nivel": "70/70",
+    "constelacion": 0,
+    "aquelarres": [],
+    "talentos": {
+      "normal": 1,
+      "elemental": 6,
+      "definitiva": 4
+    },
+    "atributos": {
+      "vida": {
+        "base": 2089,
+        "extra": 1754
+      },
+      "ataque": {
+        "base": 164,
+        "extra": 151
+      },
+      "defensa": {
+        "base": 109,
+        "extra": 65
+      },
+      "maestria": 32,
+      "probCrit": 15.1,
+      "danoCrit": 56.2,
+      "recarga": 109.2,
+      "bonos": []
+    },
+    "arma": {
+      "nombre": "Asesinato de Katsuragi",
+      "nivel": "20/20",
+      "refinamiento": 1,
+      "ataqueBase": 126,
+      "subestadistica": {
+        "tipo": "ATQ %",
+        "valor": 27.6
+      }
+    },
+    "artefactos": [
+      {
+        "ranura": "Flor",
+        "nombre": "Flor del Emblema del Destino",
+        "conjunto": "Emblema del Destino",
+        "rareza": 5,
+        "nivel": 12,
+        "principal": {
+          "tipo": "Vida",
+          "valor": 1171
+        },
+        "secundarias": [
+          {
+            "tipo": "ATQ",
+            "valor": 53
+          },
+          {
+            "tipo": "DEF",
+            "valor": 16
+          },
+          {
+            "tipo": "Maestría Elemental",
+            "valor": 16
+          },
+          {
+            "tipo": "ATQ %",
+            "valor": 5.3
+          }
+        ]
+      },
+      {
+        "ranura": "Pluma",
+        "nombre": "Pluma del Ritual Antiguo de la Nobleza",
+        "conjunto": "Ritual Antiguo de la Nobleza",
+        "rareza": 5,
+        "nivel": 0,
+        "principal": {
+          "tipo": "ATQ",
+          "valor": 28
+        },
+        "secundarias": [
+          {
+            "tipo": "DEF",
+            "valor": 23
+          },
+          {
+            "tipo": "ATQ %",
+            "valor": 5.3
+          },
+          {
+            "tipo": "Prob. CRIT %",
+            "valor": 3.5
+          },
+          {
+            "tipo": "Vida",
+            "valor": 299
+          }
+        ]
+      },
+      {
+        "ranura": "Reloj",
+        "nombre": "Reloj del Ritual Antiguo de la Nobleza",
+        "conjunto": "Ritual Antiguo de la Nobleza",
+        "rareza": 5,
+        "nivel": 0,
+        "principal": {
+          "tipo": "ATQ %",
+          "valor": 5.3
+        },
+        "secundarias": [
+          {
+            "tipo": "Recarga de Energía %",
+            "valor": 4.5
+          },
+          {
+            "tipo": "DEF %",
+            "valor": 6.6
+          },
+          {
+            "tipo": "Maestría Elemental",
+            "valor": 16
+          }
+        ]
+      },
+      {
+        "ranura": "Cáliz",
+        "nombre": "Cáliz del Ritual Antiguo de la Nobleza",
+        "conjunto": "Ritual Antiguo de la Nobleza",
+        "rareza": 4,
+        "nivel": 8,
+        "principal": {
+          "tipo": "ATQ %",
+          "valor": 6.9
+        },
+        "secundarias": [
+          {
+            "tipo": "DEF",
+            "valor": 19
+          },
+          {
+            "tipo": "Vida",
+            "valor": 215
+          },
+          {
+            "tipo": "Prob. CRIT %",
+            "valor": 3.1
+          },
+          {
+            "tipo": "Recarga de Energía %",
+            "valor": 4.7
+          }
+        ]
+      },
+      {
+        "ranura": "Tiara",
+        "nombre": "Tiara del Ritual Antiguo de la Nobleza",
+        "conjunto": "Ritual Antiguo de la Nobleza",
+        "rareza": 4,
+        "nivel": 0,
+        "principal": {
+          "tipo": "Prob. CRIT %",
+          "valor": 3.5
+        },
+        "secundarias": [
+          {
+            "tipo": "Vida %",
+            "valor": 3.3
+          },
+          {
+            "tipo": "Daño CRIT %",
+            "valor": 6.2
+          }
+        ]
+      }
+    ],
+    "perfil": "personalizado",
+    "conjuntosActivos": {
+      "version": 1,
+      "tipo": "cuatro_piezas",
+      "patron": "5",
+      "equipadas": 5,
+      "maxPiezas": 4,
+      "sinConjunto": [
+        "Flor"
+      ],
+      "conjuntos": [
+        {
+          "nombre": "Ritual Antiguo de la Nobleza",
+          "clave": "noblesseoblige",
+          "piezas": 4,
+          "ranuras": [
+            "Pluma",
+            "Reloj",
+            "Cáliz",
+            "Tiara"
+          ],
+          "umbrales": [
+            2,
+            4
+          ],
+          "bonosActivos": [
+            2,
+            4
+          ],
+          "activo": true,
+          "faltanParaSiguiente": 0,
+          "catalogo": true
+        }
+      ],
+      "bonosActivos": [
+        {
+          "conjunto": "Ritual Antiguo de la Nobleza",
+          "clave": "noblesseoblige",
+          "piezas": 4
+        },
+        {
+          "conjunto": "Ritual Antiguo de la Nobleza",
+          "clave": "noblesseoblige",
+          "piezas": 2
+        }
+      ],
+      "sueltas": [
+        {
+          "ranura": "Flor",
+          "conjunto": "Emblema del Destino"
+        }
+      ]
+    },
+    "analisis": {
+      "cv": 86.4,
+      "ratio": 3.7219,
+      "critExpected": 1.084862
+    }
+  },
+  {
+    "id": "6b5f970a-26bb-4898-8745-677a3ad62ec6",
+    "nombre": "Xiangling",
+    "elemento": "Pyro",
+    "rareza": 4,
+    "nivel": "70/70",
+    "constelacion": 6,
+    "aquelarres": [],
+    "talentos": {
+      "normal": 2,
+      "elemental": 6,
+      "definitiva": 6
+    },
+    "atributos": {
+      "vida": {
+        "base": 1866,
+        "extra": 1808
+      },
+      "ataque": {
+        "base": 167,
+        "extra": 168
+      },
+      "defensa": {
+        "base": 109,
+        "extra": 117
+      },
+      "maestria": 0,
+      "probCrit": 20.1,
+      "danoCrit": 77.2,
+      "recarga": 172,
+      "bonos": [
+        {
+          "tipo": "Bono de Daño Pyro",
+          "valor": 5.2
+        }
+      ]
+    },
+    "arma": {
+      "nombre": "La Captura",
+      "nivel": "20/40",
+      "refinamiento": 3,
+      "ataqueBase": 126,
+      "subestadistica": {
+        "tipo": "Recarga de Energía %",
+        "valor": 30.6
+      }
+    },
+    "artefactos": [
+      {
+        "ranura": "Flor",
+        "nombre": "Flor del Emblema del Destino",
+        "conjunto": "Emblema del Destino",
+        "rareza": 5,
+        "nivel": 12,
+        "principal": {
+          "tipo": "Vida",
+          "valor": 1171
+        },
+        "secundarias": [
+          {
+            "tipo": "ATQ %",
+            "valor": 5.3
+          },
+          {
+            "tipo": "Prob. CRIT %",
+            "valor": 6.2
+          },
+          {
+            "tipo": "DEF",
+            "valor": 16
+          },
+          {
+            "tipo": "DEF %",
+            "valor": 12.4
+          }
+        ]
+      },
+      {
+        "ranura": "Pluma",
+        "nombre": "Pluma del Emblema del Destino",
+        "conjunto": "Emblema del Destino",
+        "rareza": 5,
+        "nivel": 12,
+        "principal": {
+          "tipo": "ATQ",
+          "valor": 70
+        },
+        "secundarias": [
+          {
+            "tipo": "DEF %",
+            "valor": 6.6
+          },
+          {
+            "tipo": "DEF",
+            "valor": 19
+          },
+          {
+            "tipo": "Daño CRIT %",
+            "valor": 21
+          },
+          {
+            "tipo": "Prob. CRIT %",
+            "valor": 3.5
+          }
+        ]
+      },
+      {
+        "ranura": "Reloj",
+        "nombre": "Reloj del Emblema del Destino",
+        "conjunto": "Emblema del Destino",
+        "rareza": 5,
+        "nivel": 8,
+        "principal": {
+          "tipo": "Recarga de Energía %",
+          "valor": 10.4
+        },
+        "secundarias": [
+          {
+            "tipo": "DEF",
+            "valor": 21
+          },
+          {
+            "tipo": "Vida",
+            "valor": 538
+          },
+          {
+            "tipo": "Vida %",
+            "valor": 5.3
+          },
+          {
+            "tipo": "ATQ %",
+            "valor": 5.8
+          }
+        ]
+      },
+      {
+        "ranura": "Cáliz",
+        "nombre": "Cáliz del Orquesta del Errante",
+        "conjunto": "Orquesta del Errante",
+        "rareza": 5,
+        "nivel": 8,
+        "principal": {
+          "tipo": "Bono de Daño Pyro",
+          "valor": 2.6
+        },
+        "secundarias": [
+          {
+            "tipo": "ATQ %",
+            "valor": 9.9
+          },
+          {
+            "tipo": "ATQ",
+            "valor": 14
+          },
+          {
+            "tipo": "Prob. CRIT %",
+            "valor": 5.4
+          },
+          {
+            "tipo": "Daño CRIT %",
+            "valor": 6.2
+          }
+        ]
+      },
+      {
+        "ranura": "Tiara",
+        "nombre": "Tiara del Emblema del Destino",
+        "conjunto": "Emblema del Destino",
+        "rareza": 5,
+        "nivel": 16,
+        "principal": {
+          "tipo": "ATQ %",
+          "valor": 10.5
+        },
+        "secundarias": [
+          {
+            "tipo": "DEF %",
+            "valor": 5.1
+          },
+          {
+            "tipo": "DEF",
+            "valor": 35
+          },
+          {
+            "tipo": "Recarga de Energía %",
+            "valor": 11
+          },
+          {
+            "tipo": "ATQ",
+            "valor": 31
+          }
+        ]
+      }
+    ],
+    "perfil": "personalizado",
+    "conjuntosActivos": {
+      "version": 1,
+      "tipo": "cuatro_piezas",
+      "patron": "5",
+      "equipadas": 5,
+      "maxPiezas": 4,
+      "sinConjunto": [
+        "Cáliz"
+      ],
+      "conjuntos": [
+        {
+          "nombre": "Emblema del Destino",
+          "clave": "emblemofseveredfate",
+          "piezas": 4,
+          "ranuras": [
+            "Flor",
+            "Pluma",
+            "Reloj",
+            "Tiara"
+          ],
+          "umbrales": [
+            2,
+            4
+          ],
+          "bonosActivos": [
+            2,
+            4
+          ],
+          "activo": true,
+          "faltanParaSiguiente": 0,
+          "catalogo": true
+        }
+      ],
+      "bonosActivos": [
+        {
+          "conjunto": "Emblema del Destino",
+          "clave": "emblemofseveredfate",
+          "piezas": 4
+        },
+        {
+          "conjunto": "Emblema del Destino",
+          "clave": "emblemofseveredfate",
+          "piezas": 2
+        }
+      ],
+      "sueltas": [
+        {
+          "ranura": "Cáliz",
+          "conjunto": "Orquesta del Errante"
+        }
+      ]
+    },
+    "analisis": {
+      "cv": 117.4,
+      "ratio": 3.8408,
+      "critExpected": 1.155172
+    }
+  },
+  {
+    "id": "fba58835-db94-4e3c-8ef8-492aba18378b",
+    "nombre": "Razor",
+    "elemento": "Electro",
+    "rareza": 4,
+    "nivel": "70/70",
+    "constelacion": 3,
+    "aquelarres": [],
+    "talentos": {
+      "normal": 6,
+      "elemental": 1,
+      "definitiva": 6
+    },
+    "atributos": {
+      "vida": {
+        "base": 1873,
+        "extra": 2511
+      },
+      "ataque": {
+        "base": 606,
+        "extra": 383
+      },
+      "defensa": {
+        "base": 109,
+        "extra": 77
+      },
+      "maestria": 81,
+      "probCrit": 14.7,
+      "danoCrit": 75.4,
+      "recarga": 105.8,
+      "bonos": []
+    },
+    "arma": {
+      "nombre": "Prototipo Arcaico",
+      "nivel": "90/90",
+      "refinamiento": 1,
+      "ataqueBase": 565,
+      "subestadistica": {
+        "tipo": "ATQ %",
+        "valor": 27.6
+      }
+    },
+    "artefactos": [
+      {
+        "ranura": "Flor",
+        "nombre": "Flor del Final del Gladiador",
+        "conjunto": "Final del Gladiador",
+        "rareza": 5,
+        "nivel": 8,
+        "principal": {
+          "tipo": "Vida",
+          "valor": 940
+        },
+        "secundarias": [
+          {
+            "tipo": "DEF %",
+            "valor": 12.4
+          },
+          {
+            "tipo": "ATQ %",
+            "valor": 10.5
+          },
+          {
+            "tipo": "Maestría Elemental",
+            "valor": 23
+          },
+          {
+            "tipo": "ATQ",
+            "valor": 19
+          }
+        ]
+      },
+      {
+        "ranura": "Pluma",
+        "nombre": "Pluma del Final del Gladiador",
+        "conjunto": "Final del Gladiador",
+        "rareza": 5,
+        "nivel": 8,
+        "principal": {
+          "tipo": "ATQ",
+          "valor": 56
+        },
+        "secundarias": [
+          {
+            "tipo": "Vida",
+            "valor": 508
+          },
+          {
+            "tipo": "DEF",
+            "valor": 19
+          },
+          {
+            "tipo": "Daño CRIT %",
+            "valor": 7.8
+          },
+          {
+            "tipo": "Prob. CRIT %",
+            "valor": 3.5
+          }
+        ]
+      },
+      {
+        "ranura": "Reloj",
+        "nombre": "Reloj del Caballería Sanguinaria",
+        "conjunto": "Caballería Sanguinaria",
+        "rareza": 5,
+        "nivel": 12,
+        "principal": {
+          "tipo": "ATQ %",
+          "valor": 9.2
+        },
+        "secundarias": [
+          {
+            "tipo": "ATQ",
+            "valor": 14
+          },
+          {
+            "tipo": "Vida",
+            "valor": 209
+          },
+          {
+            "tipo": "Daño CRIT %",
+            "valor": 5.4
+          },
+          {
+            "tipo": "Maestría Elemental",
+            "valor": 58
+          }
+        ]
+      },
+      {
+        "ranura": "Cáliz",
+        "nombre": "Cáliz del Final del Gladiador",
+        "conjunto": "Final del Gladiador",
+        "rareza": 5,
+        "nivel": 9,
+        "principal": {
+          "tipo": "ATQ %",
+          "valor": 7.9
+        },
+        "secundarias": [
+          {
+            "tipo": "DEF",
+            "valor": 21
+          },
+          {
+            "tipo": "Vida",
+            "valor": 508
+          },
+          {
+            "tipo": "Recarga de Energía %",
+            "valor": 5.8
+          },
+          {
+            "tipo": "Vida %",
+            "valor": 4.1
+          }
+        ]
+      },
+      {
+        "ranura": "Tiara",
+        "nombre": "Tiara del Final del Gladiador",
+        "conjunto": "Final del Gladiador",
+        "rareza": 5,
+        "nivel": 11,
+        "principal": {
+          "tipo": "Daño CRIT %",
+          "valor": 12.2
+        },
+        "secundarias": [
+          {
+            "tipo": "DEF",
+            "valor": 23
+          },
+          {
+            "tipo": "Vida",
+            "valor": 269
+          },
+          {
+            "tipo": "Prob. CRIT %",
+            "valor": 6.2
+          },
+          {
+            "tipo": "ATQ",
+            "valor": 18
+          }
+        ]
+      }
+    ],
+    "perfil": "personalizado",
+    "conjuntosActivos": {
+      "version": 1,
+      "tipo": "cuatro_piezas",
+      "patron": "5",
+      "equipadas": 5,
+      "maxPiezas": 4,
+      "sinConjunto": [
+        "Reloj"
+      ],
+      "conjuntos": [
+        {
+          "nombre": "Final del Gladiador",
+          "clave": "gladiatorsfinale",
+          "piezas": 4,
+          "ranuras": [
+            "Flor",
+            "Pluma",
+            "Cáliz",
+            "Tiara"
+          ],
+          "umbrales": [
+            2,
+            4
+          ],
+          "bonosActivos": [
+            2,
+            4
+          ],
+          "activo": true,
+          "faltanParaSiguiente": 0,
+          "catalogo": true
+        }
+      ],
+      "bonosActivos": [
+        {
+          "conjunto": "Final del Gladiador",
+          "clave": "gladiatorsfinale",
+          "piezas": 4
+        },
+        {
+          "conjunto": "Final del Gladiador",
+          "clave": "gladiatorsfinale",
+          "piezas": 2
+        }
+      ],
+      "sueltas": [
+        {
+          "ranura": "Reloj",
+          "conjunto": "Caballería Sanguinaria"
+        }
+      ]
+    },
+    "analisis": {
+      "cv": 104.8,
+      "ratio": 5.1293,
+      "critExpected": 1.110838
+    }
+  },
+  {
+    "id": "6bed460e-6f7b-438f-96c3-fc6a97256be1",
+    "nombre": "Nilou",
+    "elemento": "Hydro",
+    "rareza": 5,
+    "nivel": "60/60",
+    "constelacion": 0,
+    "aquelarres": [],
+    "talentos": {
+      "normal": 1,
+      "elemental": 3,
+      "definitiva": 3
+    },
+    "atributos": {
+      "vida": {
+        "base": 1711,
+        "extra": 2307
+      },
+      "ataque": {
+        "base": 430,
+        "extra": 153
+      },
+      "defensa": {
+        "base": 90,
+        "extra": 81
+      },
+      "maestria": 204,
+      "probCrit": 18.6,
+      "danoCrit": 92.8,
+      "recarga": 105.2,
+      "bonos": []
+    },
+    "arma": {
+      "nombre": "Espina de Hierro",
+      "nivel": "70/70",
+      "refinamiento": 1,
+      "ataqueBase": 397,
+      "subestadistica": {
+        "tipo": "Maestría Elemental",
+        "valor": 165
+      }
+    },
+    "artefactos": [
+      {
+        "ranura": "Flor",
+        "nombre": "Flor del Fulgor de Vurukasha",
+        "conjunto": "Fulgor de Vurukasha",
+        "rareza": 5,
+        "nivel": 4,
+        "principal": {
+          "tipo": "Vida",
+          "valor": 709
+        },
+        "secundarias": [
+          {
+            "tipo": "Vida %",
+            "valor": 5.8
+          },
+          {
+            "tipo": "DEF %",
+            "valor": 7.3
+          },
+          {
+            "tipo": "ATQ",
+            "valor": 18
+          },
+          {
+            "tipo": "Recarga de Energía %",
+            "valor": 5.2
+          }
+        ]
+      },
+      {
+        "ranura": "Pluma",
+        "nombre": "Pluma del Fulgor de Vurukasha",
+        "conjunto": "Fulgor de Vurukasha",
+        "rareza": 5,
+        "nivel": 0,
+        "principal": {
+          "tipo": "ATQ",
+          "valor": 28
+        },
+        "secundarias": [
+          {
+            "tipo": "Prob. CRIT %",
+            "valor": 2.7
+          },
+          {
+            "tipo": "Maestría Elemental",
+            "valor": 23
+          },
+          {
+            "tipo": "Vida %",
+            "valor": 4.7
+          },
+          {
+            "tipo": "Vida",
+            "valor": 239
+          }
+        ]
+      },
+      {
+        "ranura": "Reloj",
+        "nombre": "Reloj del Tenacidad de la Geoarmada",
+        "conjunto": "Tenacidad de la Geoarmada",
+        "rareza": 5,
+        "nivel": 8,
+        "principal": {
+          "tipo": "Vida %",
+          "valor": 7.9
+        },
+        "secundarias": [
+          {
+            "tipo": "ATQ",
+            "valor": 19
+          },
+          {
+            "tipo": "DEF",
+            "valor": 42
+          },
+          {
+            "tipo": "Daño CRIT %",
+            "valor": 6.2
+          },
+          {
+            "tipo": "Maestría Elemental",
+            "valor": 16
+          }
+        ]
+      },
+      {
+        "ranura": "Cáliz",
+        "nombre": "Cáliz del Emblema del Destino",
+        "conjunto": "Emblema del Destino",
+        "rareza": 5,
+        "nivel": 16,
+        "principal": {
+          "tipo": "Vida %",
+          "valor": 10.5
+        },
+        "secundarias": [
+          {
+            "tipo": "DEF",
+            "valor": 23
+          },
+          {
+            "tipo": "Prob. CRIT %",
+            "valor": 3.9
+          },
+          {
+            "tipo": "ATQ %",
+            "valor": 14.6
+          },
+          {
+            "tipo": "Daño CRIT %",
+            "valor": 14.8
+          }
+        ]
+      },
+      {
+        "ranura": "Tiara",
+        "nombre": "Tiara del Tenacidad de la Geoarmada",
+        "conjunto": "Tenacidad de la Geoarmada",
+        "rareza": 5,
+        "nivel": 16,
+        "principal": {
+          "tipo": "Vida %",
+          "valor": 10.5
+        },
+        "secundarias": [
+          {
+            "tipo": "Daño CRIT %",
+            "valor": 21.8
+          },
+          {
+            "tipo": "ATQ %",
+            "valor": 5.8
+          },
+          {
+            "tipo": "DEF %",
+            "valor": 10.9
+          },
+          {
+            "tipo": "Prob. CRIT %",
+            "valor": 7
+          }
+        ]
+      }
+    ],
+    "perfil": "personalizado",
+    "conjuntosActivos": {
+      "version": 1,
+      "tipo": "dos_mas_dos",
+      "patron": "2+2+1",
+      "equipadas": 5,
+      "maxPiezas": 2,
+      "sinConjunto": [
+        "Cáliz"
+      ],
+      "conjuntos": [
+        {
+          "nombre": "Fulgor de Vurukasha",
+          "clave": "vourukashasglow",
+          "piezas": 2,
+          "ranuras": [
+            "Flor",
+            "Pluma"
+          ],
+          "umbrales": [
+            2,
+            4
+          ],
+          "bonosActivos": [
+            2
+          ],
+          "activo": true,
+          "faltanParaSiguiente": 2,
+          "catalogo": true
+        },
+        {
+          "nombre": "Tenacidad de la Geoarmada",
+          "clave": "tenacityofthemillelith",
+          "piezas": 2,
+          "ranuras": [
+            "Reloj",
+            "Tiara"
+          ],
+          "umbrales": [
+            2,
+            4
+          ],
+          "bonosActivos": [
+            2
+          ],
+          "activo": true,
+          "faltanParaSiguiente": 2,
+          "catalogo": true
+        }
+      ],
+      "bonosActivos": [
+        {
+          "conjunto": "Fulgor de Vurukasha",
+          "clave": "vourukashasglow",
+          "piezas": 2
+        },
+        {
+          "conjunto": "Tenacidad de la Geoarmada",
+          "clave": "tenacityofthemillelith",
+          "piezas": 2
+        }
+      ],
+      "sueltas": [
+        {
+          "ranura": "Cáliz",
+          "conjunto": "Emblema del Destino"
+        }
+      ]
+    },
+    "analisis": {
+      "cv": 130,
+      "ratio": 4.9892,
+      "critExpected": 1.172608
+    }
+  },
+  {
+    "id": "dc2a5515-f12c-4319-90e9-4ab6671151ba",
+    "nombre": "Tignari",
+    "elemento": "Dendro",
+    "rareza": 5,
+    "nivel": "60/60",
+    "constelacion": 0,
+    "aquelarres": [],
+    "talentos": {
+      "normal": 1,
+      "elemental": 1,
+      "definitiva": 1
+    },
+    "atributos": {
+      "vida": {
+        "base": 1627,
+        "extra": 1623
+      },
+      "ataque": {
+        "base": 350,
+        "extra": 165
+      },
+      "defensa": {
+        "base": 96,
+        "extra": 112
+      },
+      "maestria": 227,
+      "probCrit": 66.9,
+      "danoCrit": 71,
+      "recarga": 123.4,
+      "bonos": []
+    },
+    "arma": {
+      "nombre": "Tirachinas",
+      "nivel": "70/70",
+      "refinamiento": 5,
+      "ataqueBase": 312,
+      "subestadistica": {
+        "tipo": "Prob. CRIT %",
+        "valor": 46.9
+      }
+    },
+    "artefactos": [
+      {
+        "ranura": "Flor",
+        "nombre": "Flor del Orquesta del Errante",
+        "conjunto": "Orquesta del Errante",
+        "rareza": 5,
+        "nivel": 8,
+        "principal": {
+          "tipo": "Vida",
+          "valor": 940
+        },
+        "secundarias": [
+          {
+            "tipo": "Maestría Elemental",
+            "valor": 44
+          },
+          {
+            "tipo": "Vida %",
+            "valor": 5.8
+          },
+          {
+            "tipo": "Daño CRIT %",
+            "valor": 7.8
+          },
+          {
+            "tipo": "ATQ",
+            "valor": 14
+          }
+        ]
+      },
+      {
+        "ranura": "Pluma",
+        "nombre": "Pluma del Orquesta del Errante",
+        "conjunto": "Orquesta del Errante",
+        "rareza": 5,
+        "nivel": 8,
+        "principal": {
+          "tipo": "ATQ",
+          "valor": 56
+        },
+        "secundarias": [
+          {
+            "tipo": "Vida %",
+            "valor": 10.5
+          },
+          {
+            "tipo": "DEF %",
+            "valor": 12.4
+          },
+          {
+            "tipo": "DEF",
+            "valor": 19
+          },
+          {
+            "tipo": "Daño CRIT %",
+            "valor": 7.8
+          }
+        ]
+      },
+      {
+        "ranura": "Reloj",
+        "nombre": "Reloj del Orquesta del Errante",
+        "conjunto": "Orquesta del Errante",
+        "rareza": 5,
+        "nivel": 14,
+        "principal": {
+          "tipo": "Maestría Elemental",
+          "valor": 80
+        },
+        "secundarias": [
+          {
+            "tipo": "Daño CRIT %",
+            "valor": 5.4
+          },
+          {
+            "tipo": "ATQ %",
+            "valor": 9.9
+          },
+          {
+            "tipo": "DEF",
+            "valor": 44
+          },
+          {
+            "tipo": "Recarga de Energía %",
+            "valor": 10.4
+          }
+        ]
+      },
+      {
+        "ranura": "Cáliz",
+        "nombre": "Cáliz del Orquesta del Errante",
+        "conjunto": "Orquesta del Errante",
+        "rareza": 5,
+        "nivel": 14,
+        "principal": {
+          "tipo": "ATQ %",
+          "valor": 9.2
+        },
+        "secundarias": [
+          {
+            "tipo": "DEF %",
+            "valor": 5.1
+          },
+          {
+            "tipo": "Maestría Elemental",
+            "valor": 23
+          },
+          {
+            "tipo": "DEF",
+            "valor": 32
+          },
+          {
+            "tipo": "Prob. CRIT %",
+            "valor": 7.8
+          }
+        ]
+      },
+      {
+        "ranura": "Tiara",
+        "nombre": "Tiara del Tenacidad de la Geoarmada",
+        "conjunto": "Tenacidad de la Geoarmada",
+        "rareza": 5,
+        "nivel": 12,
+        "principal": {
+          "tipo": "Prob. CRIT %",
+          "valor": 7.2
+        },
+        "secundarias": [
+          {
+            "tipo": "ATQ %",
+            "valor": 4.1
+          },
+          {
+            "tipo": "ATQ",
+            "valor": 14
+          },
+          {
+            "tipo": "Vida",
+            "valor": 418
+          },
+          {
+            "tipo": "Recarga de Energía %",
+            "valor": 13
+          }
+        ]
+      }
+    ],
+    "perfil": "personalizado",
+    "conjuntosActivos": {
+      "version": 1,
+      "tipo": "cuatro_piezas",
+      "patron": "5",
+      "equipadas": 5,
+      "maxPiezas": 4,
+      "sinConjunto": [
+        "Tiara"
+      ],
+      "conjuntos": [
+        {
+          "nombre": "Orquesta del Errante",
+          "clave": "wandererstroupe",
+          "piezas": 4,
+          "ranuras": [
+            "Flor",
+            "Pluma",
+            "Reloj",
+            "Cáliz"
+          ],
+          "umbrales": [
+            2,
+            4
+          ],
+          "bonosActivos": [
+            2,
+            4
+          ],
+          "activo": true,
+          "faltanParaSiguiente": 0,
+          "catalogo": true
+        }
+      ],
+      "bonosActivos": [
+        {
+          "conjunto": "Orquesta del Errante",
+          "clave": "wandererstroupe",
+          "piezas": 4
+        },
+        {
+          "conjunto": "Orquesta del Errante",
+          "clave": "wandererstroupe",
+          "piezas": 2
+        }
+      ],
+      "sueltas": [
+        {
+          "ranura": "Tiara",
+          "conjunto": "Tenacidad de la Geoarmada"
+        }
+      ]
+    },
+    "analisis": {
+      "cv": 204.8,
+      "ratio": 1.0613,
+      "critExpected": 1.47499
+    }
+  },
+  {
+    "id": "5a28f5ab-01b5-46dc-87ac-6002dea858b9",
+    "nombre": "Collei",
+    "elemento": "Dendro",
+    "rareza": 4,
+    "nivel": "60/60",
+    "constelacion": 0,
+    "aquelarres": [],
+    "talentos": {
+      "normal": 1,
+      "elemental": 1,
+      "definitiva": 1
+    },
+    "atributos": {
+      "vida": {
+        "base": 1404,
+        "extra": 1283
+      },
+      "ataque": {
+        "base": 41,
+        "extra": 57
+      },
+      "defensa": {
+        "base": 84,
+        "extra": 36
+      },
+      "maestria": 101,
+      "probCrit": 16.2,
+      "danoCrit": 82.6,
+      "recarga": 161.3,
+      "bonos": [
+        {
+          "tipo": "Bono de Daño Dendro",
+          "valor": 15
+        }
+      ]
+    },
+    "arma": {
+      "nombre": "Arco de Favonius",
+      "nivel": "1/20",
+      "refinamiento": 1,
+      "ataqueBase": 6,
+      "subestadistica": {
+        "tipo": "Recarga de Energía %",
+        "valor": 41.3
+      }
+    },
+    "artefactos": [
+      {
+        "ranura": "Flor",
+        "nombre": "Flor del Recuerdos del Bosque",
+        "conjunto": "Recuerdos del Bosque",
+        "rareza": 5,
+        "nivel": 4,
+        "principal": {
+          "tipo": "Vida",
+          "valor": 709
+        },
+        "secundarias": [
+          {
+            "tipo": "Daño CRIT %",
+            "valor": 6.2
+          },
+          {
+            "tipo": "DEF %",
+            "valor": 6.6
+          },
+          {
+            "tipo": "Prob. CRIT %",
+            "valor": 2.7
+          },
+          {
+            "tipo": "DEF",
+            "valor": 19
+          }
+        ]
+      },
+      {
+        "ranura": "Pluma",
+        "nombre": "Pluma del Recuerdos del Bosque",
+        "conjunto": "Recuerdos del Bosque",
+        "rareza": 5,
+        "nivel": 4,
+        "principal": {
+          "tipo": "ATQ",
+          "valor": 42
+        },
+        "secundarias": [
+          {
+            "tipo": "Daño CRIT %",
+            "valor": 6.2
+          },
+          {
+            "tipo": "ATQ %",
+            "valor": 5.8
+          },
+          {
+            "tipo": "Recarga de Energía %",
+            "valor": 4.5
+          },
+          {
+            "tipo": "Vida",
+            "valor": 239
+          }
+        ]
+      },
+      {
+        "ranura": "Reloj",
+        "nombre": "Reloj del Recuerdos del Bosque",
+        "conjunto": "Recuerdos del Bosque",
+        "rareza": 5,
+        "nivel": 0,
+        "principal": {
+          "tipo": "ATQ %",
+          "valor": 5.3
+        },
+        "secundarias": [
+          {
+            "tipo": "Recarga de Energía %",
+            "valor": 6.5
+          },
+          {
+            "tipo": "Maestría Elemental",
+            "valor": 21
+          },
+          {
+            "tipo": "Vida %",
+            "valor": 4.7
+          },
+          {
+            "tipo": "Prob. CRIT %",
+            "valor": 2.7
+          }
+        ]
+      },
+      {
+        "ranura": "Cáliz",
+        "nombre": "Cáliz del Recuerdos del Bosque",
+        "conjunto": "Recuerdos del Bosque",
+        "rareza": 5,
+        "nivel": 12,
+        "principal": {
+          "tipo": "ATQ %",
+          "valor": 9.2
+        },
+        "secundarias": [
+          {
+            "tipo": "Prob. CRIT %",
+            "valor": 3.1
+          },
+          {
+            "tipo": "DEF %",
+            "valor": 13.1
+          },
+          {
+            "tipo": "Daño CRIT %",
+            "valor": 20.2
+          },
+          {
+            "tipo": "Recarga de Energía %",
+            "valor": 4.5
+          }
+        ]
+      },
+      {
+        "ranura": "Tiara",
+        "nombre": "Tiara del Ritual Antiguo de la Nobleza",
+        "conjunto": "Ritual Antiguo de la Nobleza",
+        "rareza": 5,
+        "nivel": 13,
+        "principal": {
+          "tipo": "Maestría Elemental",
+          "valor": 80
+        },
+        "secundarias": [
+          {
+            "tipo": "ATQ %",
+            "valor": 15.2
+          },
+          {
+            "tipo": "Prob. CRIT %",
+            "valor": 2.7
+          },
+          {
+            "tipo": "Vida",
+            "valor": 269
+          },
+          {
+            "tipo": "Recarga de Energía %",
+            "valor": 4.5
+          }
+        ]
+      }
+    ],
+    "perfil": "personalizado",
+    "conjuntosActivos": {
+      "version": 1,
+      "tipo": "cuatro_piezas",
+      "patron": "5",
+      "equipadas": 5,
+      "maxPiezas": 4,
+      "sinConjunto": [
+        "Tiara"
+      ],
+      "conjuntos": [
+        {
+          "nombre": "Recuerdos del Bosque",
+          "clave": "deepwoodmemories",
+          "piezas": 4,
+          "ranuras": [
+            "Flor",
+            "Pluma",
+            "Reloj",
+            "Cáliz"
+          ],
+          "umbrales": [
+            2,
+            4
+          ],
+          "bonosActivos": [
+            2,
+            4
+          ],
+          "activo": true,
+          "faltanParaSiguiente": 0,
+          "catalogo": true
+        }
+      ],
+      "bonosActivos": [
+        {
+          "conjunto": "Recuerdos del Bosque",
+          "clave": "deepwoodmemories",
+          "piezas": 4
+        },
+        {
+          "conjunto": "Recuerdos del Bosque",
+          "clave": "deepwoodmemories",
+          "piezas": 2
+        }
+      ],
+      "sueltas": [
+        {
+          "ranura": "Tiara",
+          "conjunto": "Ritual Antiguo de la Nobleza"
+        }
+      ]
+    },
+    "analisis": {
+      "cv": 115,
+      "ratio": 5.0988,
+      "critExpected": 1.133812
+    }
+  },
+  {
+    "id": "f4aa529a-ba24-411c-8556-f58a0dd8ecfe",
+    "nombre": "Kuki Shinobu",
+    "elemento": "Electro",
+    "rareza": 4,
+    "nivel": "60/60",
+    "constelacion": 0,
+    "aquelarres": [],
+    "talentos": {
+      "normal": 1,
+      "elemental": 4,
+      "definitiva": 4
+    },
+    "atributos": {
+      "vida": {
+        "base": 1589,
+        "extra": 1175
+      },
+      "ataque": {
+        "base": 427,
+        "extra": 137
+      },
+      "defensa": {
+        "base": 92,
+        "extra": 62
+      },
+      "maestria": 313,
+      "probCrit": 42.2,
+      "danoCrit": 50,
+      "recarga": 117.5,
+      "bonos": []
+    },
+    "arma": {
+      "nombre": "Espada de Hierro Oscuro",
+      "nivel": "70/70",
+      "refinamiento": 1,
+      "ataqueBase": 397,
+      "subestadistica": {
+        "tipo": "Prob. CRIT %",
+        "valor": 30.6
+      }
+    },
+    "artefactos": [
+      {
+        "ranura": "Flor",
+        "nombre": "Flor del Sueños Áureos",
+        "conjunto": "Sueños Áureos",
+        "rareza": 5,
+        "nivel": 4,
+        "principal": {
+          "tipo": "Vida",
+          "valor": 709
+        },
+        "secundarias": [
+          {
+            "tipo": "ATQ",
+            "valor": 16
+          },
+          {
+            "tipo": "Maestría Elemental",
+            "valor": 19
+          },
+          {
+            "tipo": "Recarga de Energía %",
+            "valor": 6.5
+          },
+          {
+            "tipo": "DEF %",
+            "valor": 6.6
+          }
+        ]
+      },
+      {
+        "ranura": "Pluma",
+        "nombre": "Pluma del Sueños Áureos",
+        "conjunto": "Sueños Áureos",
+        "rareza": 5,
+        "nivel": 4,
+        "principal": {
+          "tipo": "ATQ",
+          "valor": 42
+        },
+        "secundarias": [
+          {
+            "tipo": "Vida",
+            "valor": 239
+          },
+          {
+            "tipo": "Maestría Elemental",
+            "valor": 23
+          },
+          {
+            "tipo": "Vida %",
+            "valor": 5.3
+          },
+          {
+            "tipo": "ATQ %",
+            "valor": 4.1
+          }
+        ]
+      },
+      {
+        "ranura": "Reloj",
+        "nombre": "Reloj del Sueños Áureos",
+        "conjunto": "Sueños Áureos",
+        "rareza": 5,
+        "nivel": 9,
+        "principal": {
+          "tipo": "Maestría Elemental",
+          "valor": 61
+        },
+        "secundarias": [
+          {
+            "tipo": "DEF",
+            "valor": 16
+          },
+          {
+            "tipo": "DEF %",
+            "valor": 5.8
+          },
+          {
+            "tipo": "Prob. CRIT %",
+            "valor": 6.6
+          },
+          {
+            "tipo": "ATQ %",
+            "valor": 4.1
+          }
+        ]
+      },
+      {
+        "ranura": "Cáliz",
+        "nombre": "Cáliz del Compañía Dorada",
+        "conjunto": "Compañía Dorada",
+        "rareza": 5,
+        "nivel": 8,
+        "principal": {
+          "tipo": "Maestría Elemental",
+          "valor": 61
+        },
+        "secundarias": [
+          {
+            "tipo": "DEF %",
+            "valor": 5.1
+          },
+          {
+            "tipo": "Vida %",
+            "valor": 5.3
+          },
+          {
+            "tipo": "Recarga de Energía %",
+            "valor": 11
+          },
+          {
+            "tipo": "ATQ",
+            "valor": 14
+          }
+        ]
+      },
+      {
+        "ranura": "Tiara",
+        "nombre": "Tiara del Sueños Áureos",
+        "conjunto": "Sueños Áureos",
+        "rareza": 4,
+        "nivel": 14,
+        "principal": {
+          "tipo": "Maestría Elemental",
+          "valor": 69.4
+        },
+        "secundarias": [
+          {
+            "tipo": "Vida %",
+            "valor": 3.7
+          },
+          {
+            "tipo": "ATQ %",
+            "valor": 3.7
+          },
+          {
+            "tipo": "DEF",
+            "valor": 30
+          },
+          {
+            "tipo": "ATQ",
+            "valor": 14
+          }
+        ]
+      }
+    ],
+    "perfil": "personalizado",
+    "conjuntosActivos": {
+      "version": 1,
+      "tipo": "cuatro_piezas",
+      "patron": "5",
+      "equipadas": 5,
+      "maxPiezas": 4,
+      "sinConjunto": [
+        "Cáliz"
+      ],
+      "conjuntos": [
+        {
+          "nombre": "Sueños Áureos",
+          "clave": "gildeddreams",
+          "piezas": 4,
+          "ranuras": [
+            "Flor",
+            "Pluma",
+            "Reloj",
+            "Tiara"
+          ],
+          "umbrales": [
+            2,
+            4
+          ],
+          "bonosActivos": [
+            2,
+            4
+          ],
+          "activo": true,
+          "faltanParaSiguiente": 0,
+          "catalogo": true
+        }
+      ],
+      "bonosActivos": [
+        {
+          "conjunto": "Sueños Áureos",
+          "clave": "gildeddreams",
+          "piezas": 4
+        },
+        {
+          "conjunto": "Sueños Áureos",
+          "clave": "gildeddreams",
+          "piezas": 2
+        }
+      ],
+      "sueltas": [
+        {
+          "ranura": "Cáliz",
+          "conjunto": "Compañía Dorada"
+        }
+      ]
+    },
+    "analisis": {
+      "cv": 134.4,
+      "ratio": 1.1848,
+      "critExpected": 1.211
+    }
+  },
+  {
+    "id": "ca870b6a-c67f-4c0d-a5db-e0efa4b37d53",
+    "nombre": "Jean",
+    "elemento": "Anemo",
+    "rareza": 5,
+    "nivel": "50/50",
+    "constelacion": 2,
+    "aquelarres": [],
+    "talentos": {
+      "normal": 2,
+      "elemental": 2,
+      "definitiva": 2
+    },
+    "atributos": {
+      "vida": {
+        "base": 1437,
+        "extra": 1661
+      },
+      "ataque": {
+        "base": 255,
+        "extra": 97
+      },
+      "defensa": {
+        "base": 78,
+        "extra": 27
+      },
+      "maestria": 16,
+      "probCrit": 8.5,
+      "danoCrit": 57.8,
+      "recarga": 150.5,
+      "bonos": [
+        {
+          "tipo": "Bono de Daño Anemo",
+          "valor": 15
+        },
+        {
+          "tipo": "Bono de Curación",
+          "valor": 8
+        }
+      ]
+    },
+    "arma": {
+      "nombre": "Espada Surcacielos",
+      "nivel": "50/60",
+      "refinamiento": 5,
+      "ataqueBase": 223,
+      "subestadistica": {
+        "tipo": "Recarga de Energía %",
+        "valor": 46.9
+      }
+    },
+    "artefactos": [
+      {
+        "ranura": "Flor",
+        "nombre": "Flor del Sombra Verde Esmeralda",
+        "conjunto": "Sombra Verde Esmeralda",
+        "rareza": 5,
+        "nivel": 0,
+        "principal": {
+          "tipo": "Vida",
+          "valor": 478
+        },
+        "secundarias": [
+          {
+            "tipo": "ATQ %",
+            "valor": 5.3
+          },
+          {
+            "tipo": "DEF %",
+            "valor": 5.1
+          },
+          {
+            "tipo": "Daño CRIT %",
+            "valor": 7.8
+          }
+        ]
+      },
+      {
+        "ranura": "Pluma",
+        "nombre": "Pluma del Sombra Verde Esmeralda",
+        "conjunto": "Sombra Verde Esmeralda",
+        "rareza": 5,
+        "nivel": 0,
+        "principal": {
+          "tipo": "ATQ",
+          "valor": 28
+        },
+        "secundarias": [
+          {
+            "tipo": "Vida",
+            "valor": 239
+          },
+          {
+            "tipo": "Prob. CRIT %",
+            "valor": 3.5
+          },
+          {
+            "tipo": "DEF",
+            "valor": 19
+          }
+        ]
+      },
+      {
+        "ranura": "Reloj",
+        "nombre": "Reloj del Sombra Verde Esmeralda",
+        "conjunto": "Sombra Verde Esmeralda",
+        "rareza": 4,
+        "nivel": 0,
+        "principal": {
+          "tipo": "ATQ %",
+          "valor": 4.7
+        },
+        "secundarias": [
+          {
+            "tipo": "DEF %",
+            "valor": 5.3
+          },
+          {
+            "tipo": "ATQ",
+            "valor": 16
+          },
+          {
+            "tipo": "Recarga de Energía %",
+            "valor": 3.6
+          }
+        ]
+      },
+      {
+        "ranura": "Cáliz",
+        "nombre": "Cáliz del Sombra Verde Esmeralda",
+        "conjunto": "Sombra Verde Esmeralda",
+        "rareza": 5,
+        "nivel": 0,
+        "principal": {
+          "tipo": "Bono de Daño Anemo",
+          "valor": 0
+        },
+        "secundarias": [
+          {
+            "tipo": "Vida %",
+            "valor": 5.3
+          },
+          {
+            "tipo": "Vida",
+            "valor": 209
+          },
+          {
+            "tipo": "Maestría Elemental",
+            "valor": 16
+          }
+        ]
+      },
+      {
+        "ranura": "Tiara",
+        "nombre": "Tiara del Son de Antaño",
+        "conjunto": "Son de Antaño",
+        "rareza": 5,
+        "nivel": 12,
+        "principal": {
+          "tipo": "Bono de Curación %",
+          "valor": 8
+        },
+        "secundarias": [
+          {
+            "tipo": "Vida %",
+            "valor": 10.5
+          },
+          {
+            "tipo": "ATQ",
+            "valor": 14
+          },
+          {
+            "tipo": "Vida",
+            "valor": 508
+          },
+          {
+            "tipo": "ATQ %",
+            "valor": 5.3
+          }
+        ]
+      }
+    ],
+    "perfil": "personalizado",
+    "conjuntosActivos": {
+      "version": 1,
+      "tipo": "cuatro_piezas",
+      "patron": "5",
+      "equipadas": 5,
+      "maxPiezas": 4,
+      "sinConjunto": [
+        "Tiara"
+      ],
+      "conjuntos": [
+        {
+          "nombre": "Sombra Verde Esmeralda",
+          "clave": "viridescentvenerer",
+          "piezas": 4,
+          "ranuras": [
+            "Flor",
+            "Pluma",
+            "Reloj",
+            "Cáliz"
+          ],
+          "umbrales": [
+            2,
+            4
+          ],
+          "bonosActivos": [
+            2,
+            4
+          ],
+          "activo": true,
+          "faltanParaSiguiente": 0,
+          "catalogo": true
+        }
+      ],
+      "bonosActivos": [
+        {
+          "conjunto": "Sombra Verde Esmeralda",
+          "clave": "viridescentvenerer",
+          "piezas": 4
+        },
+        {
+          "conjunto": "Sombra Verde Esmeralda",
+          "clave": "viridescentvenerer",
+          "piezas": 2
+        }
+      ],
+      "sueltas": [
+        {
+          "ranura": "Tiara",
+          "conjunto": "Son de Antaño"
+        }
+      ]
+    },
+    "analisis": {
+      "cv": 74.8,
+      "ratio": 6.8,
+      "critExpected": 1.04913
+    }
+  },
+  {
+    "id": "e067dc30-ebb4-45b7-94d5-1cfd09db9565",
+    "nombre": "Aino",
+    "elemento": "Hydro",
+    "rareza": 4,
+    "nivel": "50/50",
+    "constelacion": 3,
+    "aquelarres": [],
+    "talentos": {
+      "normal": 1,
+      "elemental": 1,
+      "definitiva": 1
+    },
+    "atributos": {
+      "vida": {
+        "base": 1291,
+        "extra": 1538
+      },
+      "ataque": {
+        "base": 469,
+        "extra": 233
+      },
+      "defensa": {
+        "base": 76,
+        "extra": 51
+      },
+      "maestria": 39,
+      "probCrit": 14.8,
+      "danoCrit": 71.8,
+      "recarga": 140.3,
+      "bonos": []
+    },
+    "arma": {
+      "nombre": "Gran Espada de Favonius",
+      "nivel": "70/70",
+      "refinamiento": 1,
+      "ataqueBase": 439,
+      "subestadistica": {
+        "tipo": "Recarga de Energía %",
+        "valor": 30.6
+      }
+    },
+    "artefactos": [
+      {
+        "ranura": "Flor",
+        "nombre": "Flor del Nómada del Invierno",
+        "conjunto": "Nómada del Invierno",
+        "rareza": 5,
+        "nivel": 16,
+        "principal": {
+          "tipo": "Vida",
+          "valor": 1402
+        },
+        "secundarias": [
+          {
+            "tipo": "Daño CRIT %",
+            "valor": 7.8
+          },
+          {
+            "tipo": "ATQ %",
+            "valor": 18.7
+          },
+          {
+            "tipo": "DEF %",
+            "valor": 7.3
+          },
+          {
+            "tipo": "Recarga de Energía %",
+            "valor": 4.5
+          }
+        ]
+      },
+      {
+        "ranura": "Pluma",
+        "nombre": "Pluma del Serenata de la Luna Tejida",
+        "conjunto": "Serenata de la Luna Tejida",
+        "rareza": 5,
+        "nivel": 0,
+        "principal": {
+          "tipo": "ATQ",
+          "valor": 28
+        },
+        "secundarias": [
+          {
+            "tipo": "Vida %",
+            "valor": 4.7
+          },
+          {
+            "tipo": "DEF",
+            "valor": 21
+          },
+          {
+            "tipo": "Prob. CRIT %",
+            "valor": 3.1
+          },
+          {
+            "tipo": "DEF %",
+            "valor": 5.1
+          }
+        ]
+      },
+      {
+        "ranura": "Reloj",
+        "nombre": "Reloj del Serenata de la Luna Tejida",
+        "conjunto": "Serenata de la Luna Tejida",
+        "rareza": 5,
+        "nivel": 0,
+        "principal": {
+          "tipo": "Maestría Elemental",
+          "valor": 23
+        },
+        "secundarias": [
+          {
+            "tipo": "DEF %",
+            "valor": 6.6
+          },
+          {
+            "tipo": "Daño CRIT %",
+            "valor": 7
+          },
+          {
+            "tipo": "Vida %",
+            "valor": 5.8
+          },
+          {
+            "tipo": "Recarga de Energía %",
+            "valor": 5.2
+          }
+        ]
+      },
+      {
+        "ranura": "Cáliz",
+        "nombre": "Cáliz del Serenata de la Luna Tejida",
+        "conjunto": "Serenata de la Luna Tejida",
+        "rareza": 4,
+        "nivel": 0,
+        "principal": {
+          "tipo": "ATQ %",
+          "valor": 4.7
+        },
+        "secundarias": [
+          {
+            "tipo": "Prob. CRIT %",
+            "valor": 2.8
+          },
+          {
+            "tipo": "ATQ",
+            "valor": 11
+          }
+        ]
+      },
+      {
+        "ranura": "Tiara",
+        "nombre": "Tiara del Serenata de la Luna Tejida",
+        "conjunto": "Serenata de la Luna Tejida",
+        "rareza": 5,
+        "nivel": 0,
+        "principal": {
+          "tipo": "Prob. CRIT %",
+          "valor": 3.9
+        },
+        "secundarias": [
+          {
+            "tipo": "Daño CRIT %",
+            "valor": 7
+          },
+          {
+            "tipo": "Maestría Elemental",
+            "valor": 16
+          },
+          {
+            "tipo": "DEF",
+            "valor": 16
+          }
+        ]
+      }
+    ],
+    "perfil": "personalizado",
+    "conjuntosActivos": {
+      "version": 1,
+      "tipo": "cuatro_piezas",
+      "patron": "5",
+      "equipadas": 5,
+      "maxPiezas": 4,
+      "sinConjunto": [
+        "Flor"
+      ],
+      "conjuntos": [
+        {
+          "nombre": "Serenata de la Luna Tejida",
+          "clave": "silkenmoonsserenade",
+          "piezas": 4,
+          "ranuras": [
+            "Pluma",
+            "Reloj",
+            "Cáliz",
+            "Tiara"
+          ],
+          "umbrales": [
+            2,
+            4
+          ],
+          "bonosActivos": [
+            2,
+            4
+          ],
+          "activo": true,
+          "faltanParaSiguiente": 0,
+          "catalogo": true
+        }
+      ],
+      "bonosActivos": [
+        {
+          "conjunto": "Serenata de la Luna Tejida",
+          "clave": "silkenmoonsserenade",
+          "piezas": 4
+        },
+        {
+          "conjunto": "Serenata de la Luna Tejida",
+          "clave": "silkenmoonsserenade",
+          "piezas": 2
+        }
+      ],
+      "sueltas": [
+        {
+          "ranura": "Flor",
+          "conjunto": "Nómada del Invierno"
+        }
+      ]
+    },
+    "analisis": {
+      "cv": 101.4,
+      "ratio": 4.8514,
+      "critExpected": 1.106264
+    }
+  },
+  {
+    "id": "45663dc5-3686-4a80-87fe-11b3790421a3",
+    "nombre": "Yaoyao",
+    "elemento": "Dendro",
+    "rareza": 4,
+    "nivel": "50/50",
+    "constelacion": 0,
+    "aquelarres": [],
+    "talentos": {
+      "normal": 1,
+      "elemental": 2,
+      "definitiva": 2
+    },
+    "atributos": {
+      "vida": {
+        "base": 1445,
+        "extra": 1081
+      },
+      "ataque": {
+        "base": 403,
+        "extra": 123
+      },
+      "defensa": {
+        "base": 79,
+        "extra": 5
+      },
+      "maestria": 40,
+      "probCrit": 17,
+      "danoCrit": 50,
+      "recarga": 153.2,
+      "bonos": [
+        {
+          "tipo": "Bono de Daño Dendro",
+          "valor": 15
+        }
+      ]
+    },
+    "arma": {
+      "nombre": "Lanza de Favonius",
+      "nivel": "60/60",
+      "refinamiento": 1,
+      "ataqueBase": 377,
+      "subestadistica": {
+        "tipo": "Recarga de Energía %",
+        "valor": 30.6
+      }
+    },
+    "artefactos": [
+      {
+        "ranura": "Flor",
+        "nombre": "Flor del Recuerdos del Bosque",
+        "conjunto": "Recuerdos del Bosque",
+        "rareza": 5,
+        "nivel": 0,
+        "principal": {
+          "tipo": "Vida",
+          "valor": 478
+        },
+        "secundarias": [
+          {
+            "tipo": "ATQ %",
+            "valor": 5.8
+          },
+          {
+            "tipo": "Maestría Elemental",
+            "valor": 19
+          },
+          {
+            "tipo": "ATQ",
+            "valor": 18
+          }
+        ]
+      },
+      {
+        "ranura": "Pluma",
+        "nombre": "Pluma del Recuerdos del Bosque",
+        "conjunto": "Recuerdos del Bosque",
+        "rareza": 4,
+        "nivel": 0,
+        "principal": {
+          "tipo": "ATQ",
+          "valor": 23
+        },
+        "secundarias": [
+          {
+            "tipo": "Vida %",
+            "valor": 4.7
+          },
+          {
+            "tipo": "Prob. CRIT %",
+            "valor": 3.1
+          }
+        ]
+      },
+      {
+        "ranura": "Reloj",
+        "nombre": "Reloj del Recuerdos del Bosque",
+        "conjunto": "Recuerdos del Bosque",
+        "rareza": 4,
+        "nivel": 0,
+        "principal": {
+          "tipo": "Maestría Elemental",
+          "valor": 21
+        },
+        "secundarias": [
+          {
+            "tipo": "Prob. CRIT %",
+            "valor": 3.1
+          },
+          {
+            "tipo": "Vida %",
+            "valor": 4.7
+          }
+        ]
+      },
+      {
+        "ranura": "Cáliz",
+        "nombre": "Cáliz del Recuerdos del Bosque",
+        "conjunto": "Recuerdos del Bosque",
+        "rareza": 5,
+        "nivel": 0,
+        "principal": {
+          "tipo": "Vida %",
+          "valor": 5.3
+        },
+        "secundarias": [
+          {
+            "tipo": "Recarga de Energía %",
+            "valor": 4.5
+          },
+          {
+            "tipo": "DEF %",
+            "valor": 6.6
+          },
+          {
+            "tipo": "Vida",
+            "valor": 239
+          },
+          {
+            "tipo": "ATQ %",
+            "valor": 4.7
+          }
+        ]
+      },
+      {
+        "ranura": "Tiara",
+        "nombre": "Tiara del Doncella Amada",
+        "conjunto": "Doncella Amada",
+        "rareza": 5,
+        "nivel": 16,
+        "principal": {
+          "tipo": "Vida %",
+          "valor": 10.5
+        },
+        "secundarias": [
+          {
+            "tipo": "Recarga de Energía %",
+            "valor": 18.1
+          },
+          {
+            "tipo": "Prob. CRIT %",
+            "valor": 5.8
+          },
+          {
+            "tipo": "ATQ",
+            "valor": 18
+          },
+          {
+            "tipo": "ATQ %",
+            "valor": 5.3
+          }
+        ]
+      }
+    ],
+    "perfil": "personalizado",
+    "conjuntosActivos": {
+      "version": 1,
+      "tipo": "cuatro_piezas",
+      "patron": "5",
+      "equipadas": 5,
+      "maxPiezas": 4,
+      "sinConjunto": [
+        "Tiara"
+      ],
+      "conjuntos": [
+        {
+          "nombre": "Recuerdos del Bosque",
+          "clave": "deepwoodmemories",
+          "piezas": 4,
+          "ranuras": [
+            "Flor",
+            "Pluma",
+            "Reloj",
+            "Cáliz"
+          ],
+          "umbrales": [
+            2,
+            4
+          ],
+          "bonosActivos": [
+            2,
+            4
+          ],
+          "activo": true,
+          "faltanParaSiguiente": 0,
+          "catalogo": true
+        }
+      ],
+      "bonosActivos": [
+        {
+          "conjunto": "Recuerdos del Bosque",
+          "clave": "deepwoodmemories",
+          "piezas": 4
+        },
+        {
+          "conjunto": "Recuerdos del Bosque",
+          "clave": "deepwoodmemories",
+          "piezas": 2
+        }
+      ],
+      "sueltas": [
+        {
+          "ranura": "Tiara",
+          "conjunto": "Doncella Amada"
+        }
+      ]
+    },
+    "analisis": {
+      "cv": 84,
+      "ratio": 2.9412,
+      "critExpected": 1.085
+    }
+  },
+  {
+    "id": "b049969b-8394-4c17-a4d2-23c07dec7ce6",
+    "nombre": "Yanfei",
+    "elemento": "Pyro",
+    "rareza": 4,
+    "nivel": "50/50",
+    "constelacion": 0,
+    "aquelarres": [],
+    "talentos": {
+      "normal": 2,
+      "elemental": 2,
+      "definitiva": 2
+    },
+    "atributos": {
+      "vida": {
+        "base": 1294,
+        "extra": 0
+      },
+      "ataque": {
+        "base": 259,
+        "extra": 0
+      },
+      "defensa": {
+        "base": 76,
+        "extra": 0
+      },
+      "maestria": 0,
+      "probCrit": 32.6,
+      "danoCrit": 50,
+      "recarga": 100,
+      "bonos": []
+    },
+    "arma": {
+      "nombre": "Sinfonía de los Merodeadores",
+      "nivel": "40/40",
+      "refinamiento": 1,
+      "ataqueBase": 227,
+      "subestadistica": {
+        "tipo": "Prob. CRIT %",
+        "valor": 27.6
+      }
+    },
+    "perfil": "personalizado",
+    "conjuntosActivos": {
+      "version": 1,
+      "tipo": "sin_bono",
+      "patron": "0",
+      "equipadas": 0,
+      "maxPiezas": 0,
+      "sinConjunto": [
+        "Flor",
+        "Pluma",
+        "Reloj",
+        "Cáliz",
+        "Tiara"
+      ],
+      "conjuntos": [],
+      "bonosActivos": [],
+      "sueltas": []
+    },
+    "analisis": {
+      "cv": 115.2,
+      "ratio": 1.5337,
+      "critExpected": 1.163
+    }
+  },
+  {
+    "id": "d84bf044-de99-43b5-af0a-789b00b32ca3",
+    "nombre": "Chongyun",
+    "elemento": "Cryo",
+    "rareza": 4,
+    "nivel": "50/50",
+    "constelacion": 2,
+    "aquelarres": [],
+    "talentos": {
+      "normal": 1,
+      "elemental": 1,
+      "definitiva": 1
+    },
+    "atributos": {
+      "vida": {
+        "base": 1341,
+        "extra": 1016
+      },
+      "ataque": {
+        "base": 340,
+        "extra": 193
+      },
+      "defensa": {
+        "base": 83,
+        "extra": 10
+      },
+      "maestria": 62,
+      "probCrit": 11.2,
+      "danoCrit": 63.2,
+      "recarga": 109.7,
+      "bonos": [
+        {
+          "tipo": "Bono de Daño Cryo",
+          "valor": 15
+        }
+      ]
+    },
+    "arma": {
+      "nombre": "Argento Estelar de las Nieves",
+      "nivel": "50/50",
+      "refinamiento": 1,
+      "ataqueBase": 314,
+      "subestadistica": {
+        "tipo": "Bono de Daño Físico",
+        "valor": 27.6
+      }
+    },
+    "artefactos": [
+      {
+        "ranura": "Flor",
+        "nombre": "Flor del Nómada del Invierno",
+        "conjunto": "Nómada del Invierno",
+        "rareza": 5,
+        "nivel": 0,
+        "principal": {
+          "tipo": "Vida",
+          "valor": 478
+        },
+        "secundarias": [
+          {
+            "tipo": "ATQ %",
+            "valor": 5.8
+          },
+          {
+            "tipo": "Recarga de Energía %",
+            "valor": 4.5
+          },
+          {
+            "tipo": "ATQ",
+            "valor": 18
+          }
+        ]
+      },
+      {
+        "ranura": "Pluma",
+        "nombre": "Pluma del Final del Gladiador",
+        "conjunto": "Final del Gladiador",
+        "rareza": 5,
+        "nivel": 0,
+        "principal": {
+          "tipo": "ATQ",
+          "valor": 28
+        },
+        "secundarias": [
+          {
+            "tipo": "Maestría Elemental",
+            "valor": 23
+          },
+          {
+            "tipo": "Daño CRIT %",
+            "valor": 6.2
+          },
+          {
+            "tipo": "Prob. CRIT %",
+            "valor": 3.5
+          },
+          {
+            "tipo": "ATQ %",
+            "valor": 4.1
+          }
+        ]
+      },
+      {
+        "ranura": "Reloj",
+        "nombre": "Reloj del Nómada del Invierno",
+        "conjunto": "Nómada del Invierno",
+        "rareza": 5,
+        "nivel": 0,
+        "principal": {
+          "tipo": "Maestría Elemental",
+          "valor": 23
+        },
+        "secundarias": [
+          {
+            "tipo": "Recarga de Energía %",
+            "valor": 5.2
+          },
+          {
+            "tipo": "ATQ %",
+            "valor": 5.8
+          },
+          {
+            "tipo": "Vida",
+            "valor": 269
+          }
+        ]
+      },
+      {
+        "ranura": "Cáliz",
+        "nombre": "Cáliz del Final del Gladiador",
+        "conjunto": "Final del Gladiador",
+        "rareza": 5,
+        "nivel": 0,
+        "principal": {
+          "tipo": "Bono de Daño Cryo",
+          "valor": 0
+        },
+        "secundarias": [
+          {
+            "tipo": "Maestría Elemental",
+            "valor": 16
+          },
+          {
+            "tipo": "ATQ",
+            "valor": 14
+          },
+          {
+            "tipo": "DEF %",
+            "valor": 5.8
+          },
+          {
+            "tipo": "Vida",
+            "valor": 269
+          }
+        ]
+      },
+      {
+        "ranura": "Tiara",
+        "nombre": "Tiara del Recuerdos del Bosque",
+        "conjunto": "Recuerdos del Bosque",
+        "rareza": 5,
+        "nivel": 0,
+        "principal": {
+          "tipo": "ATQ %",
+          "valor": 5.3
+        },
+        "secundarias": [
+          {
+            "tipo": "Prob. CRIT %",
+            "valor": 2.7
+          },
+          {
+            "tipo": "Daño CRIT %",
+            "valor": 7
+          },
+          {
+            "tipo": "DEF %",
+            "valor": 6.6
+          }
+        ]
+      }
+    ],
+    "perfil": "personalizado",
+    "conjuntosActivos": {
+      "version": 1,
+      "tipo": "dos_mas_dos",
+      "patron": "2+2+1",
+      "equipadas": 5,
+      "maxPiezas": 2,
+      "sinConjunto": [
+        "Tiara"
+      ],
+      "conjuntos": [
+        {
+          "nombre": "Nómada del Invierno",
+          "clave": "blizzardstrayer",
+          "piezas": 2,
+          "ranuras": [
+            "Flor",
+            "Reloj"
+          ],
+          "umbrales": [
+            2,
+            4
+          ],
+          "bonosActivos": [
+            2
+          ],
+          "activo": true,
+          "faltanParaSiguiente": 2,
+          "catalogo": true
+        },
+        {
+          "nombre": "Final del Gladiador",
+          "clave": "gladiatorsfinale",
+          "piezas": 2,
+          "ranuras": [
+            "Pluma",
+            "Cáliz"
+          ],
+          "umbrales": [
+            2,
+            4
+          ],
+          "bonosActivos": [
+            2
+          ],
+          "activo": true,
+          "faltanParaSiguiente": 2,
+          "catalogo": true
+        }
+      ],
+      "bonosActivos": [
+        {
+          "conjunto": "Nómada del Invierno",
+          "clave": "blizzardstrayer",
+          "piezas": 2
+        },
+        {
+          "conjunto": "Final del Gladiador",
+          "clave": "gladiatorsfinale",
+          "piezas": 2
+        }
+      ],
+      "sueltas": [
+        {
+          "ranura": "Tiara",
+          "conjunto": "Recuerdos del Bosque"
+        }
+      ]
+    },
+    "analisis": {
+      "cv": 85.6,
+      "ratio": 5.6429,
+      "critExpected": 1.070784
+    }
+  },
+  {
+    "id": "88277a7e-a86f-4323-b44e-fa397cfb7777",
+    "nombre": "Noelle",
+    "elemento": "Geo",
+    "rareza": 4,
+    "nivel": "50/50",
+    "constelacion": 1,
+    "aquelarres": [],
+    "talentos": {
+      "normal": 1,
+      "elemental": 2,
+      "definitiva": 1
+    },
+    "atributos": {
+      "vida": {
+        "base": 1450,
+        "extra": 1837
+      },
+      "ataque": {
+        "base": 32,
+        "extra": 52
+      },
+      "defensa": {
+        "base": 95,
+        "extra": 158
+      },
+      "maestria": 39,
+      "probCrit": 8.1,
+      "danoCrit": 55.4,
+      "recarga": 104.5,
+      "bonos": []
+    },
+    "arma": {
+      "nombre": "Sombra Blanca",
+      "nivel": "1/20",
+      "refinamiento": 1,
+      "ataqueBase": 6,
+      "subestadistica": {
+        "tipo": "DEF %",
+        "valor": 41.3
+      }
+    },
+    "artefactos": [
+      {
+        "ranura": "Flor",
+        "nombre": "Flor del Doncella Amada",
+        "conjunto": "Doncella Amada",
+        "rareza": 5,
+        "nivel": 18,
+        "principal": {
+          "tipo": "Vida",
+          "valor": 1402
+        },
+        "secundarias": [
+          {
+            "tipo": "Maestría Elemental",
+            "valor": 16
+          },
+          {
+            "tipo": "Daño CRIT %",
+            "valor": 5.4
+          },
+          {
+            "tipo": "DEF",
+            "valor": 46
+          },
+          {
+            "tipo": "ATQ %",
+            "valor": 13.4
+          }
+        ]
+      },
+      {
+        "ranura": "Pluma",
+        "nombre": "Pluma del Cáscara de Sueños Opulentos",
+        "conjunto": "Cáscara de Sueños Opulentos",
+        "rareza": 5,
+        "nivel": 0,
+        "principal": {
+          "tipo": "ATQ",
+          "valor": 28
+        },
+        "secundarias": [
+          {
+            "tipo": "DEF",
+            "valor": 23
+          },
+          {
+            "tipo": "Vida",
+            "valor": 299
+          },
+          {
+            "tipo": "Maestría Elemental",
+            "valor": 23
+          }
+        ]
+      },
+      {
+        "ranura": "Reloj",
+        "nombre": "Reloj del Cáscara de Sueños Opulentos",
+        "conjunto": "Cáscara de Sueños Opulentos",
+        "rareza": 5,
+        "nivel": 0,
+        "principal": {
+          "tipo": "DEF %",
+          "valor": 6.6
+        },
+        "secundarias": [
+          {
+            "tipo": "DEF",
+            "valor": 19
+          },
+          {
+            "tipo": "ATQ",
+            "valor": 16
+          },
+          {
+            "tipo": "ATQ %",
+            "valor": 4.7
+          }
+        ]
+      },
+      {
+        "ranura": "Cáliz",
+        "nombre": "Cáliz del Cáscara de Sueños Opulentos",
+        "conjunto": "Cáscara de Sueños Opulentos",
+        "rareza": 5,
+        "nivel": 0,
+        "principal": {
+          "tipo": "DEF %",
+          "valor": 6.6
+        },
+        "secundarias": [
+          {
+            "tipo": "ATQ %",
+            "valor": 4.1
+          },
+          {
+            "tipo": "DEF",
+            "valor": 23
+          },
+          {
+            "tipo": "Prob. CRIT %",
+            "valor": 3.1
+          },
+          {
+            "tipo": "Vida %",
+            "valor": 4.7
+          }
+        ]
+      },
+      {
+        "ranura": "Tiara",
+        "nombre": "Tiara del Cáscara de Sueños Opulentos",
+        "conjunto": "Cáscara de Sueños Opulentos",
+        "rareza": 5,
+        "nivel": 0,
+        "principal": {
+          "tipo": "DEF %",
+          "valor": 6.6
+        },
+        "secundarias": [
+          {
+            "tipo": "Recarga de Energía %",
+            "valor": 4.5
+          },
+          {
+            "tipo": "ATQ %",
+            "valor": 4.1
+          },
+          {
+            "tipo": "Vida %",
+            "valor": 4.7
+          }
+        ]
+      }
+    ],
+    "perfil": "personalizado",
+    "conjuntosActivos": {
+      "version": 1,
+      "tipo": "cuatro_piezas",
+      "patron": "5",
+      "equipadas": 5,
+      "maxPiezas": 4,
+      "sinConjunto": [
+        "Flor"
+      ],
+      "conjuntos": [
+        {
+          "nombre": "Cáscara de Sueños Opulentos",
+          "clave": "huskofopulentdreams",
+          "piezas": 4,
+          "ranuras": [
+            "Pluma",
+            "Reloj",
+            "Cáliz",
+            "Tiara"
+          ],
+          "umbrales": [
+            2,
+            4
+          ],
+          "bonosActivos": [
+            2,
+            4
+          ],
+          "activo": true,
+          "faltanParaSiguiente": 0,
+          "catalogo": true
+        }
+      ],
+      "bonosActivos": [
+        {
+          "conjunto": "Cáscara de Sueños Opulentos",
+          "clave": "huskofopulentdreams",
+          "piezas": 4
+        },
+        {
+          "conjunto": "Cáscara de Sueños Opulentos",
+          "clave": "huskofopulentdreams",
+          "piezas": 2
+        }
+      ],
+      "sueltas": [
+        {
+          "ranura": "Flor",
+          "conjunto": "Doncella Amada"
+        }
+      ]
+    },
+    "analisis": {
+      "cv": 71.6,
+      "ratio": 6.8395,
+      "critExpected": 1.044874
+    }
+  },
+  {
+    "id": "dc9aee44-860a-4e64-b72e-a9c5bb62b559",
+    "nombre": "Amber",
+    "elemento": "Pyro",
+    "rareza": 4,
+    "nivel": "50/50",
+    "constelacion": 0,
+    "aquelarres": [],
+    "talentos": {
+      "normal": 1,
+      "elemental": 1,
+      "definitiva": 1
+    },
+    "atributos": {
+      "vida": {
+        "base": 1315,
+        "extra": 977
+      },
+      "ataque": {
+        "base": 312,
+        "extra": 92
+      },
+      "defensa": {
+        "base": 79,
+        "extra": 52
+      },
+      "maestria": 124,
+      "probCrit": 18.6,
+      "danoCrit": 85.3,
+      "recarga": 116.8,
+      "bonos": []
+    },
+    "arma": {
+      "nombre": "Herrumbre",
+      "nivel": "50/50",
+      "refinamiento": 1,
+      "ataqueBase": 283,
+      "subestadistica": {
+        "tipo": "ATQ %",
+        "valor": 41.3
+      }
+    },
+    "artefactos": [
+      {
+        "ranura": "Flor",
+        "nombre": "Flor del Orquesta del Errante",
+        "conjunto": "Orquesta del Errante",
+        "rareza": 5,
+        "nivel": 0,
+        "principal": {
+          "tipo": "Vida",
+          "valor": 478
+        },
+        "secundarias": [
+          {
+            "tipo": "ATQ %",
+            "valor": 4.1
+          },
+          {
+            "tipo": "Vida %",
+            "valor": 5.3
+          },
+          {
+            "tipo": "DEF %",
+            "valor": 7.3
+          },
+          {
+            "tipo": "Daño CRIT %",
+            "valor": 7.8
+          }
+        ]
+      },
+      {
+        "ranura": "Pluma",
+        "nombre": "Pluma del Orquesta del Errante",
+        "conjunto": "Orquesta del Errante",
+        "rareza": 5,
+        "nivel": 0,
+        "principal": {
+          "tipo": "ATQ",
+          "valor": 28
+        },
+        "secundarias": [
+          {
+            "tipo": "Daño CRIT %",
+            "valor": 5.4
+          },
+          {
+            "tipo": "DEF",
+            "valor": 16
+          },
+          {
+            "tipo": "ATQ %",
+            "valor": 5.3
+          },
+          {
+            "tipo": "Recarga de Energía %",
+            "valor": 5.8
+          }
+        ]
+      },
+      {
+        "ranura": "Reloj",
+        "nombre": "Reloj del Orquesta del Errante",
+        "conjunto": "Orquesta del Errante",
+        "rareza": 5,
+        "nivel": 0,
+        "principal": {
+          "tipo": "Maestría Elemental",
+          "valor": 23
+        },
+        "secundarias": [
+          {
+            "tipo": "Prob. CRIT %",
+            "valor": 3.5
+          },
+          {
+            "tipo": "Vida %",
+            "valor": 5.8
+          },
+          {
+            "tipo": "Vida",
+            "valor": 299
+          }
+        ]
+      },
+      {
+        "ranura": "Cáliz",
+        "nombre": "Cáliz del Orquesta del Errante",
+        "conjunto": "Orquesta del Errante",
+        "rareza": 5,
+        "nivel": 0,
+        "principal": {
+          "tipo": "Bono de Daño Pyro",
+          "valor": 0
+        },
+        "secundarias": [
+          {
+            "tipo": "DEF",
+            "valor": 21
+          },
+          {
+            "tipo": "ATQ %",
+            "valor": 5.3
+          },
+          {
+            "tipo": "Vida %",
+            "valor": 4.1
+          },
+          {
+            "tipo": "Maestría Elemental",
+            "valor": 21
+          }
+        ]
+      },
+      {
+        "ranura": "Tiara",
+        "nombre": "Tiara del Fragmento de la Armonía Fantasiosa",
+        "conjunto": "Fragmento de la Armonía Fantasiosa",
+        "rareza": 5,
+        "nivel": 20,
+        "principal": {
+          "tipo": "Daño CRIT %",
+          "valor": 22.1
+        },
+        "secundarias": [
+          {
+            "tipo": "Prob. CRIT %",
+            "valor": 10.1
+          },
+          {
+            "tipo": "Recarga de Energía %",
+            "valor": 11
+          },
+          {
+            "tipo": "ATQ %",
+            "valor": 5.8
+          },
+          {
+            "tipo": "DEF %",
+            "valor": 11.7
+          }
+        ]
+      }
+    ],
+    "perfil": "personalizado",
+    "conjuntosActivos": {
+      "version": 1,
+      "tipo": "cuatro_piezas",
+      "patron": "5",
+      "equipadas": 5,
+      "maxPiezas": 4,
+      "sinConjunto": [
+        "Tiara"
+      ],
+      "conjuntos": [
+        {
+          "nombre": "Orquesta del Errante",
+          "clave": "wandererstroupe",
+          "piezas": 4,
+          "ranuras": [
+            "Flor",
+            "Pluma",
+            "Reloj",
+            "Cáliz"
+          ],
+          "umbrales": [
+            2,
+            4
+          ],
+          "bonosActivos": [
+            2,
+            4
+          ],
+          "activo": true,
+          "faltanParaSiguiente": 0,
+          "catalogo": true
+        }
+      ],
+      "bonosActivos": [
+        {
+          "conjunto": "Orquesta del Errante",
+          "clave": "wandererstroupe",
+          "piezas": 4
+        },
+        {
+          "conjunto": "Orquesta del Errante",
+          "clave": "wandererstroupe",
+          "piezas": 2
+        }
+      ],
+      "sueltas": [
+        {
+          "ranura": "Tiara",
+          "conjunto": "Fragmento de la Armonía Fantasiosa"
+        }
+      ]
+    },
+    "analisis": {
+      "cv": 122.5,
+      "ratio": 4.586,
+      "critExpected": 1.158658
+    }
+  },
+  {
+    "id": "d3c7ea8d-1e4c-4bd6-90d8-89ef5b84b6ce",
+    "nombre": "Bárbara",
+    "elemento": "Hydro",
+    "rareza": 4,
+    "nivel": "50/50",
+    "constelacion": 2,
+    "aquelarres": [],
+    "talentos": {
+      "normal": 1,
+      "elemental": 1,
+      "definitiva": 1
+    },
+    "atributos": {
+      "vida": {
+        "base": 1315,
+        "extra": 2114
+      },
+      "ataque": {
+        "base": 256,
+        "extra": 89
+      },
+      "defensa": {
+        "base": 79,
+        "extra": 75
+      },
+      "maestria": 21,
+      "probCrit": 11.2,
+      "danoCrit": 55.4,
+      "recarga": 158.8,
+      "bonos": [
+        {
+          "tipo": "Bono de Curación",
+          "valor": 15
+        }
+      ]
+    },
+    "arma": {
+      "nombre": "Códice de Favonius",
+      "nivel": "40/40",
+      "refinamiento": 2,
+      "ataqueBase": 227,
+      "subestadistica": {
+        "tipo": "Recarga de Energía %",
+        "valor": 41.3
+      }
+    },
+    "artefactos": [
+      {
+        "ranura": "Flor",
+        "nombre": "Flor del Doncella Amada",
+        "conjunto": "Doncella Amada",
+        "rareza": 5,
+        "nivel": 12,
+        "principal": {
+          "tipo": "Vida",
+          "valor": 1171
+        },
+        "secundarias": [
+          {
+            "tipo": "Recarga de Energía %",
+            "valor": 6.5
+          },
+          {
+            "tipo": "ATQ",
+            "valor": 33
+          },
+          {
+            "tipo": "DEF",
+            "valor": 35
+          },
+          {
+            "tipo": "Maestría Elemental",
+            "valor": 21
+          }
+        ]
+      },
+      {
+        "ranura": "Pluma",
+        "nombre": "Pluma del Doncella Amada",
+        "conjunto": "Doncella Amada",
+        "rareza": 5,
+        "nivel": 0,
+        "principal": {
+          "tipo": "ATQ",
+          "valor": 28
+        },
+        "secundarias": [
+          {
+            "tipo": "DEF",
+            "valor": 19
+          },
+          {
+            "tipo": "Vida %",
+            "valor": 4.1
+          },
+          {
+            "tipo": "DEF %",
+            "valor": 7.3
+          }
+        ]
+      },
+      {
+        "ranura": "Reloj",
+        "nombre": "Reloj del Doncella Amada",
+        "conjunto": "Doncella Amada",
+        "rareza": 5,
+        "nivel": 0,
+        "principal": {
+          "tipo": "ATQ %",
+          "valor": 5.3
+        },
+        "secundarias": [
+          {
+            "tipo": "Recarga de Energía %",
+            "valor": 5.8
+          },
+          {
+            "tipo": "Vida",
+            "valor": 209
+          },
+          {
+            "tipo": "Vida %",
+            "valor": 4.1
+          }
+        ]
+      },
+      {
+        "ranura": "Cáliz",
+        "nombre": "Cáliz del Fragmento de la Armonía Fantasiosa",
+        "conjunto": "Fragmento de la Armonía Fantasiosa",
+        "rareza": 5,
+        "nivel": 0,
+        "principal": {
+          "tipo": "Vida %",
+          "valor": 5.3
+        },
+        "secundarias": [
+          {
+            "tipo": "Daño CRIT %",
+            "valor": 5.4
+          },
+          {
+            "tipo": "Recarga de Energía %",
+            "valor": 5.2
+          },
+          {
+            "tipo": "DEF %",
+            "valor": 6.6
+          }
+        ]
+      },
+      {
+        "ranura": "Tiara",
+        "nombre": "Tiara del Doncella Amada",
+        "conjunto": "Doncella Amada",
+        "rareza": 5,
+        "nivel": 16,
+        "principal": {
+          "tipo": "Vida %",
+          "valor": 10.5
+        },
+        "secundarias": [
+          {
+            "tipo": "Prob. CRIT %",
+            "valor": 6.2
+          },
+          {
+            "tipo": "Vida",
+            "valor": 418
+          },
+          {
+            "tipo": "ATQ %",
+            "valor": 5.8
+          },
+          {
+            "tipo": "DEF %",
+            "valor": 13.1
+          }
+        ]
+      }
+    ],
+    "perfil": "personalizado",
+    "conjuntosActivos": {
+      "version": 1,
+      "tipo": "cuatro_piezas",
+      "patron": "5",
+      "equipadas": 5,
+      "maxPiezas": 4,
+      "sinConjunto": [
+        "Cáliz"
+      ],
+      "conjuntos": [
+        {
+          "nombre": "Doncella Amada",
+          "clave": "maidenbeloved",
+          "piezas": 4,
+          "ranuras": [
+            "Flor",
+            "Pluma",
+            "Reloj",
+            "Tiara"
+          ],
+          "umbrales": [
+            2,
+            4
+          ],
+          "bonosActivos": [
+            2,
+            4
+          ],
+          "activo": true,
+          "faltanParaSiguiente": 0,
+          "catalogo": true
+        }
+      ],
+      "bonosActivos": [
+        {
+          "conjunto": "Doncella Amada",
+          "clave": "maidenbeloved",
+          "piezas": 4
+        },
+        {
+          "conjunto": "Doncella Amada",
+          "clave": "maidenbeloved",
+          "piezas": 2
+        }
+      ],
+      "sueltas": [
+        {
+          "ranura": "Cáliz",
+          "conjunto": "Fragmento de la Armonía Fantasiosa"
+        }
+      ]
+    },
+    "analisis": {
+      "cv": 77.8,
+      "ratio": 4.9464,
+      "critExpected": 1.062048
+    }
+  },
+  {
+    "id": "23325de7-e9fa-4a00-beb7-bddb5bb9c6bd",
+    "nombre": "Lisa",
+    "elemento": "Electro",
+    "rareza": 4,
+    "nivel": "50/50",
+    "constelacion": 0,
+    "aquelarres": [],
+    "talentos": {
+      "normal": 1,
+      "elemental": 1,
+      "definitiva": 2
+    },
+    "atributos": {
+      "vida": {
+        "base": 1158,
+        "extra": 1063
+      },
+      "ataque": {
+        "base": 426,
+        "extra": 109
+      },
+      "defensa": {
+        "base": 66,
+        "extra": 52
+      },
+      "maestria": 291,
+      "probCrit": 8.9,
+      "danoCrit": 64.8,
+      "recarga": 109.7,
+      "bonos": []
+    },
+    "arma": {
+      "nombre": "Carta Náutica",
+      "nivel": "70/70",
+      "refinamiento": 2,
+      "ataqueBase": 397,
+      "subestadistica": {
+        "tipo": "Maestría Elemental",
+        "valor": 165
+      }
+    },
+    "artefactos": [
+      {
+        "ranura": "Flor",
+        "nombre": "Flor del Sueños Áureos",
+        "conjunto": "Sueños Áureos",
+        "rareza": 5,
+        "nivel": 0,
+        "principal": {
+          "tipo": "Vida",
+          "valor": 478
+        },
+        "secundarias": [
+          {
+            "tipo": "DEF",
+            "valor": 21
+          },
+          {
+            "tipo": "Prob. CRIT %",
+            "valor": 3.9
+          },
+          {
+            "tipo": "ATQ %",
+            "valor": 4.1
+          }
+        ]
+      },
+      {
+        "ranura": "Pluma",
+        "nombre": "Pluma del Sueños Áureos",
+        "conjunto": "Sueños Áureos",
+        "rareza": 5,
+        "nivel": 0,
+        "principal": {
+          "tipo": "ATQ",
+          "valor": 28
+        },
+        "secundarias": [
+          {
+            "tipo": "Vida %",
+            "valor": 4.1
+          },
+          {
+            "tipo": "Maestría Elemental",
+            "valor": 23
+          },
+          {
+            "tipo": "Vida",
+            "valor": 239
+          }
+        ]
+      },
+      {
+        "ranura": "Reloj",
+        "nombre": "Reloj del Sueños Áureos",
+        "conjunto": "Sueños Áureos",
+        "rareza": 5,
+        "nivel": 0,
+        "principal": {
+          "tipo": "ATQ %",
+          "valor": 5.3
+        },
+        "secundarias": [
+          {
+            "tipo": "Maestría Elemental",
+            "valor": 23
+          },
+          {
+            "tipo": "DEF %",
+            "valor": 5.1
+          },
+          {
+            "tipo": "ATQ",
+            "valor": 18
+          }
+        ]
+      },
+      {
+        "ranura": "Cáliz",
+        "nombre": "Cáliz del Sueños Áureos",
+        "conjunto": "Sueños Áureos",
+        "rareza": 5,
+        "nivel": 0,
+        "principal": {
+          "tipo": "ATQ %",
+          "valor": 5.3
+        },
+        "secundarias": [
+          {
+            "tipo": "Recarga de Energía %",
+            "valor": 4.5
+          },
+          {
+            "tipo": "Daño CRIT %",
+            "valor": 7
+          },
+          {
+            "tipo": "DEF",
+            "valor": 23
+          }
+        ]
+      },
+      {
+        "ranura": "Tiara",
+        "nombre": "Tiara del Sueño de la Ninfa",
+        "conjunto": "Sueño de la Ninfa",
+        "rareza": 5,
+        "nivel": 0,
+        "principal": {
+          "tipo": "Daño CRIT %",
+          "valor": 7.8
+        },
+        "secundarias": [
+          {
+            "tipo": "DEF %",
+            "valor": 7.3
+          },
+          {
+            "tipo": "Vida",
+            "valor": 299
+          },
+          {
+            "tipo": "Recarga de Energía %",
+            "valor": 5.2
+          }
+        ]
+      }
+    ],
+    "perfil": "personalizado",
+    "conjuntosActivos": {
+      "version": 1,
+      "tipo": "cuatro_piezas",
+      "patron": "5",
+      "equipadas": 5,
+      "maxPiezas": 4,
+      "sinConjunto": [
+        "Tiara"
+      ],
+      "conjuntos": [
+        {
+          "nombre": "Sueños Áureos",
+          "clave": "gildeddreams",
+          "piezas": 4,
+          "ranuras": [
+            "Flor",
+            "Pluma",
+            "Reloj",
+            "Cáliz"
+          ],
+          "umbrales": [
+            2,
+            4
+          ],
+          "bonosActivos": [
+            2,
+            4
+          ],
+          "activo": true,
+          "faltanParaSiguiente": 0,
+          "catalogo": true
+        }
+      ],
+      "bonosActivos": [
+        {
+          "conjunto": "Sueños Áureos",
+          "clave": "gildeddreams",
+          "piezas": 4
+        },
+        {
+          "conjunto": "Sueños Áureos",
+          "clave": "gildeddreams",
+          "piezas": 2
+        }
+      ],
+      "sueltas": [
+        {
+          "ranura": "Tiara",
+          "conjunto": "Sueño de la Ninfa"
+        }
+      ]
+    },
+    "analisis": {
+      "cv": 82.6,
+      "ratio": 7.2809,
+      "critExpected": 1.057672
+    }
+  },
+  {
+    "id": "9c8d62d6-c436-4781-8be7-09156de10591",
+    "nombre": "Linnéa",
+    "elemento": "Geo",
+    "rareza": 5,
+    "nivel": "40/40",
+    "constelacion": 0,
+    "aquelarres": [],
+    "talentos": {
+      "normal": 1,
+      "elemental": 1,
+      "definitiva": 1
+    },
+    "atributos": {
+      "vida": {
+        "base": 1392,
+        "extra": 1730
+      },
+      "ataque": {
+        "base": 422,
+        "extra": 179
+      },
+      "defensa": {
+        "base": 73,
+        "extra": 77
+      },
+      "maestria": 81,
+      "probCrit": 5,
+      "danoCrit": 93.1,
+      "recarga": 157.5,
+      "bonos": []
+    },
+    "arma": {
+      "nombre": "Arco de Favonius",
+      "nivel": "70/70",
+      "refinamiento": 2,
+      "ataqueBase": 397,
+      "subestadistica": {
+        "tipo": "Recarga de Energía %",
+        "valor": 41.3
+      }
+    },
+    "artefactos": [
+      {
+        "ranura": "Flor",
+        "nombre": "Flor del Cáscara de Sueños Opulentos",
+        "conjunto": "Cáscara de Sueños Opulentos",
+        "rareza": 5,
+        "nivel": 4,
+        "principal": {
+          "tipo": "Vida",
+          "valor": 709
+        },
+        "secundarias": [
+          {
+            "tipo": "Daño CRIT %",
+            "valor": 14
+          },
+          {
+            "tipo": "Recarga de Energía %",
+            "valor": 4.5
+          },
+          {
+            "tipo": "Maestría Elemental",
+            "valor": 21
+          },
+          {
+            "tipo": "DEF",
+            "valor": 21
+          }
+        ]
+      },
+      {
+        "ranura": "Pluma",
+        "nombre": "Pluma del Cáscara de Sueños Opulentos",
+        "conjunto": "Cáscara de Sueños Opulentos",
+        "rareza": 5,
+        "nivel": 0,
+        "principal": {
+          "tipo": "ATQ",
+          "valor": 28
+        },
+        "secundarias": [
+          {
+            "tipo": "DEF",
+            "valor": 23
+          },
+          {
+            "tipo": "Daño CRIT %",
+            "valor": 7
+          },
+          {
+            "tipo": "Vida",
+            "valor": 239
+          },
+          {
+            "tipo": "Vida %",
+            "valor": 4.1
+          }
+        ]
+      },
+      {
+        "ranura": "Reloj",
+        "nombre": "Reloj del Cáscara de Sueños Opulentos",
+        "conjunto": "Cáscara de Sueños Opulentos",
+        "rareza": 5,
+        "nivel": 8,
+        "principal": {
+          "tipo": "DEF %",
+          "valor": 9.8
+        },
+        "secundarias": [
+          {
+            "tipo": "Recarga de Energía %",
+            "valor": 6.5
+          },
+          {
+            "tipo": "ATQ",
+            "valor": 16
+          },
+          {
+            "tipo": "Vida %",
+            "valor": 5.8
+          },
+          {
+            "tipo": "ATQ %",
+            "valor": 8.7
+          }
+        ]
+      },
+      {
+        "ranura": "Cáliz",
+        "nombre": "Cáliz del Cáscara de Sueños Opulentos",
+        "conjunto": "Cáscara de Sueños Opulentos",
+        "rareza": 4,
+        "nivel": 0,
+        "principal": {
+          "tipo": "DEF %",
+          "valor": 5.8
+        },
+        "secundarias": [
+          {
+            "tipo": "Vida %",
+            "valor": 3.3
+          },
+          {
+            "tipo": "Maestría Elemental",
+            "valor": 13
+          },
+          {
+            "tipo": "Recarga de Energía %",
+            "valor": 5.2
+          }
+        ]
+      },
+      {
+        "ranura": "Tiara",
+        "nombre": "Tiara del Dádiva Celestial",
+        "conjunto": "Dádiva Celestial",
+        "rareza": 5,
+        "nivel": 20,
+        "principal": {
+          "tipo": "Daño CRIT %",
+          "valor": 22.1
+        },
+        "secundarias": [
+          {
+            "tipo": "Maestría Elemental",
+            "valor": 47
+          },
+          {
+            "tipo": "ATQ %",
+            "valor": 10.5
+          },
+          {
+            "tipo": "Vida",
+            "valor": 598
+          },
+          {
+            "tipo": "ATQ",
+            "valor": 54
+          }
+        ]
+      }
+    ],
+    "perfil": "personalizado",
+    "conjuntosActivos": {
+      "version": 1,
+      "tipo": "cuatro_piezas",
+      "patron": "5",
+      "equipadas": 5,
+      "maxPiezas": 4,
+      "sinConjunto": [
+        "Tiara"
+      ],
+      "conjuntos": [
+        {
+          "nombre": "Cáscara de Sueños Opulentos",
+          "clave": "huskofopulentdreams",
+          "piezas": 4,
+          "ranuras": [
+            "Flor",
+            "Pluma",
+            "Reloj",
+            "Cáliz"
+          ],
+          "umbrales": [
+            2,
+            4
+          ],
+          "bonosActivos": [
+            2,
+            4
+          ],
+          "activo": true,
+          "faltanParaSiguiente": 0,
+          "catalogo": true
+        }
+      ],
+      "bonosActivos": [
+        {
+          "conjunto": "Cáscara de Sueños Opulentos",
+          "clave": "huskofopulentdreams",
+          "piezas": 4
+        },
+        {
+          "conjunto": "Cáscara de Sueños Opulentos",
+          "clave": "huskofopulentdreams",
+          "piezas": 2
+        }
+      ],
+      "sueltas": [
+        {
+          "ranura": "Tiara",
+          "conjunto": "Dádiva Celestial"
+        }
+      ]
+    },
+    "analisis": {
+      "cv": 103.1,
+      "ratio": 18.62,
+      "critExpected": 1.04655
+    }
+  },
+  {
+    "id": "b2fc6236-48c2-42ec-8700-a4e4619c0321",
+    "nombre": "Sayu",
+    "elemento": "Anemo",
+    "rareza": 4,
+    "nivel": "40/40",
+    "constelacion": 1,
+    "aquelarres": [],
+    "talentos": {
+      "normal": 1,
+      "elemental": 1,
+      "definitiva": 1
+    },
+    "atributos": {
+      "vida": {
+        "base": 1326,
+        "extra": 1274
+      },
+      "ataque": {
+        "base": 272,
+        "extra": 106
+      },
+      "defensa": {
+        "base": 69,
+        "extra": 51
+      },
+      "maestria": 278,
+      "probCrit": 7.7,
+      "danoCrit": 64,
+      "recarga": 144.2,
+      "bonos": [
+        {
+          "tipo": "Bono de Curación",
+          "valor": 3.9
+        }
+      ]
+    },
+    "arma": {
+      "nombre": "Gran Espada de Sacrificio",
+      "nivel": "40/40",
+      "refinamiento": 1,
+      "ataqueBase": 251,
+      "subestadistica": {
+        "tipo": "Recarga de Energía %",
+        "valor": 30.6
+      }
+    },
+    "artefactos": [
+      {
+        "ranura": "Flor",
+        "nombre": "Flor del Orquesta del Errante",
+        "conjunto": "Orquesta del Errante",
+        "rareza": 5,
+        "nivel": 0,
+        "principal": {
+          "tipo": "Vida",
+          "valor": 478
+        },
+        "secundarias": [
+          {
+            "tipo": "ATQ",
+            "valor": 19
+          },
+          {
+            "tipo": "Maestría Elemental",
+            "valor": 21
+          },
+          {
+            "tipo": "ATQ %",
+            "valor": 5.8
+          },
+          {
+            "tipo": "Prob. CRIT %",
+            "valor": 2.7
+          }
+        ]
+      },
+      {
+        "ranura": "Pluma",
+        "nombre": "Pluma del Orquesta del Errante",
+        "conjunto": "Orquesta del Errante",
+        "rareza": 5,
+        "nivel": 0,
+        "principal": {
+          "tipo": "ATQ",
+          "valor": 28
+        },
+        "secundarias": [
+          {
+            "tipo": "Vida",
+            "valor": 299
+          },
+          {
+            "tipo": "DEF",
+            "valor": 21
+          },
+          {
+            "tipo": "Recarga de Energía %",
+            "valor": 4.5
+          },
+          {
+            "tipo": "Daño CRIT %",
+            "valor": 7.8
+          }
+        ]
+      },
+      {
+        "ranura": "Reloj",
+        "nombre": "Reloj del Instructor",
+        "conjunto": "Instructor",
+        "rareza": 4,
+        "nivel": 8,
+        "principal": {
+          "tipo": "Recarga de Energía %",
+          "valor": 9.1
+        },
+        "secundarias": [
+          {
+            "tipo": "ATQ",
+            "valor": 16
+          },
+          {
+            "tipo": "Maestría Elemental",
+            "valor": 17
+          },
+          {
+            "tipo": "DEF",
+            "valor": 15
+          },
+          {
+            "tipo": "Vida %",
+            "valor": 3.7
+          }
+        ]
+      },
+      {
+        "ranura": "Cáliz",
+        "nombre": "Cáliz del Reminiscencia de la Purificación",
+        "conjunto": "Reminiscencia de la Purificación",
+        "rareza": 5,
+        "nivel": 13,
+        "principal": {
+          "tipo": "Maestría Elemental",
+          "valor": 80
+        },
+        "secundarias": [
+          {
+            "tipo": "DEF %",
+            "valor": 17.5
+          },
+          {
+            "tipo": "Vida",
+            "valor": 448
+          },
+          {
+            "tipo": "Daño CRIT %",
+            "valor": 6.2
+          },
+          {
+            "tipo": "ATQ",
+            "valor": 14
+          }
+        ]
+      },
+      {
+        "ranura": "Tiara",
+        "nombre": "Tiara del Instructor",
+        "conjunto": "Instructor",
+        "rareza": 4,
+        "nivel": 0,
+        "principal": {
+          "tipo": "Bono de Curación %",
+          "valor": 3.9
+        },
+        "secundarias": [
+          {
+            "tipo": "DEF %",
+            "valor": 4.1
+          },
+          {
+            "tipo": "ATQ %",
+            "valor": 4.7
+          }
+        ]
+      }
+    ],
+    "perfil": "personalizado",
+    "conjuntosActivos": {
+      "version": 1,
+      "tipo": "dos_mas_dos",
+      "patron": "2+2+1",
+      "equipadas": 5,
+      "maxPiezas": 2,
+      "sinConjunto": [
+        "Cáliz"
+      ],
+      "conjuntos": [
+        {
+          "nombre": "Orquesta del Errante",
+          "clave": "wandererstroupe",
+          "piezas": 2,
+          "ranuras": [
+            "Flor",
+            "Pluma"
+          ],
+          "umbrales": [
+            2,
+            4
+          ],
+          "bonosActivos": [
+            2
+          ],
+          "activo": true,
+          "faltanParaSiguiente": 2,
+          "catalogo": true
+        },
+        {
+          "nombre": "Instructor",
+          "clave": "instructor",
+          "piezas": 2,
+          "ranuras": [
+            "Reloj",
+            "Tiara"
+          ],
+          "umbrales": [
+            2,
+            4
+          ],
+          "bonosActivos": [
+            2
+          ],
+          "activo": true,
+          "faltanParaSiguiente": 2,
+          "catalogo": true
+        }
+      ],
+      "bonosActivos": [
+        {
+          "conjunto": "Orquesta del Errante",
+          "clave": "wandererstroupe",
+          "piezas": 2
+        },
+        {
+          "conjunto": "Instructor",
+          "clave": "instructor",
+          "piezas": 2
+        }
+      ],
+      "sueltas": [
+        {
+          "ranura": "Cáliz",
+          "conjunto": "Reminiscencia de la Purificación"
+        }
+      ]
+    },
+    "analisis": {
+      "cv": 79.4,
+      "ratio": 8.3117,
+      "critExpected": 1.04928
+    }
+  },
+  {
+    "id": "fed25d45-696f-4751-a9c3-18d40d28a509",
+    "nombre": "Kaeya",
+    "elemento": "Cryo",
+    "rareza": 4,
+    "nivel": "22/40",
+    "constelacion": 0,
+    "aquelarres": [],
+    "talentos": {
+      "normal": 1,
+      "elemental": 1,
+      "definitiva": 1
+    },
+    "atributos": {
+      "vida": {
+        "base": 1036,
+        "extra": 0
+      },
+      "ataque": {
+        "base": 419,
+        "extra": 0
+      },
+      "defensa": {
+        "base": 62,
+        "extra": 0
+      },
+      "maestria": 0,
+      "probCrit": 5,
+      "danoCrit": 50,
+      "recarga": 100,
+      "bonos": []
+    },
+    "arma": {
+      "nombre": "Prototipo Rencor",
+      "nivel": "70/80",
+      "refinamiento": 2,
+      "ataqueBase": 397,
+      "subestadistica": {
+        "tipo": "ATQ %",
+        "valor": 41.3
+      }
+    },
+    "perfil": "personalizado",
+    "conjuntosActivos": {
+      "version": 1,
+      "tipo": "sin_bono",
+      "patron": "0",
+      "equipadas": 0,
+      "maxPiezas": 0,
+      "sinConjunto": [
+        "Flor",
+        "Pluma",
+        "Reloj",
+        "Cáliz",
+        "Tiara"
+      ],
+      "conjuntos": [],
+      "bonosActivos": [],
+      "sueltas": []
+    },
+    "analisis": {
+      "cv": 60,
+      "ratio": 10,
+      "critExpected": 1.025
+    }
+  },
+  {
+    "id": "f30d4cf9-e44b-4f03-a57c-59d02bfe7e80",
+    "nombre": "Dehya",
+    "elemento": "Pyro",
+    "rareza": 5,
+    "nivel": "20/20",
+    "constelacion": 0,
+    "aquelarres": [],
+    "talentos": {
+      "normal": 1,
+      "elemental": 1,
+      "definitiva": 1
+    },
+    "atributos": {
+      "vida": {
+        "base": 1204,
+        "extra": 0
+      },
+      "ataque": {
+        "base": 29,
+        "extra": 0
+      },
+      "defensa": {
+        "base": 66,
+        "extra": 0
+      },
+      "maestria": 0,
+      "probCrit": 5,
+      "danoCrit": 50,
+      "recarga": 100,
+      "bonos": []
+    },
+    "arma": {
+      "nombre": "Espada del Tiempo",
+      "nivel": "1/20",
+      "refinamiento": 1,
+      "ataqueBase": 6,
+      "subestadistica": {
+        "tipo": "Vida %",
+        "valor": 41.3
+      }
+    },
+    "perfil": "personalizado",
+    "conjuntosActivos": {
+      "version": 1,
+      "tipo": "sin_bono",
+      "patron": "0",
+      "equipadas": 0,
+      "maxPiezas": 0,
+      "sinConjunto": [
+        "Flor",
+        "Pluma",
+        "Reloj",
+        "Cáliz",
+        "Tiara"
+      ],
+      "conjuntos": [],
+      "bonosActivos": [],
+      "sueltas": []
+    },
+    "analisis": {
+      "cv": 60,
+      "ratio": 10,
+      "critExpected": 1.025
+    }
+  },
+  {
+    "id": "f6dbd0ad-931d-455c-ad8f-1a33477423eb",
+    "nombre": "Aloy",
+    "elemento": "Cryo",
+    "rareza": 5,
+    "nivel": "20/20",
+    "constelacion": 0,
+    "aquelarres": [],
+    "talentos": {
+      "normal": 1,
+      "elemental": 1,
+      "definitiva": 1
+    },
+    "atributos": {
+      "vida": {
+        "base": 1097,
+        "extra": 0
+      },
+      "ataque": {
+        "base": 27,
+        "extra": 0
+      },
+      "defensa": {
+        "base": 57,
+        "extra": 0
+      },
+      "maestria": 0,
+      "probCrit": 5,
+      "danoCrit": 50,
+      "recarga": 100,
+      "bonos": []
+    },
+    "arma": {
+      "nombre": "Herrumbre",
+      "nivel": "1/20",
+      "refinamiento": 1,
+      "ataqueBase": 6,
+      "subestadistica": {
+        "tipo": "ATQ %",
+        "valor": 41.3
+      }
+    },
+    "perfil": "personalizado",
+    "conjuntosActivos": {
+      "version": 1,
+      "tipo": "sin_bono",
+      "patron": "0",
+      "equipadas": 0,
+      "maxPiezas": 0,
+      "sinConjunto": [
+        "Flor",
+        "Pluma",
+        "Reloj",
+        "Cáliz",
+        "Tiara"
+      ],
+      "conjuntos": [],
+      "bonosActivos": [],
+      "sueltas": []
+    },
+    "analisis": {
+      "cv": 60,
+      "ratio": 10,
+      "critExpected": 1.025
+    }
+  },
+  {
+    "id": "bd2be650-c881-42c9-97db-943c26016dfd",
+    "nombre": "Prune",
+    "elemento": "Anemo",
+    "rareza": 4,
+    "nivel": "20/20",
+    "constelacion": 1,
+    "aquelarres": [],
+    "talentos": {
+      "normal": 1,
+      "elemental": 1,
+      "definitiva": 1
+    },
+    "atributos": {
+      "vida": {
+        "base": 933,
+        "extra": 0
+      },
+      "ataque": {
+        "base": 28,
+        "extra": 0
+      },
+      "defensa": {
+        "base": 55,
+        "extra": 0
+      },
+      "maestria": 0,
+      "probCrit": 5,
+      "danoCrit": 50,
+      "recarga": 141.3,
+      "bonos": []
+    },
+    "arma": {
+      "nombre": "Códice de Favonius",
+      "nivel": "1/20",
+      "refinamiento": 1,
+      "ataqueBase": 6,
+      "subestadistica": {
+        "tipo": "Recarga de Energía %",
+        "valor": 41.3
+      }
+    },
+    "perfil": "personalizado",
+    "conjuntosActivos": {
+      "version": 1,
+      "tipo": "sin_bono",
+      "patron": "0",
+      "equipadas": 0,
+      "maxPiezas": 0,
+      "sinConjunto": [
+        "Flor",
+        "Pluma",
+        "Reloj",
+        "Cáliz",
+        "Tiara"
+      ],
+      "conjuntos": [],
+      "bonosActivos": [],
+      "sueltas": []
+    },
+    "analisis": {
+      "cv": 60,
+      "ratio": 10,
+      "critExpected": 1.025
+    }
+  },
+  {
+    "id": "2f8f6636-dad8-41db-b5b3-5eaafede2c49",
+    "nombre": "Jahoda",
+    "elemento": "Anemo",
+    "rareza": 4,
+    "nivel": "20/20",
+    "constelacion": 0,
+    "aquelarres": [],
+    "talentos": {
+      "normal": 1,
+      "elemental": 1,
+      "definitiva": 1
+    },
+    "atributos": {
+      "vida": {
+        "base": 933,
+        "extra": 0
+      },
+      "ataque": {
+        "base": 200,
+        "extra": 0
+      },
+      "defensa": {
+        "base": 55,
+        "extra": 0
+      },
+      "maestria": 0,
+      "probCrit": 51.9,
+      "danoCrit": 50,
+      "recarga": 100,
+      "bonos": []
+    },
+    "arma": {
+      "nombre": "Tirachinas",
+      "nivel": "40/50",
+      "refinamiento": 5,
+      "ataqueBase": 178,
+      "subestadistica": {
+        "tipo": "Prob. CRIT %",
+        "valor": 46.9
+      }
+    },
+    "perfil": "personalizado",
+    "conjuntosActivos": {
+      "version": 1,
+      "tipo": "sin_bono",
+      "patron": "0",
+      "equipadas": 0,
+      "maxPiezas": 0,
+      "sinConjunto": [
+        "Flor",
+        "Pluma",
+        "Reloj",
+        "Cáliz",
+        "Tiara"
+      ],
+      "conjuntos": [],
+      "bonosActivos": [],
+      "sueltas": []
+    },
+    "analisis": {
+      "cv": 153.8,
+      "ratio": 0.9634,
+      "critExpected": 1.2595
+    }
+  },
+  {
+    "id": "43b06a39-9572-4525-b851-94f543d5d6ef",
+    "nombre": "Lan Yan",
+    "elemento": "Anemo",
+    "rareza": 4,
+    "nivel": "20/20",
+    "constelacion": 0,
+    "aquelarres": [],
+    "talentos": {
+      "normal": 1,
+      "elemental": 1,
+      "definitiva": 1
+    },
+    "atributos": {
+      "vida": {
+        "base": 933,
+        "extra": 2336
+      },
+      "ataque": {
+        "base": 28,
+        "extra": 80
+      },
+      "defensa": {
+        "base": 55,
+        "extra": 42
+      },
+      "maestria": 13,
+      "probCrit": 10.8,
+      "danoCrit": 61.8,
+      "recarga": 127,
+      "bonos": [
+        {
+          "tipo": "Bono de Daño Anemo",
+          "valor": 17.6
+        }
+      ]
+    },
+    "arma": {
+      "nombre": "Ojo de la Perspicacia",
+      "nivel": "1/20",
+      "refinamiento": 1,
+      "ataqueBase": 6,
+      "subestadistica": {
+        "tipo": "ATQ %",
+        "valor": 27.6
+      }
+    },
+    "artefactos": [
+      {
+        "ranura": "Flor",
+        "nombre": "Flor del Sombra Verde Esmeralda",
+        "conjunto": "Sombra Verde Esmeralda",
+        "rareza": 5,
+        "nivel": 18,
+        "principal": {
+          "tipo": "Vida",
+          "valor": 1402
+        },
+        "secundarias": [
+          {
+            "tipo": "ATQ %",
+            "valor": 9.3
+          },
+          {
+            "tipo": "Prob. CRIT %",
+            "valor": 5.8
+          },
+          {
+            "tipo": "Recarga de Energía %",
+            "valor": 10.4
+          },
+          {
+            "tipo": "Vida %",
+            "valor": 5.8
+          }
+        ]
+      },
+      {
+        "ranura": "Pluma",
+        "nombre": "Pluma del Sombra Verde Esmeralda",
+        "conjunto": "Sombra Verde Esmeralda",
+        "rareza": 5,
+        "nivel": 0,
+        "principal": {
+          "tipo": "ATQ",
+          "valor": 28
+        },
+        "secundarias": [
+          {
+            "tipo": "ATQ %",
+            "valor": 5.8
+          },
+          {
+            "tipo": "Recarga de Energía %",
+            "valor": 6.5
+          },
+          {
+            "tipo": "Daño CRIT %",
+            "valor": 6.2
+          },
+          {
+            "tipo": "Vida",
+            "valor": 269
+          }
+        ]
+      },
+      {
+        "ranura": "Reloj",
+        "nombre": "Reloj del Bruja Carmesí en Llamas",
+        "conjunto": "Bruja Carmesí en Llamas",
+        "rareza": 4,
+        "nivel": 4,
+        "principal": {
+          "tipo": "ATQ %",
+          "valor": 5.8
+        },
+        "secundarias": [
+          {
+            "tipo": "Vida",
+            "valor": 191
+          },
+          {
+            "tipo": "Daño CRIT %",
+            "valor": 5.6
+          },
+          {
+            "tipo": "Maestría Elemental",
+            "valor": 13
+          }
+        ]
+      },
+      {
+        "ranura": "Cáliz",
+        "nombre": "Cáliz del Sombra Verde Esmeralda",
+        "conjunto": "Sombra Verde Esmeralda",
+        "rareza": 5,
+        "nivel": 4,
+        "principal": {
+          "tipo": "Bono de Daño Anemo",
+          "valor": 1.3
+        },
+        "secundarias": [
+          {
+            "tipo": "Vida %",
+            "valor": 4.1
+          },
+          {
+            "tipo": "DEF",
+            "valor": 23
+          },
+          {
+            "tipo": "ATQ",
+            "valor": 18
+          },
+          {
+            "tipo": "Recarga de Energía %",
+            "valor": 6.5
+          }
+        ]
+      },
+      {
+        "ranura": "Tiara",
+        "nombre": "Tiara del Sombra Verde Esmeralda",
+        "conjunto": "Sombra Verde Esmeralda",
+        "rareza": 4,
+        "nivel": 12,
+        "principal": {
+          "tipo": "ATQ %",
+          "valor": 8
+        },
+        "secundarias": [
+          {
+            "tipo": "Vida",
+            "valor": 382
+          },
+          {
+            "tipo": "Recarga de Energía %",
+            "valor": 3.6
+          },
+          {
+            "tipo": "DEF",
+            "valor": 19
+          },
+          {
+            "tipo": "ATQ",
+            "valor": 26
+          }
+        ]
+      }
+    ],
+    "perfil": "personalizado",
+    "conjuntosActivos": {
+      "version": 1,
+      "tipo": "cuatro_piezas",
+      "patron": "5",
+      "equipadas": 5,
+      "maxPiezas": 4,
+      "sinConjunto": [
+        "Reloj"
+      ],
+      "conjuntos": [
+        {
+          "nombre": "Sombra Verde Esmeralda",
+          "clave": "viridescentvenerer",
+          "piezas": 4,
+          "ranuras": [
+            "Flor",
+            "Pluma",
+            "Cáliz",
+            "Tiara"
+          ],
+          "umbrales": [
+            2,
+            4
+          ],
+          "bonosActivos": [
+            2,
+            4
+          ],
+          "activo": true,
+          "faltanParaSiguiente": 0,
+          "catalogo": true
+        }
+      ],
+      "bonosActivos": [
+        {
+          "conjunto": "Sombra Verde Esmeralda",
+          "clave": "viridescentvenerer",
+          "piezas": 4
+        },
+        {
+          "conjunto": "Sombra Verde Esmeralda",
+          "clave": "viridescentvenerer",
+          "piezas": 2
+        }
+      ],
+      "sueltas": [
+        {
+          "ranura": "Reloj",
+          "conjunto": "Bruja Carmesí en Llamas"
+        }
+      ]
+    },
+    "analisis": {
+      "cv": 83.4,
+      "ratio": 5.7222,
+      "critExpected": 1.066744
+    }
+  },
+  {
+    "id": "e86d8958-ea43-4a8f-aa00-8a7a653eb8fc",
+    "nombre": "Charlotte",
+    "elemento": "Cryo",
+    "rareza": 4,
+    "nivel": "20/20",
+    "constelacion": 3,
+    "aquelarres": [],
+    "talentos": {
+      "normal": 1,
+      "elemental": 1,
+      "definitiva": 1
+    },
+    "atributos": {
+      "vida": {
+        "base": 950,
+        "extra": 0
+      },
+      "ataque": {
+        "base": 27,
+        "extra": 0
+      },
+      "defensa": {
+        "base": 57,
+        "extra": 0
+      },
+      "maestria": 0,
+      "probCrit": 5,
+      "danoCrit": 50,
+      "recarga": 100,
+      "bonos": []
+    },
+    "arma": {
+      "nombre": "Cuentos de Cazadores de Dragones",
+      "nivel": "1/20",
+      "refinamiento": 5,
+      "ataqueBase": 6,
+      "subestadistica": {
+        "tipo": "ATQ %",
+        "valor": 27.6
+      }
+    },
+    "perfil": "personalizado",
+    "conjuntosActivos": {
+      "version": 1,
+      "tipo": "sin_bono",
+      "patron": "0",
+      "equipadas": 0,
+      "maxPiezas": 0,
+      "sinConjunto": [
+        "Flor",
+        "Pluma",
+        "Reloj",
+        "Cáliz",
+        "Tiara"
+      ],
+      "conjuntos": [],
+      "bonosActivos": [],
+      "sueltas": []
+    },
+    "analisis": {
+      "cv": 60,
+      "ratio": 10,
+      "critExpected": 1.025
+    }
+  },
+  {
+    "id": "26932fa7-8e99-49c8-a082-64646c3fe13c",
+    "nombre": "Lynette",
+    "elemento": "Anemo",
+    "rareza": 4,
+    "nivel": "20/20",
+    "constelacion": 0,
+    "aquelarres": [],
+    "talentos": {
+      "normal": 1,
+      "elemental": 1,
+      "definitiva": 1
+    },
+    "atributos": {
+      "vida": {
+        "base": 933,
+        "extra": 0
+      },
+      "ataque": {
+        "base": 29,
+        "extra": 0
+      },
+      "defensa": {
+        "base": 55,
+        "extra": 0
+      },
+      "maestria": 0,
+      "probCrit": 27.1,
+      "danoCrit": 50,
+      "recarga": 100,
+      "bonos": []
+    },
+    "arma": {
+      "nombre": "Réquiem Abisal",
+      "nivel": "1/20",
+      "refinamiento": 1,
+      "ataqueBase": 7,
+      "subestadistica": {
+        "tipo": "Prob. CRIT %",
+        "valor": 22.1
+      }
+    },
+    "perfil": "personalizado",
+    "conjuntosActivos": {
+      "version": 1,
+      "tipo": "sin_bono",
+      "patron": "0",
+      "equipadas": 0,
+      "maxPiezas": 0,
+      "sinConjunto": [
+        "Flor",
+        "Pluma",
+        "Reloj",
+        "Cáliz",
+        "Tiara"
+      ],
+      "conjuntos": [],
+      "bonosActivos": [],
+      "sueltas": []
+    },
+    "analisis": {
+      "cv": 104.2,
+      "ratio": 1.845,
+      "critExpected": 1.1355
+    }
+  },
+  {
+    "id": "3b1ce206-dee7-4309-80ea-8db0a66b78d4",
+    "nombre": "Mika",
+    "elemento": "Cryo",
+    "rareza": 4,
+    "nivel": "20/20",
+    "constelacion": 0,
+    "aquelarres": [],
+    "talentos": {
+      "normal": 1,
+      "elemental": 1,
+      "definitiva": 1
+    },
+    "atributos": {
+      "vida": {
+        "base": 969,
+        "extra": 0
+      },
+      "ataque": {
+        "base": 322,
+        "extra": 0
+      },
+      "defensa": {
+        "base": 57,
+        "extra": 0
+      },
+      "maestria": 0,
+      "probCrit": 32.6,
+      "danoCrit": 50,
+      "recarga": 100,
+      "bonos": []
+    },
+    "arma": {
+      "nombre": "Black Tassel",
+      "nivel": "60/70",
+      "refinamiento": 5,
+      "ataqueBase": 303,
+      "subestadistica": {
+        "tipo": "Prob. CRIT %",
+        "valor": 27.6
+      }
+    },
+    "perfil": "personalizado",
+    "conjuntosActivos": {
+      "version": 1,
+      "tipo": "sin_bono",
+      "patron": "0",
+      "equipadas": 0,
+      "maxPiezas": 0,
+      "sinConjunto": [
+        "Flor",
+        "Pluma",
+        "Reloj",
+        "Cáliz",
+        "Tiara"
+      ],
+      "conjuntos": [],
+      "bonosActivos": [],
+      "sueltas": []
+    },
+    "analisis": {
+      "cv": 115.2,
+      "ratio": 1.5337,
+      "critExpected": 1.163
+    }
+  },
+  {
+    "id": "6d0cf7a0-88b4-4d0d-be7c-2b1f15b9ed5d",
+    "nombre": "Faruzán",
+    "elemento": "Anemo",
+    "rareza": 4,
+    "nivel": "20/20",
+    "constelacion": 4,
+    "aquelarres": [],
+    "talentos": {
+      "normal": 1,
+      "elemental": 1,
+      "definitiva": 1
+    },
+    "atributos": {
+      "vida": {
+        "base": 887,
+        "extra": 0
+      },
+      "ataque": {
+        "base": 27,
+        "extra": 0
+      },
+      "defensa": {
+        "base": 55,
+        "extra": 0
+      },
+      "maestria": 0,
+      "probCrit": 5,
+      "danoCrit": 50,
+      "recarga": 141.3,
+      "bonos": []
+    },
+    "arma": {
+      "nombre": "Arco de Favonius",
+      "nivel": "1/20",
+      "refinamiento": 1,
+      "ataqueBase": 6,
+      "subestadistica": {
+        "tipo": "Recarga de Energía %",
+        "valor": 41.3
+      }
+    },
+    "perfil": "personalizado",
+    "conjuntosActivos": {
+      "version": 1,
+      "tipo": "sin_bono",
+      "patron": "0",
+      "equipadas": 0,
+      "maxPiezas": 0,
+      "sinConjunto": [
+        "Flor",
+        "Pluma",
+        "Reloj",
+        "Cáliz",
+        "Tiara"
+      ],
+      "conjuntos": [],
+      "bonosActivos": [],
+      "sueltas": []
+    },
+    "analisis": {
+      "cv": 60,
+      "ratio": 10,
+      "critExpected": 1.025
+    }
+  },
+  {
+    "id": "ed0e74c8-90a1-4e9c-8ad5-5a6a3ee85bd5",
+    "nombre": "Dori",
+    "elemento": "Electro",
+    "rareza": 4,
+    "nivel": "20/20",
+    "constelacion": 1,
+    "aquelarres": [],
+    "talentos": {
+      "normal": 1,
+      "elemental": 1,
+      "definitiva": 1
+    },
+    "atributos": {
+      "vida": {
+        "base": 969,
+        "extra": 0
+      },
+      "ataque": {
+        "base": 27,
+        "extra": 0
+      },
+      "defensa": {
+        "base": 57,
+        "extra": 0
+      },
+      "maestria": 0,
+      "probCrit": 5,
+      "danoCrit": 50,
+      "recarga": 130.6,
+      "bonos": []
+    },
+    "arma": {
+      "nombre": "Gran Espada de Sacrificio",
+      "nivel": "1/20",
+      "refinamiento": 1,
+      "ataqueBase": 6,
+      "subestadistica": {
+        "tipo": "Recarga de Energía %",
+        "valor": 30.6
+      }
+    },
+    "perfil": "personalizado",
+    "conjuntosActivos": {
+      "version": 1,
+      "tipo": "sin_bono",
+      "patron": "0",
+      "equipadas": 0,
+      "maxPiezas": 0,
+      "sinConjunto": [
+        "Flor",
+        "Pluma",
+        "Reloj",
+        "Cáliz",
+        "Tiara"
+      ],
+      "conjuntos": [],
+      "bonosActivos": [],
+      "sueltas": []
+    },
+    "analisis": {
+      "cv": 60,
+      "ratio": 10,
+      "critExpected": 1.025
+    }
+  },
+  {
+    "id": "7a51a942-d80f-423e-92d0-ebec3b435f54",
+    "nombre": "Yun Jin",
+    "elemento": "Geo",
+    "rareza": 4,
+    "nivel": "20/20",
+    "constelacion": 1,
+    "aquelarres": [],
+    "talentos": {
+      "normal": 1,
+      "elemental": 1,
+      "definitiva": 1
+    },
+    "atributos": {
+      "vida": {
+        "base": 1078,
+        "extra": 0
+      },
+      "ataque": {
+        "base": 25,
+        "extra": 0
+      },
+      "defensa": {
+        "base": 65,
+        "extra": 0
+      },
+      "maestria": 165,
+      "probCrit": 5,
+      "danoCrit": 50,
+      "recarga": 100,
+      "bonos": []
+    },
+    "arma": {
+      "nombre": "Prototipo Estelar",
+      "nivel": "1/20",
+      "refinamiento": 1,
+      "ataqueBase": 6,
+      "subestadistica": {
+        "tipo": "Maestría Elemental",
+        "valor": 165
+      }
+    },
+    "perfil": "personalizado",
+    "conjuntosActivos": {
+      "version": 1,
+      "tipo": "sin_bono",
+      "patron": "0",
+      "equipadas": 0,
+      "maxPiezas": 0,
+      "sinConjunto": [
+        "Flor",
+        "Pluma",
+        "Reloj",
+        "Cáliz",
+        "Tiara"
+      ],
+      "conjuntos": [],
+      "bonosActivos": [],
+      "sueltas": []
+    },
+    "analisis": {
+      "cv": 60,
+      "ratio": 10,
+      "critExpected": 1.025
+    }
+  },
+  {
+    "id": "23ca04ed-388d-4ebe-8da6-e19e24490add",
+    "nombre": "Kujou Sara",
+    "elemento": "Electro",
+    "rareza": 4,
+    "nivel": "20/20",
+    "constelacion": 1,
+    "aquelarres": [],
+    "talentos": {
+      "normal": 1,
+      "elemental": 1,
+      "definitiva": 1
+    },
+    "atributos": {
+      "vida": {
+        "base": 957,
+        "extra": 0
+      },
+      "ataque": {
+        "base": 28,
+        "extra": 0
+      },
+      "defensa": {
+        "base": 53,
+        "extra": 0
+      },
+      "maestria": 221,
+      "probCrit": 5,
+      "danoCrit": 50,
+      "recarga": 100,
+      "bonos": []
+    },
+    "arma": {
+      "nombre": "Último Acorde",
+      "nivel": "1/20",
+      "refinamiento": 1,
+      "ataqueBase": 6,
+      "subestadistica": {
+        "tipo": "Maestría Elemental",
+        "valor": 221
+      }
+    },
+    "perfil": "personalizado",
+    "conjuntosActivos": {
+      "version": 1,
+      "tipo": "sin_bono",
+      "patron": "0",
+      "equipadas": 0,
+      "maxPiezas": 0,
+      "sinConjunto": [
+        "Flor",
+        "Pluma",
+        "Reloj",
+        "Cáliz",
+        "Tiara"
+      ],
+      "conjuntos": [],
+      "bonosActivos": [],
+      "sueltas": []
+    },
+    "analisis": {
+      "cv": 60,
+      "ratio": 10,
+      "critExpected": 1.025
+    }
+  },
+  {
+    "id": "689af858-2630-4e8c-b50b-e1993a31c11b",
+    "nombre": "Thoma",
+    "elemento": "Pyro",
+    "rareza": 4,
+    "nivel": "20/20",
+    "constelacion": 1,
+    "aquelarres": [],
+    "talentos": {
+      "normal": 1,
+      "elemental": 1,
+      "definitiva": 1
+    },
+    "atributos": {
+      "vida": {
+        "base": 1078,
+        "extra": 0
+      },
+      "ataque": {
+        "base": 24,
+        "extra": 0
+      },
+      "defensa": {
+        "base": 65,
+        "extra": 0
+      },
+      "maestria": 0,
+      "probCrit": 32.6,
+      "danoCrit": 50,
+      "recarga": 100,
+      "bonos": []
+    },
+    "arma": {
+      "nombre": "Black Tassel",
+      "nivel": "1/20",
+      "refinamiento": 5,
+      "ataqueBase": 5,
+      "subestadistica": {
+        "tipo": "Prob. CRIT %",
+        "valor": 27.6
+      }
+    },
+    "perfil": "personalizado",
+    "conjuntosActivos": {
+      "version": 1,
+      "tipo": "sin_bono",
+      "patron": "0",
+      "equipadas": 0,
+      "maxPiezas": 0,
+      "sinConjunto": [
+        "Flor",
+        "Pluma",
+        "Reloj",
+        "Cáliz",
+        "Tiara"
+      ],
+      "conjuntos": [],
+      "bonosActivos": [],
+      "sueltas": []
+    },
+    "analisis": {
+      "cv": 115.2,
+      "ratio": 1.5337,
+      "critExpected": 1.163
+    }
+  },
+  {
+    "id": "f9e1ff56-1ed7-45f7-8a51-8c6bd298ff88",
+    "nombre": "Rosaria",
+    "elemento": "Cryo",
+    "rareza": 4,
+    "nivel": "20/20",
+    "constelacion": 3,
+    "aquelarres": [],
+    "talentos": {
+      "normal": 1,
+      "elemental": 1,
+      "definitiva": 1
+    },
+    "atributos": {
+      "vida": {
+        "base": 969,
+        "extra": 0
+      },
+      "ataque": {
+        "base": 27,
+        "extra": 0
+      },
+      "defensa": {
+        "base": 57,
+        "extra": 0
+      },
+      "maestria": 0,
+      "probCrit": 5,
+      "danoCrit": 50,
+      "recarga": 100,
+      "bonos": []
+    },
+    "arma": {
+      "nombre": "Lanza de Espinadragón",
+      "nivel": "1/20",
+      "refinamiento": 1,
+      "ataqueBase": 5,
+      "subestadistica": {
+        "tipo": "Bono de Daño Físico",
+        "valor": 55.1
+      }
+    },
+    "perfil": "personalizado",
+    "conjuntosActivos": {
+      "version": 1,
+      "tipo": "sin_bono",
+      "patron": "0",
+      "equipadas": 0,
+      "maxPiezas": 0,
+      "sinConjunto": [
+        "Flor",
+        "Pluma",
+        "Reloj",
+        "Cáliz",
+        "Tiara"
+      ],
+      "conjuntos": [],
+      "bonosActivos": [],
+      "sueltas": []
+    },
+    "analisis": {
+      "cv": 60,
+      "ratio": 10,
+      "critExpected": 1.025
+    }
+  },
+  {
+    "id": "11a0fc98-07c3-4288-8071-365f266b66b9",
+    "nombre": "Xinyan",
+    "elemento": "Pyro",
+    "rareza": 4,
+    "nivel": "20/20",
+    "constelacion": 4,
+    "aquelarres": [],
+    "talentos": {
+      "normal": 1,
+      "elemental": 1,
+      "definitiva": 1
+    },
+    "atributos": {
+      "vida": {
+        "base": 1068,
+        "extra": 0
+      },
+      "ataque": {
+        "base": 24,
+        "extra": 0
+      },
+      "defensa": {
+        "base": 65,
+        "extra": 0
+      },
+      "maestria": 0,
+      "probCrit": 5,
+      "danoCrit": 50,
+      "recarga": 100,
+      "bonos": []
+    },
+    "arma": {
+      "nombre": "Sombra Férrea",
+      "nivel": "1/20",
+      "refinamiento": 5,
+      "ataqueBase": 5,
+      "subestadistica": {
+        "tipo": "ATQ %",
+        "valor": 55.1
+      }
+    },
+    "perfil": "personalizado",
+    "conjuntosActivos": {
+      "version": 1,
+      "tipo": "sin_bono",
+      "patron": "0",
+      "equipadas": 0,
+      "maxPiezas": 0,
+      "sinConjunto": [
+        "Flor",
+        "Pluma",
+        "Reloj",
+        "Cáliz",
+        "Tiara"
+      ],
+      "conjuntos": [],
+      "bonosActivos": [],
+      "sueltas": []
+    },
+    "analisis": {
+      "cv": 60,
+      "ratio": 10,
+      "critExpected": 1.025
+    }
+  }
+]
