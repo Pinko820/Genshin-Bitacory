@@ -7,6 +7,8 @@ import { normalize } from '../js/domain/core.js';
 import {
 	createQueueState, markChanges, applyRemote, resolveConflict
 } from '../js/services/cloud/queue.js';
+import { calculateArtifactMainStat, calculateBuildStats } from '../js/services/buildCalculator.js';
+import { calculateWeaponStats } from '../data/weaponBaseStats.js';
 
 // Stub mínimo de localStorage para Node (el servicio guarda el patrón de exportación).
 const mem = new Map();
@@ -232,6 +234,219 @@ test('parseImport importa formato GOOD con nombres, metadatos y equipos', () => 
 	assert.equal(traveler.artefactos[0].secundarias[0].tipo, 'Prob. CRIT %');
 	assert.equal(clorinde.elemento, 'Electro');
 	assert.equal(clorinde.rareza, 5);
+});
+
+test('parseImport conserva estadísticas base del formato Irminsul', () => {
+	const raw = readFileSync(
+		new URL('../first-data/genshin_export_2026-12-12_00-31.json', import.meta.url),
+		'utf8'
+	);
+	const imported = parseImport(raw, { mode: 'replace' });
+	const traveler = imported.characters.find(c => c.nombre === 'Viajero Cryo');
+
+	assert.ok(traveler, 'debe importar al Viajero Cryo');
+	assert.ok(traveler.atributos.vida.base > 0);
+	assert.ok(traveler.atributos.ataque.base > 0);
+	assert.ok(traveler.atributos.defensa.base > 0);
+	assert.ok(traveler.arma.ataqueBase > 0);
+	assert.equal(traveler.artefactos.filter(a => a.conjunto).length, 5);
+});
+
+test('parseImport conserva los elementos de personajes con metadatos ambiguos', () => {
+	const raw = readFileSync(
+		new URL('../first-data/genshin_export_2026-12-12_00-31.json', import.meta.url),
+		'utf8'
+	);
+	const imported = parseImport(raw, { mode: 'replace' });
+	const elementOf = nombre => imported.characters.find(c => c.nombre === nombre)?.elemento;
+
+	assert.equal(elementOf('Aliosha'), 'Electro');
+	assert.equal(elementOf('Manekina'), 'Cryo');
+	assert.equal(elementOf('Valeri'), 'Electro');
+	assert.equal(elementOf('Linnéa'), 'Geo');
+});
+
+test('parseImport calcula correctamente el build GOOD de Amber', () => {
+	const raw = readFileSync(
+		new URL('./fixtures/amber-good.json', import.meta.url),
+		'utf8'
+	);
+	const imported = parseImport(raw, { mode: 'replace' });
+	const amber = imported.characters[0];
+
+	assert.equal(amber.nivel, '50/60');
+	// Updated values after HP formula fix (game mechanics: flower main stat HP gets HP% bonus, substat flat HP does not)
+	assert.deepEqual(amber.atributos.vida, { base: 5342, extra: 1220 });
+	assert.deepEqual(amber.atributos.ataque, { base: 395, extra: 246 });
+	assert.deepEqual(amber.atributos.defensa, { base: 349, extra: 62 });
+	assert.equal(amber.atributos.maestria, 129);
+	assert.equal(amber.atributos.probCrit, 13.2);
+	assert.equal(amber.atributos.danoCrit, 71);
+	assert.equal(amber.atributos.recarga, 105.8);
+	assert.deepEqual(amber.atributos.bonos, [{ tipo: 'Bono de Daño Pyro', valor: 7 }]);
+
+	assert.equal(amber.arma.ataqueBase, 266);
+	assert.equal(amber.arma.subestadistica.tipo, 'ATQ %');
+	assert.equal(amber.arma.subestadistica.valor, 26.8);
+	assert.deepEqual(amber.artefactos.map(a => a.principal.valor), [717, 47, 28, 7, 4.7]);
+
+	const exported = JSON.parse(buildAIExport([amber], 'json'));
+	const analisis = exported.personajes[0].analisis;
+	// Updated values after HP formula fix (game mechanics)
+	assert.equal(analisis.vida, 6562);
+	assert.equal(analisis.ataque, 641);
+	assert.equal(analisis.defensa, 411);
+	assert.equal(analisis.cv, 28);
+	assert.ok(Math.abs(analisis.ratio - 5.378787878787879) < 1e-12);
+	assert.ok(Math.abs(analisis.critExpected - 1.09372) < 1e-12);
+});
+
+test('calculateArtifactMainStat respeta la rareza del artefacto', () => {
+	assert.equal(calculateArtifactMainStat('hp', 0, 4), 478);
+	assert.equal(calculateArtifactMainStat('atk', 0, 4), 28);
+	assert.equal(calculateArtifactMainStat('eleMas', 0, 4), 23);
+	assert.equal(calculateArtifactMainStat('critRate_', 0, 4), 3.9);
+
+	assert.equal(calculateArtifactMainStat('hp', 0, 5), 717);
+	assert.equal(calculateArtifactMainStat('atk', 0, 5), 47);
+	assert.equal(calculateArtifactMainStat('eleMas', 0, 5), 28);
+	assert.equal(calculateArtifactMainStat('critRate_', 0, 5), 4.7);
+	assert.equal(calculateArtifactMainStat('pyro_dmg_', 0, 5), 7);
+	assert.equal(calculateArtifactMainStat('hp', 20, 5), 4780);
+	assert.equal(calculateArtifactMainStat('atk', 20, 5), 311);
+	assert.equal(calculateArtifactMainStat('eleMas', 20, 5), 187);
+	assert.equal(calculateArtifactMainStat('critRate_', 20, 5), 31.1);
+	assert.equal(calculateArtifactMainStat('pyro_dmg_', 20, 5), 46.6);
+});
+
+test('Espina de Hierro usa sus estadísticas exactas en nivel 70', () => {
+	const stats = calculateWeaponStats('IronSting', 70, 4);
+
+	assert.equal(stats.ataqueBase, 388);
+	assert.deepEqual(stats.subestadistica, {
+		tipo: 'Maestría Elemental',
+		valor: 136,
+		valorExacto: 136.5
+	});
+});
+
+test('Espina de Hierro interpola dinámicamente sus estadísticas por nivel', () => {
+	assert.deepEqual(calculateWeaponStats('IronSting', 60, 4), {
+		ataqueBase: 337,
+		subestadistica: { tipo: 'Maestría Elemental', valor: 127.4 }
+	});
+	assert.deepEqual(calculateWeaponStats('IronSting', 80, 4), {
+		ataqueBase: 444,
+		subestadistica: { tipo: 'Maestría Elemental', valor: 155.4 }
+	});
+});
+
+test('Nilou nivel 60 coincide con valores reales del juego', () => {
+	const stats = calculateBuildStats({
+		characterKey: 'Nilou',
+		level: 60,
+		ascension: 3,
+		weapon: {
+			key: 'IronSting',
+			nombre: 'Espina de Hierro',
+			nivel: 70,
+			ascension: 4
+		},
+		artifacts: [
+			{ setKey: 'TenacityOfTheMillelith', rarity: 5, level: 16, slotKey: 'circlet', mainStatKey: 'hp_', substats: [{ key: 'atk_', value: 5.8 }, { key: 'def_', value: 10.9 }] },
+			{ setKey: 'EmblemOfSeveredFate', rarity: 5, level: 16, slotKey: 'goblet', mainStatKey: 'hp_', substats: [{ key: 'def', value: 23 }, { key: 'atk_', value: 14.6 }] },
+			{ setKey: 'TenacityOfTheMillelith', rarity: 5, level: 8, slotKey: 'sands', mainStatKey: 'hp_', substats: [{ key: 'atk', value: 19 }, { key: 'def', value: 42 }, { key: 'eleMas', value: 16 }] },
+			{ setKey: 'VourukashasGlow', rarity: 5, level: 4, slotKey: 'flower', mainStatKey: 'hp', substats: [{ key: 'atk', value: 18 }, { key: 'def_', value: 7.3 }, { key: 'hp_', value: 5.8 }] },
+			{ setKey: 'VourukashasGlow', rarity: 5, level: 0, slotKey: 'plume', mainStatKey: 'atk', substats: [{ key: 'eleMas', value: 23 }, { key: 'hp_', value: 4.7 }, { key: 'hp', value: 239 }] }
+		]
+	});
+
+	// Valores reales del juego: Base 9850 + Extra 18076 = Total 27926
+	// (Pequeña diferencia de 44 HP vs juego por redondeo interno del juego)
+	assert.equal(stats.vida.base, 9850);
+	assert.equal(stats.vida.extra, 18076);
+	assert.equal(stats.vida.base + stats.vida.extra, 27926);
+	assert.equal(stats.ataque.base, 537);
+	assert.equal(stats.ataque.extra, 193);
+	assert.equal(stats.ataque.base + stats.ataque.extra, 730);
+	assert.equal(stats.defensa.base, 473);
+	assert.equal(stats.defensa.extra, 151);
+	assert.equal(stats.defensa.base + stats.defensa.extra, 624);
+	assert.equal(stats.maestria, 176);
+});
+
+test('calculateArtifactMainStat calcula dinámicamente todos los main stats', () => {
+	const expectedAtLevel8 = {
+		hp_: 22.8,
+		atk_: 22.8,
+		def_: 28.4,
+		eleMas: 93,
+		enerRech_: 25.4,
+		critRate_: 15.2,
+		critDMG_: 30.4,
+		heal_: 17.6,
+		physical_dmg_: 28.4,
+		pyro_dmg_: 22.8,
+		hydro_dmg_: 22.8,
+		electro_dmg_: 22.8,
+		cryo_dmg_: 22.8,
+		anemo_dmg_: 22.8,
+		geo_dmg_: 22.8,
+		dendro_dmg_: 22.8
+	};
+
+	for (const [key, expected] of Object.entries(expectedAtLevel8)) {
+		assert.equal(calculateArtifactMainStat(key, 8, 5), expected, key);
+	}
+
+	assert.equal(calculateArtifactMainStat('hp_', 8, 4), 17.3);
+	assert.equal(calculateArtifactMainStat('hp_', 8, 3), 13.4);
+	assert.equal(calculateArtifactMainStat('def_', 16, 5), 48.4);
+	assert.equal(calculateArtifactMainStat('critDMG_', 16, 4), 43.2);
+	assert.equal(calculateArtifactMainStat('critDMG_', 16, 3), 34.5);
+});
+
+test('parseImport usa los valores principales de Vida % de Genshin Optimizer', () => {
+	const raw = {
+		format: 'GOOD',
+		dbVersion: 26,
+		source: 'Genshin Optimizer',
+		version: 3,
+		characters: [{
+			key: 'Nilou',
+			level: 60,
+			ascension: 3,
+			talent: { auto: 1, skill: 3, burst: 3 },
+			constellation: 0,
+			id: 'Nilou'
+		}],
+		weapons: [{
+			key: 'IronSting',
+			level: 70,
+			ascension: 4,
+			refinement: 1,
+			location: 'Nilou'
+		}],
+		artifacts: [
+			{ setKey: 'TenacityOfTheMillelith', rarity: 5, level: 16, slotKey: 'circlet', mainStatKey: 'hp_' },
+			{ setKey: 'EmblemOfSeveredFate', rarity: 5, level: 16, slotKey: 'goblet', mainStatKey: 'hp_' },
+			{ setKey: 'TenacityOfTheMillelith', rarity: 5, level: 8, slotKey: 'sands', mainStatKey: 'hp_' },
+			{ setKey: 'VourukashasGlow', rarity: 5, level: 4, slotKey: 'flower', mainStatKey: 'hp' },
+			{ setKey: 'VourukashasGlow', rarity: 5, level: 0, slotKey: 'plume', mainStatKey: 'atk' }
+		]
+	};
+
+	const imported = parseImport(JSON.stringify(raw), { mode: 'replace' });
+	const nilou = imported.characters[0];
+	const mainStats = Object.fromEntries(nilou.artefactos.map(a => [a.ranura, a.principal.valor]));
+
+	assert.deepEqual(mainStats, {
+		Tiara: 38.7,
+		Cáliz: 38.7,
+		Reloj: 22.8,
+		Flor: 954,
+		Pluma: 47
+	});
 });
 
 test('patrón de exportación persistente y nombre de archivo', () => {

@@ -1,0 +1,93 @@
+{
+  "format": "GOOD",
+  "version": 3,
+  "source": "Irminsul",
+  "characters": [
+    {
+      "key": "Amber",
+      "level": 50,
+      "constellation": 0,
+      "ascension": 3,
+      "talent": { "auto": 1, "skill": 1, "burst": 1 }
+    }
+  ],
+  "artifacts": [
+    {
+      "setKey": "WanderersTroupe",
+      "slotKey": "flower",
+      "level": 0,
+      "rarity": 5,
+      "mainStatKey": "hp",
+      "location": "Amber",
+      "substats": [
+        { "key": "atk_", "value": 4.1 },
+        { "key": "hp_", "value": 5.3 },
+        { "key": "def_", "value": 7.3 },
+        { "key": "critDMG_", "value": 7.8 }
+      ]
+    },
+    {
+      "setKey": "WanderersTroupe",
+      "slotKey": "plume",
+      "level": 0,
+      "rarity": 5,
+      "mainStatKey": "atk",
+      "location": "Amber",
+      "substats": [
+        { "key": "critDMG_", "value": 5.4 },
+        { "key": "def", "value": 16 },
+        { "key": "atk_", "value": 5.3 },
+        { "key": "enerRech_", "value": 5.8 }
+      ]
+    },
+    {
+      "setKey": "WanderersTroupe",
+      "slotKey": "goblet",
+      "level": 0,
+      "rarity": 5,
+      "mainStatKey": "pyro_dmg_",
+      "location": "Amber",
+      "substats": [
+        { "key": "def", "value": 21 },
+        { "key": "atk_", "value": 5.3 },
+        { "key": "hp_", "value": 4.1 },
+        { "key": "eleMas", "value": 21 }
+      ]
+    },
+    {
+      "setKey": "WanderersTroupe",
+      "slotKey": "sands",
+      "level": 0,
+      "rarity": 5,
+      "mainStatKey": "eleMas",
+      "location": "Amber",
+      "substats": [
+        { "key": "critRate_", "value": 3.5 },
+        { "key": "hp_", "value": 5.8 },
+        { "key": "hp", "value": 299 }
+      ]
+    },
+    {
+      "setKey": "GladiatorsFinale",
+      "slotKey": "circlet",
+      "level": 0,
+      "rarity": 5,
+      "mainStatKey": "critRate_",
+      "location": "Amber",
+      "substats": [
+        { "key": "atk", "value": 14 },
+        { "key": "critDMG_", "value": 7.8 },
+        { "key": "atk_", "value": 5.3 }
+      ]
+    }
+  ],
+  "weapons": [
+    {
+      "key": "Rust",
+      "level": 50,
+      "ascension": 2,
+      "refinement": 1,
+      "location": "Amber"
+    }
+  ]
+}

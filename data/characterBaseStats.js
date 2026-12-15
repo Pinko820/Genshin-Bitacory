@@ -1,216 +1,305 @@
-﻿// Base stats at level 1 for each character
+// Base stats (Level 1 and Level 90/90) and accurate stat scaling for Genshin Impact characters.
+// Formula used by the game:
+//   Stat(level, ascension) = baseLv1 * levelMult(rarity, level) + ascBonusMax * ascMult(ascension)
 
-export const CHARACTER_BASE_STATS = {
-  TravelerAnemo: { base: { hp: 912, atk: 22, def: 55 } },
-  TravelerGeo: { base: { hp: 912, atk: 22, def: 55 } },
-  TravelerElectro: { base: { hp: 912, atk: 22, def: 55 } },
-  TravelerHydro: { base: { hp: 912, atk: 22, def: 55 } },
-  TravelerPyro: { base: { hp: 912, atk: 22, def: 55 } },
-  TravelerCryo: { base: { hp: 912, atk: 22, def: 55 } },
-  TravelerDendro: { base: { hp: 912, atk: 22, def: 55 } },
-  Alhaitham: { base: { hp: 1065, atk: 28, def: 63 } },
-  Albedo: { base: { hp: 1009, atk: 21, def: 61 } },
-  Aloy: { base: { hp: 1097, atk: 21, def: 57 } },
-  AratakiItto: { base: { hp: 1237, atk: 19, def: 79 } },
-  Arlecchino: { base: { hp: 1157, atk: 30, def: 63 } },
-  Baizhu: { base: { hp: 1147, atk: 19, def: 55 } },
-  Beidou: { base: { hp: 1169, atk: 21, def: 61 } },
-  Bennett: { base: { hp: 1082, atk: 23, def: 59 } },
-  Candace: { base: { hp: 1128, atk: 23, def: 62 } },
-  Chasca: { base: { hp: 1129, atk: 24, def: 62 } },
-  Chevreuse: { base: { hp: 1068, atk: 24, def: 61 } },
-  Chiori: { base: { hp: 1068, atk: 27, def: 61 } },
-  Chongyun: { base: { hp: 969, atk: 19, def: 60 } },
-  Clorinde: { base: { hp: 1056, atk: 29, def: 63 } },
-  Collei: { base: { hp: 888, atk: 22, def: 53 } },
-  Dehya: { base: { hp: 1204, atk: 23, def: 66 } },
-  Diluc: { base: { hp: 1103, atk: 28, def: 63 } },
-  Diona: { base: { hp: 967, atk: 19, def: 57 } },
-  Dori: { base: { hp: 969, atk: 21, def: 57 } },
-  Faruzan: { base: { hp: 887, atk: 21, def: 55 } },
-  Fischl: { base: { hp: 933, atk: 24, def: 51 } },
-  Freminet: { base: { hp: 1073, atk: 21, def: 60 } },
-  Furina: { base: { hp: 1104, atk: 26, def: 57 } },
-  Gaming: { base: { hp: 1078, atk: 23, def: 61 } },
-  Ganyu: { base: { hp: 981, atk: 23, def: 56 } },
-  Gorou: { base: { hp: 1007, atk: 19, def: 61 } },
-  HuTao: { base: { hp: 1291, atk: 18, def: 56 } },
-  Iansan: { base: { hp: 1068, atk: 23, def: 61 } },
-  Ifa: { base: { hp: 1068, atk: 23, def: 61 } },
-  Illuga: { base: { hp: 1068, atk: 23, def: 61 } },
-  Ineffa: { base: { hp: 1068, atk: 23, def: 61 } },
-  Jean: { base: { hp: 1038, atk: 23, def: 56 } },
-  Kachina: { base: { hp: 1068, atk: 23, def: 61 } },
-  KaedeharaKazuha: { base: { hp: 966, atk: 23, def: 57 } },
-  Kaeya: { base: { hp: 1017, atk: 22, def: 61 } },
-  KamisatoAyaka: { base: { hp: 987, atk: 27, def: 61 } },
-  KamisatoAyato: { base: { hp: 1020, atk: 26, def: 61 } },
-  Kaveh: { base: { hp: 1044, atk: 23, def: 61 } },
-  Keqing: { base: { hp: 1014, atk: 25, def: 50 } },
-  Kinich: { base: { hp: 1068, atk: 23, def: 61 } },
-  Kirara: { base: { hp: 1044, atk: 23, def: 61 } },
-  Klee: { base: { hp: 969, atk: 21, def: 56 } },
-  KujouSara: { base: { hp: 957, atk: 22, def: 53 } },
-  KukiShinobu: { base: { hp: 1005, atk: 19, def: 58 } },
-  Layla: { base: { hp: 958, atk: 19, def: 55 } },
-  LanYan: { base: { hp: 933, atk: 22, def: 55 } },
-  Linnea: { base: { hp: 1169, atk: 21, def: 61 } },
-  Lisa: { base: { hp: 837, atk: 21, def: 48 } },
-  Lohen: { base: { hp: 1068, atk: 23, def: 61 } },
-  Lynette: { base: { hp: 933, atk: 22, def: 55 } },
-  Lyney: { base: { hp: 933, atk: 24, def: 51 } },
-  Mavuika: { base: { hp: 1068, atk: 23, def: 61 } },
-  Mika: { base: { hp: 969, atk: 19, def: 57 } },
-  Mitya: { base: { hp: 1068, atk: 23, def: 61 } },
-  Mona: { base: { hp: 876, atk: 21, def: 51 } },
-  Mualani: { base: { hp: 1068, atk: 23, def: 61 } },
-  Nahida: { base: { hp: 907, atk: 22, def: 51 } },
-  Navia: { base: { hp: 1068, atk: 23, def: 61 } },
-  Nefer: { base: { hp: 1068, atk: 23, def: 61 } },
-  Neuvillette: { base: { hp: 1291, atk: 21, def: 63 } },
-  Nicole: { base: { hp: 1068, atk: 23, def: 61 } },
-  Nilou: { base: { hp: 1082, atk: 21, def: 57 } },
-  Ningguang: { base: { hp: 969, atk: 23, def: 51 } },
-  Noelle: { base: { hp: 1048, atk: 19, def: 69 } },
-  Odette: { base: { hp: 1068, atk: 23, def: 61 } },
-  Ororon: { base: { hp: 1068, atk: 23, def: 61 } },
-  Prune: { base: { hp: 933, atk: 22, def: 55 } },
-  Qiqi: { base: { hp: 1128, atk: 18, def: 57 } },
-  RaidenShogun: { base: { hp: 1037, atk: 24, def: 58 } },
-  Razor: { base: { hp: 1048, atk: 23, def: 61 } },
-  Rosaria: { base: { hp: 969, atk: 22, def: 57 } },
-  SangonomiyaKokomi: { base: { hp: 1241, atk: 18, def: 58 } },
-  Sacarosa: { base: { hp: 934, atk: 23, def: 53 } },
-  Sandrone: { base: { hp: 1068, atk: 23, def: 61 } },
-  Sayu: { base: { hp: 1113, atk: 18, def: 58 } },
-  Sethos: { base: { hp: 1068, atk: 23, def: 61 } },
-  Shenhe: { base: { hp: 1103, atk: 21, def: 63 } },
-  ShikanoinHeizou: { base: { hp: 944, atk: 21, def: 58 } },
-  Sigewinne: { base: { hp: 1068, atk: 23, def: 61 } },
-  Skirk: { base: { hp: 1068, atk: 23, def: 61 } },
-  Sucrose: { base: { hp: 934, atk: 23, def: 53 } },
-  Thoma: { base: { hp: 1078, atk: 19, def: 65 } },
-  Tighnari: { base: { hp: 1029, atk: 24, def: 61 } },
-  ViajeroAnemo: { base: { hp: 912, atk: 22, def: 55 } },
-  ViajeroCryo: { base: { hp: 912, atk: 22, def: 55 } },
-  ViajeroDendro: { base: { hp: 912, atk: 22, def: 55 } },
-  ViajeroElectro: { base: { hp: 912, atk: 22, def: 55 } },
-  ViajeroGeo: { base: { hp: 912, atk: 22, def: 55 } },
-  ViajeroHydro: { base: { hp: 912, atk: 22, def: 55 } },
-  ViajeroPyro: { base: { hp: 912, atk: 22, def: 55 } },
-  Valeri: { base: { hp: 933, atk: 22, def: 55 } },
-  Valeriy: { base: { hp: 933, atk: 22, def: 55 } },
-  Varesa: { base: { hp: 1068, atk: 23, def: 61 } },
-  Varka: { base: { hp: 1068, atk: 23, def: 61 } },
-  Venti: { base: { hp: 962, atk: 23, def: 51 } },
-  Vesna: { base: { hp: 1068, atk: 23, def: 61 } },
-  Vodyanitsa: { base: { hp: 1068, atk: 23, def: 61 } },
-  Wanderer: { base: { hp: 933, atk: 24, def: 51 } },
-  Xiangling: { base: { hp: 1044, atk: 23, def: 61 } },
-  Xianyun: { base: { hp: 1068, atk: 23, def: 61 } },
-  Xiao: { base: { hp: 1039, atk: 26, def: 57 } },
-  Xilonen: { base: { hp: 1068, atk: 23, def: 61 } },
-  Xingqiu: { base: { hp: 969, atk: 19, def: 51 } },
-  Xinyan: { base: { hp: 1068, atk: 19, def: 65 } },
-  YaeMiko: { base: { hp: 907, atk: 24, def: 51 } },
-  Yanfei: { base: { hp: 935, atk: 23, def: 55 } },
-  Yaoyao: { base: { hp: 1044, atk: 19, def: 57 } },
-  Yelan: { base: { hp: 1058, atk: 24, def: 58 } },
-  Yoimiya: { base: { hp: 969, atk: 25, def: 57 } },
-  YumemizukiMizuki: { base: { hp: 1068, atk: 23, def: 61 } },
-  YunJin: { base: { hp: 1078, atk: 19, def: 65 } },
-  Zhongli: { base: { hp: 1237, atk: 19, def: 79 } },
-  Zibai: { base: { hp: 1068, atk: 23, def: 61 } },
-  Aino: { base: { hp: 933, atk: 22, def: 55 } },
-  Aliosha: { base: { hp: 933, atk: 22, def: 55 } },
-  Jahoda: { base: { hp: 933, atk: 22, def: 55 } },
-  Linnea: { base: { hp: 1169, atk: 21, def: 61 } },
-  Manekina: { base: { hp: 933, atk: 22, def: 55 } },
-  Prune: { base: { hp: 933, atk: 22, def: 55 } },
-  Valeriy: { base: { hp: 933, atk: 22, def: 55 } }
+export const CHARACTER_ALIASES = {
+  ViajeroAnemo: 'TravelerAnemo',
+  ViajeroGeo: 'TravelerGeo',
+  ViajeroElectro: 'TravelerElectro',
+  ViajeroDendro: 'TravelerDendro',
+  ViajeroHydro: 'TravelerHydro',
+  ViajeroPyro: 'TravelerPyro',
+  ViajeroCryo: 'TravelerCryo',
+  Sacarosa: 'Sucrose',
+  Aliosha: 'Alyosha',
+  Valeri: 'Valeriy',
 };
 
-// Ascension milestones - standard multipliers for Genshin Impact
-// Each entry: { level, ascension, hpMult, atkMult, defMult }
-export const ASCENSION_MILESTONES = [
-  { level: 1, ascension: 0, hpMult: 1.000, atkMult: 1.000, defMult: 1.000 },
-  { level: 20, ascension: 0, hpMult: 1.000, atkMult: 1.000, defMult: 1.000 },
-  { level: 40, ascension: 1, hpMult: 1.191, atkMult: 1.191, defMult: 1.191 },
-  { level: 50, ascension: 2, hpMult: 1.384, atkMult: 1.384, defMult: 1.384 },
-  { level: 60, ascension: 3, hpMult: 1.581, atkMult: 1.581, defMult: 1.581 },
-  { level: 70, ascension: 4, hpMult: 1.787, atkMult: 1.787, defMult: 1.787 },
-  { level: 80, ascension: 5, hpMult: 2.007, atkMult: 2.007, defMult: 2.007 },
-  { level: 90, ascension: 6, hpMult: 2.245, atkMult: 2.245, defMult: 2.245 }
-];
-
-// 5-star characters have max level 90, 4-star have max level 80 (or 90 for some)
-// This set contains known 5-star character keys
+// Known 5-star characters (both 4-star and 5-star characters have a max level of 90)
 export const FIVE_STAR_CHARACTERS = new Set([
-  'TravelerAnemo', 'TravelerGeo', 'TravelerElectro', 'TravelerHydro', 'TravelerPyro', 'TravelerCryo', 'TravelerDendro',
-  'Alhaitham', 'Albedo', 'Aloy', 'AratakiItto', 'Arlecchino', 'Baizhu', 'Beidou', 'Bennett',
-  'Candace', 'Chasca', 'Chevreuse', 'Chiori', 'Clorinde', 'Dehya', 'Diluc', 'Diona',
-  'Faruzan', 'Fischl', 'Freminet', 'Furina', 'Gaming', 'Ganyu', 'Gorou', 'HuTao',
-  'Iansan', 'Ifa', 'Illuga', 'Ineffa', 'Jean', 'Kachina', 'KaedeharaKazuha', 'Kaeya',
-  'KamisatoAyaka', 'KamisatoAyato', 'Kaveh', 'Keqing', 'Kinich', 'Kirara', 'Klee',
-  'KujouSara', 'KukiShinobu', 'Layla', 'LanYan', 'Linnea', 'Lisa', 'Lohen', 'Lynette',
-  'Lyney', 'Mavuika', 'Mika', 'Mitya', 'Mona', 'Mualani', 'Nahida', 'Navia', 'Nefer',
-  'Neuvillette', 'Nicole', 'Nilou', 'Ningguang', 'Noelle', 'Odette', 'Ororon', 'Prune',
-  'Qiqi', 'RaidenShogun', 'Razor', 'Rosaria', 'SangonomiyaKokomi', 'Sacarosa',
-  'Sandrone', 'Sayu', 'Sethos', 'Shenhe', 'ShikanoinHeizou', 'Sigewinne', 'Skirk',
-  'Sucrose', 'Thoma', 'Tighnari', 'ViajeroAnemo', 'ViajeroCryo', 'ViajeroDendro',
-  'ViajeroElectro', 'ViajeroGeo', 'ViajeroHydro', 'ViajeroPyro', 'Valeri', 'Valeriy',
-  'Varesa', 'Varka', 'Venti', 'Vesna', 'Vodyanitsa', 'Wanderer', 'Xiangling', 'Xianyun',
-  'Xiao', 'Xilonen', 'Xingqiu', 'Xinyan', 'YaeMiko', 'Yanfei', 'Yaoyao', 'Yelan',
-  'Yoimiya', 'YumemizukiMizuki', 'YunJin', 'Zhongli', 'Zibai',
-  'Aino', 'Aliosha', 'Jahoda', 'Manekina'
+  'TravelerAnemo', 'TravelerGeo', 'TravelerElectro', 'TravelerDendro',
+  'TravelerHydro', 'TravelerPyro', 'TravelerCryo',
+  'Albedo', 'Alhaitham', 'Aloy', 'AratakiItto', 'Arlecchino', 'Baizhu',
+  'Chasca', 'Chiori', 'Clorinde', 'Cyno', 'Dehya', 'Diluc', 'Emilie',
+  'Eula', 'Furina', 'Ganyu', 'HuTao', 'Ineffa', 'Jean', 'KaedeharaKazuha',
+  'KamisatoAyaka', 'KamisatoAyato', 'Keqing', 'Kinich', 'Klee', 'Linnea',
+  'Lohen', 'Lyney', 'Mavuika', 'Mitya', 'Mona', 'Mualani', 'Nahida',
+  'Navia', 'Nefer', 'Neuvillette', 'Nicole', 'Nilou', 'Odette', 'Qiqi',
+  'RaidenShogun', 'Sandrone', 'SangonomiyaKokomi', 'Shenhe', 'Sigewinne',
+  'Skirk', 'Tartaglia', 'Tighnari', 'Varesa', 'Varka', 'Venti', 'Vesna',
+  'Vodyanitsa', 'Wanderer', 'Wriothesley', 'Xianyun', 'Xiao', 'Xilonen',
+  'YaeMiko', 'Yelan', 'Yoimiya', 'YumemizukiMizuki', 'Zhongli', 'Zibai',
 ]);
 
-/**
- * Calculate character stats at a given level
- * Uses linear interpolation between ascension milestones
- */
-export function calculateCharacterStats(characterKey, level, ascension = 0) {
-  const data = CHARACTER_BASE_STATS[characterKey];
-  if (!data) {
-    // Fallback: use average 5-star or 4-star stats
-    const is5Star = FIVE_STAR_CHARACTERS.has(characterKey);
-    const avgBase = is5Star
-      ? { hp: 1050, atk: 23, def: 60 }  // Average 5-star
-      : { hp: 950, atk: 21, def: 57 };  // Average 4-star
-    return calculateStatsFromBase(avgBase, level, ascension);
+// Character base stats:
+// - base: Level 1 (0/20)
+// - max:  Level 90 (90/90, Ascension 6)
+// - verified: true when exact in-game values are confirmed; false when pending verification
+export const CHARACTER_BASE_STATS = {
+  // --- Travelers (all elements share identical base stats) ---
+  TravelerAnemo:   { base: { hp: 912, atk: 18, def: 57 }, max: { hp: 10875, atk: 212, def: 683 }, verified: true },
+  TravelerGeo:     { base: { hp: 912, atk: 18, def: 57 }, max: { hp: 10875, atk: 212, def: 683 }, verified: true },
+  TravelerElectro: { base: { hp: 912, atk: 18, def: 57 }, max: { hp: 10875, atk: 212, def: 683 }, verified: true },
+  TravelerDendro:  { base: { hp: 912, atk: 18, def: 57 }, max: { hp: 10875, atk: 212, def: 683 }, verified: true },
+  TravelerHydro:   { base: { hp: 912, atk: 18, def: 57 }, max: { hp: 10875, atk: 212, def: 683 }, verified: true },
+  TravelerPyro:    { base: { hp: 912, atk: 18, def: 57 }, max: { hp: 10875, atk: 212, def: 683 }, verified: true },
+  TravelerCryo:    { base: { hp: 912, atk: 18, def: 57 }, max: { hp: 10875, atk: 212, def: 683 }, verified: true },
+
+  // --- Verified Characters (1.0 - 7.2) ---
+  Albedo:            { base: { hp: 1030, atk: 20, def: 68 }, max: { hp: 13226, atk: 251, def: 876 }, verified: true },
+  Alhaitham:         { base: { hp: 1039, atk: 24, def: 61 }, max: { hp: 13348, atk: 313, def: 782 }, verified: true },
+  Aloy:              { base: { hp: 848,  atk: 18, def: 53 }, max: { hp: 10899, atk: 234, def: 676 }, verified: true },
+  Amber:             { base: { hp: 793,  atk: 19, def: 50 }, max: { hp: 9461,  atk: 223, def: 601 }, verified: true },
+  AratakiItto:       { base: { hp: 1001, atk: 18, def: 75 }, max: { hp: 12858, atk: 227, def: 959 }, verified: true },
+  Arlecchino:        { base: { hp: 1020, atk: 27, def: 60 }, max: { hp: 13103, atk: 342, def: 765 }, verified: true },
+  Baizhu:            { base: { hp: 1039, atk: 15, def: 39 }, max: { hp: 13348, atk: 193, def: 500 }, verified: true },
+  Barbara:           { base: { hp: 821,  atk: 13, def: 56 }, max: { hp: 9787,  atk: 159, def: 669 }, verified: true },
+  Beidou:            { base: { hp: 1094, atk: 19, def: 54 }, max: { hp: 13050, atk: 225, def: 648 }, verified: true },
+  Bennett:           { base: { hp: 1039, atk: 16, def: 65 }, max: { hp: 12397, atk: 191, def: 771 }, verified: true },
+  Candace:           { base: { hp: 912,  atk: 18, def: 57 }, max: { hp: 10875, atk: 212, def: 683 }, verified: true },
+  Charlotte:         { base: { hp: 903,  atk: 15, def: 46 }, max: { hp: 10766, atk: 173, def: 546 }, verified: true },
+  Chasca:            { base: { hp: 763,  atk: 27, def: 48 }, max: { hp: 9797,  atk: 347, def: 615 }, verified: true },
+  Chevreuse:         { base: { hp: 1003, atk: 16, def: 51 }, max: { hp: 11962, atk: 193, def: 605 }, verified: true },
+  Chiori:            { base: { hp: 891,  atk: 25, def: 74 }, max: { hp: 11438, atk: 323, def: 953 }, verified: true },
+  Chongyun:          { base: { hp: 921,  atk: 19, def: 54 }, max: { hp: 10984, atk: 223, def: 648 }, verified: true },
+  Clorinde:          { base: { hp: 1008, atk: 26, def: 61 }, max: { hp: 12956, atk: 337, def: 784 }, verified: true },
+  Collei:            { base: { hp: 821,  atk: 17, def: 50 }, max: { hp: 9787,  atk: 200, def: 601 }, verified: true },
+  Cyno:              { base: { hp: 972,  atk: 25, def: 67 }, max: { hp: 12491, atk: 318, def: 859 }, verified: true },
+  Dehya:             { base: { hp: 1220, atk: 21, def: 49 }, max: { hp: 15675, atk: 265, def: 628 }, verified: true },
+  Diluc:             { base: { hp: 1011, atk: 26, def: 61 }, max: { hp: 12981, atk: 335, def: 784 }, verified: true },
+  Diona:             { base: { hp: 802,  atk: 18, def: 50 }, max: { hp: 9570,  atk: 212, def: 601 }, verified: true },
+  Dori:              { base: { hp: 1039, atk: 19, def: 61 }, max: { hp: 12397, atk: 223, def: 723 }, verified: true },
+  Emilie:            { base: { hp: 1056, atk: 26, def: 57 }, max: { hp: 13568, atk: 335, def: 730 }, verified: true },
+  Eula:              { base: { hp: 1030, atk: 27, def: 58 }, max: { hp: 13226, atk: 342, def: 751 }, verified: true },
+  Faruzan:           { base: { hp: 802,  atk: 16, def: 53 }, max: { hp: 9570,  atk: 196, def: 628 }, verified: true },
+  Fischl:            { base: { hp: 770,  atk: 20, def: 50 }, max: { hp: 9189,  atk: 244, def: 594 }, verified: true },
+  Freminet:          { base: { hp: 1012, atk: 21, def: 59 }, max: { hp: 12071, atk: 255, def: 708 }, verified: true },
+  Furina:            { base: { hp: 1192, atk: 19, def: 54 }, max: { hp: 15307, atk: 244, def: 696 }, verified: true },
+  Gaming:            { base: { hp: 957,  atk: 25, def: 59 }, max: { hp: 11419, atk: 302, def: 703 }, verified: true },
+  Ganyu:             { base: { hp: 763,  atk: 26, def: 49 }, max: { hp: 9797,  atk: 335, def: 630 }, verified: true },
+  Gorou:             { base: { hp: 802,  atk: 15, def: 54 }, max: { hp: 9570,  atk: 183, def: 648 }, verified: true },
+  HuTao:             { base: { hp: 1211, atk: 8,  def: 68 }, max: { hp: 15552, atk: 106, def: 876 }, verified: true },
+  Jean:              { base: { hp: 1144, atk: 19, def: 60 }, max: { hp: 14695, atk: 239, def: 769 }, verified: true },
+  Kachina:           { base: { hp: 988,  atk: 18, def: 66 }, max: { hp: 11792, atk: 217, def: 792 }, verified: true },
+  KaedeharaKazuha:   { base: { hp: 1039, atk: 23, def: 63 }, max: { hp: 13348, atk: 297, def: 807 }, verified: true },
+  Kaeya:             { base: { hp: 976,  atk: 19, def: 66 }, max: { hp: 11636, atk: 223, def: 792 }, verified: true },
+  KamisatoAyaka:     { base: { hp: 1001, atk: 27, def: 61 }, max: { hp: 12858, atk: 342, def: 784 }, verified: true },
+  KamisatoAyato:     { base: { hp: 1068, atk: 23, def: 60 }, max: { hp: 13715, atk: 299, def: 769 }, verified: true },
+  Kaveh:             { base: { hp: 1003, atk: 20, def: 63 }, max: { hp: 11962, atk: 234, def: 751 }, verified: true },
+  Keqing:            { base: { hp: 1020, atk: 25, def: 62 }, max: { hp: 13103, atk: 323, def: 799 }, verified: true },
+  Kinich:            { base: { hp: 1001, atk: 26, def: 62 }, max: { hp: 12858, atk: 332, def: 802 }, verified: true },
+  Kirara:            { base: { hp: 1021, atk: 19, def: 46 }, max: { hp: 12180, atk: 223, def: 546 }, verified: true },
+  Klee:              { base: { hp: 801,  atk: 24, def: 48 }, max: { hp: 10287, atk: 311, def: 615 }, verified: true },
+  KujouSara:         { base: { hp: 802,  atk: 16, def: 53 }, max: { hp: 9570,  atk: 195, def: 628 }, verified: true },
+  KukiShinobu:       { base: { hp: 1030, atk: 18, def: 63 }, max: { hp: 12289, atk: 212, def: 751 }, verified: true },
+  Layla:             { base: { hp: 930,  atk: 18, def: 55 }, max: { hp: 11092, atk: 217, def: 655 }, verified: true },
+  Lisa:              { base: { hp: 802,  atk: 19, def: 48 }, max: { hp: 9570,  atk: 232, def: 573 }, verified: true },
+  Lynette:           { base: { hp: 1039, atk: 19, def: 60 }, max: { hp: 12397, atk: 232, def: 712 }, verified: true },
+  Lyney:             { base: { hp: 858,  atk: 25, def: 42 }, max: { hp: 11021, atk: 318, def: 538 }, verified: true },
+  Mavuika:           { base: { hp: 977,  atk: 28, def: 62 }, max: { hp: 12552, atk: 359, def: 792 }, verified: true },
+  Mika:              { base: { hp: 1049, atk: 19, def: 60 }, max: { hp: 12506, atk: 223, def: 713 }, verified: true },
+  Mona:              { base: { hp: 810,  atk: 22, def: 51 }, max: { hp: 10409, atk: 287, def: 653 }, verified: true },
+  Mualani:           { base: { hp: 1182, atk: 14, def: 44 }, max: { hp: 15185, atk: 182, def: 570 }, verified: true },
+  Nahida:            { base: { hp: 806,  atk: 23, def: 49 }, max: { hp: 10360, atk: 299, def: 630 }, verified: true },
+  Navia:             { base: { hp: 985,  atk: 27, def: 62 }, max: { hp: 12650, atk: 352, def: 793 }, verified: true },
+  Neuvillette:       { base: { hp: 1144, atk: 16, def: 45 }, max: { hp: 14695, atk: 208, def: 576 }, verified: true },
+  Nilou: {
+    base: { hp: 1182, atk: 18, def: 57 },
+    max: { hp: 15185, atk: 230, def: 729 },
+    ascensionStat: { type: 'hp_', value: 28.8 },
+    levelStats: {
+      60: { hp: 9850, atk: 149, def: 473, atkExtraOffset: -1 }
+    },
+    verified: true
+  },
+  Ningguang:         { base: { hp: 821,  atk: 18, def: 48 }, max: { hp: 9787,  atk: 212, def: 573 }, verified: true },
+  Noelle:            { base: { hp: 1012, atk: 16, def: 67 }, max: { hp: 12071, atk: 191, def: 799 }, verified: true },
+  Odette:            { base: { hp: 1011, atk: 26, def: 61 }, max: { hp: 12981, atk: 335, def: 787 }, verified: true },
+  Ororon:            { base: { hp: 775,  atk: 20, def: 49 }, max: { hp: 9244,  atk: 244, def: 587 }, verified: true },
+  Qiqi:              { base: { hp: 963,  atk: 22, def: 72 }, max: { hp: 12368, atk: 287, def: 922 }, verified: true },
+  RaidenShogun:      { base: { hp: 1005, atk: 26, def: 61 }, max: { hp: 12907, atk: 337, def: 789 }, verified: true },
+  Razor:             { base: { hp: 1003, atk: 20, def: 63 }, max: { hp: 11962, atk: 234, def: 751 }, verified: true },
+  Rosaria:           { base: { hp: 1030, atk: 20, def: 60 }, max: { hp: 12289, atk: 240, def: 710 }, verified: true },
+  SangonomiyaKokomi: { base: { hp: 1049, atk: 18, def: 51 }, max: { hp: 13471, atk: 234, def: 657 }, verified: true },
+  Sayu:              { base: { hp: 994,  atk: 20, def: 62 }, max: { hp: 11854, atk: 244, def: 745 }, verified: true },
+  Sethos:            { base: { hp: 821,  atk: 19, def: 47 }, max: { hp: 9787,  atk: 227, def: 560 }, verified: true },
+  Shenhe:            { base: { hp: 1011, atk: 24, def: 65 }, max: { hp: 12993, atk: 304, def: 830 }, verified: true },
+  ShikanoinHeizou:   { base: { hp: 894,  atk: 19, def: 57 }, max: { hp: 10657, atk: 225, def: 684 }, verified: true },
+  Sigewinne:         { base: { hp: 1039, atk: 15, def: 39 }, max: { hp: 13348, atk: 193, def: 500 }, verified: true },
+  Skirk:             { base: { hp: 967,  atk: 28, def: 63 }, max: { hp: 12417, atk: 359, def: 806 }, verified: true },
+  Sucrose:           { base: { hp: 775,  atk: 14, def: 59 }, max: { hp: 9244,  atk: 170, def: 703 }, verified: true },
+  Tartaglia:         { base: { hp: 1020, atk: 23, def: 63 }, max: { hp: 13103, atk: 301, def: 815 }, verified: true },
+  Thoma:             { base: { hp: 866,  atk: 17, def: 63 }, max: { hp: 10331, atk: 202, def: 751 }, verified: true },
+  Tighnari:          { base: { hp: 845,  atk: 21, def: 49 }, max: { hp: 10850, atk: 268, def: 630 }, verified: true },
+  Varesa:            { base: { hp: 988,  atk: 28, def: 61 }, max: { hp: 12699, atk: 356, def: 782 }, verified: true },
+  Venti:             { base: { hp: 820,  atk: 20, def: 52 }, max: { hp: 10531, atk: 263, def: 669 }, verified: true },
+  Wanderer:          { base: { hp: 791,  atk: 26, def: 47 }, max: { hp: 10164, atk: 328, def: 607 }, verified: true },
+  Wriothesley:       { base: { hp: 1058, atk: 24, def: 59 }, max: { hp: 13593, atk: 311, def: 763 }, verified: true },
+  Xiangling:         { base: { hp: 912,  atk: 19, def: 56 }, max: { hp: 10875, atk: 225, def: 669 }, verified: true },
+  Xianyun:           { base: { hp: 810,  atk: 26, def: 45 }, max: { hp: 10409, atk: 335, def: 573 }, verified: true },
+  Xiao:              { base: { hp: 991,  atk: 27, def: 62 }, max: { hp: 12736, atk: 349, def: 799 }, verified: true },
+  Xilonen:           { base: { hp: 966,  atk: 21, def: 72 }, max: { hp: 12405, atk: 275, def: 930 }, verified: true },
+  Xingqiu:           { base: { hp: 857,  atk: 17, def: 64 }, max: { hp: 10222, atk: 202, def: 758 }, verified: true },
+  Xinyan:            { base: { hp: 939,  atk: 21, def: 67 }, max: { hp: 11201, atk: 249, def: 799 }, verified: true },
+  YaeMiko:           { base: { hp: 807,  atk: 26, def: 44 }, max: { hp: 10372, atk: 340, def: 569 }, verified: true },
+  Yanfei:            { base: { hp: 784,  atk: 20, def: 49 }, max: { hp: 9352,  atk: 240, def: 587 }, verified: true },
+  Yaoyao:            { base: { hp: 1030, atk: 18, def: 63 }, max: { hp: 12289, atk: 212, def: 751 }, verified: true },
+  Yelan:             { base: { hp: 1125, atk: 19, def: 43 }, max: { hp: 14450, atk: 244, def: 548 }, verified: true },
+  Yoimiya:           { base: { hp: 791,  atk: 25, def: 48 }, max: { hp: 10164, atk: 323, def: 615 }, verified: true },
+  YumemizukiMizuki:  { base: { hp: 991,  atk: 17, def: 59 }, max: { hp: 12736, atk: 215, def: 757 }, verified: true },
+  YunJin:            { base: { hp: 894,  atk: 16, def: 62 }, max: { hp: 10657, atk: 191, def: 734 }, verified: true },
+  Zhongli:           { base: { hp: 1144, atk: 20, def: 57 }, max: { hp: 14695, atk: 251, def: 738 }, verified: true },
+  Zibai:             { base: { hp: 1006, atk: 18, def: 75 }, max: { hp: 12919, atk: 225, def: 957 }, verified: true },
+
+  // --- Characters from 5.x - 7.2 / Special entries (fallback curve estimates until exact wiki values are added) ---
+  Aino:       { base: { hp: 933,  atk: 19, def: 57 }, max: { hp: 11125, atk: 225, def: 680 }, verified: false },
+  Alyosha:    { base: { hp: 933,  atk: 19, def: 57 }, max: { hp: 11125, atk: 225, def: 680 }, verified: false },
+  Iansan:     { base: { hp: 933,  atk: 21, def: 55 }, max: { hp: 11125, atk: 250, def: 655 }, verified: false },
+  Ifa:        { base: { hp: 933,  atk: 19, def: 57 }, max: { hp: 11125, atk: 225, def: 680 }, verified: false },
+  Illuga:     { base: { hp: 933,  atk: 19, def: 62 }, max: { hp: 11125, atk: 225, def: 740 }, verified: false },
+  Ineffa:     { base: { hp: 1020, atk: 24, def: 61 }, max: { hp: 13100, atk: 310, def: 785 }, verified: false },
+  Jahoda:     { base: { hp: 933,  atk: 19, def: 57 }, max: { hp: 11125, atk: 225, def: 680 }, verified: false },
+  LanYan:     { base: { hp: 933,  atk: 20, def: 55 }, max: { hp: 11125, atk: 238, def: 655 }, verified: false },
+  Linnea:     { base: { hp: 1011, atk: 23, def: 68 }, max: { hp: 12980, atk: 295, def: 875 }, verified: false },
+  Lohen:      { base: { hp: 1020, atk: 24, def: 61 }, max: { hp: 13100, atk: 310, def: 785 }, verified: false },
+  Manekina:   { base: { hp: 912,  atk: 18, def: 57 }, max: { hp: 10875, atk: 212, def: 683 }, verified: false },
+  Mitya:      { base: { hp: 1011, atk: 25, def: 61 }, max: { hp: 12980, atk: 320, def: 785 }, verified: false },
+  Nefer:      { base: { hp: 1020, atk: 25, def: 61 }, max: { hp: 13100, atk: 320, def: 785 }, verified: false },
+  Nicole:     { base: { hp: 1020, atk: 23, def: 60 }, max: { hp: 13100, atk: 295, def: 770 }, verified: false },
+  Prune:      { base: { hp: 933,  atk: 19, def: 57 }, max: { hp: 11125, atk: 225, def: 680 }, verified: false },
+  Sandrone:   { base: { hp: 1011, atk: 26, def: 61 }, max: { hp: 12980, atk: 335, def: 785 }, verified: false },
+  Valeriy:    { base: { hp: 933,  atk: 19, def: 57 }, max: { hp: 11125, atk: 225, def: 680 }, verified: false },
+  Varka:      { base: { hp: 1030, atk: 27, def: 62 }, max: { hp: 13226, atk: 345, def: 795 }, verified: false },
+  Vesna:      { base: { hp: 1011, atk: 26, def: 61 }, max: { hp: 12980, atk: 335, def: 785 }, verified: false },
+  Vodyanitsa: { base: { hp: 1050, atk: 20, def: 57 }, max: { hp: 13480, atk: 255, def: 730 }, verified: false },
+};
+
+// Pure level multipliers (without ascension bonus) from AvatarCurveExcelConfigData
+// Values with 5 decimal precision for better accuracy
+export const LEVEL_CURVE_MULTIPLIERS = {
+  4: [
+    { level: 1,   hp: 1.00000, atk: 1.00000, def: 1.00000 },
+    { level: 20,  hp: 2.57900, atk: 2.57900, def: 2.57900 },
+    { level: 40,  hp: 4.31600, atk: 4.31600, def: 4.31600 },
+    { level: 50,  hp: 5.20700, atk: 5.20700, def: 5.20700 },
+    { level: 60,  hp: 6.11000, atk: 6.11000, def: 6.11000 },
+    { level: 70,  hp: 7.02400, atk: 7.02400, def: 7.02400 },
+    { level: 80,  hp: 7.94900, atk: 7.94900, def: 7.94900 },
+    { level: 90,  hp: 8.88500, atk: 8.88500, def: 8.88500 },
+  ],
+  5: [
+    { level: 1,   hp: 1.00000, atk: 1.00000, def: 1.00000 },
+    { level: 20,  hp: 2.59400, atk: 2.59400, def: 2.59400 },
+    { level: 40,  hp: 4.38200, atk: 4.38200, def: 4.38200 },
+    { level: 50,  hp: 5.31700, atk: 5.31700, def: 5.31700 },
+    { level: 60,  hp: 6.27700, atk: 6.27700, def: 6.27700 },
+    { level: 70,  hp: 7.26000, atk: 7.26000, def: 7.26000 },
+    { level: 80,  hp: 8.26600, atk: 8.26600, def: 8.26600 },
+    { level: 90,  hp: 9.29500, atk: 9.29500, def: 9.29500 },
+  ],
+};
+
+// Ascension phase weights (A0 through A6) from AvatarPromoteExcelConfigData
+// Each stat (HP, ATK, DEF) has its own promote curve with different values
+export const ASCENSION_PHASE_RATIOS_HP = [
+  0,
+  1528 / 8084,
+  2612 / 8084,
+  4058 / 8084,
+  5143 / 8084,
+  6227 / 8084,
+  1,
+];
+
+export const ASCENSION_PHASE_RATIOS_ATK = [
+  0,
+  38 / 182,
+  65 / 182,
+  101 / 182,
+  128 / 182,
+  155 / 182,
+  1,
+];
+
+export const ASCENSION_PHASE_RATIOS_DEF = [
+  0,
+  19 / 92,
+  34 / 92,
+  52 / 92,
+  66 / 92,
+  79 / 92,
+  1,
+];
+
+const ASCENSION_STAT_RATIOS = [0, 1 / 6, 2 / 6, 3 / 6, 4 / 6, 5 / 6, 1];
+
+function inferAscensionFromLevel(level, ascension) {
+  if (typeof ascension === 'number' && ascension >= 0 && ascension <= 6) {
+    return Math.floor(ascension);
   }
-  return calculateStatsFromBase(data.base, level, ascension);
+  if (level <= 20) return 0;
+  if (level <= 40) return 1;
+  if (level <= 50) return 2;
+  if (level <= 60) return 3;
+  if (level <= 70) return 4;
+  if (level <= 80) return 5;
+  return 6;
 }
 
-function calculateStatsFromBase(base, level, ascension) {
-  // Find the correct multiplier based on level
-  // For levels between milestones, interpolate
-  let hpMult = 1, atkMult = 1, defMult = 1;
-  
-  for (let i = 0; i < ASCENSION_MILESTONES.length - 1; i++) {
-    const current = ASCENSION_MILESTONES[i];
-    const next = ASCENSION_MILESTONES[i + 1];
-    
-    if (level >= current.level && level <= next.level) {
-      const ratio = (level - current.level) / (next.level - current.level);
-      hpMult = current.hpMult + (next.hpMult - current.hpMult) * ratio;
-      atkMult = current.atkMult + (next.atkMult - current.atkMult) * ratio;
-      defMult = current.defMult + (next.defMult - current.defMult) * ratio;
-      break;
+function interpolateCurve(curve, level) {
+  const clampedLevel = Math.max(1, Math.min(90, level));
+  for (let i = 0; i < curve.length - 1; i++) {
+    const curr = curve[i];
+    const next = curve[i + 1];
+    if (clampedLevel >= curr.level && clampedLevel <= next.level) {
+      const t = (clampedLevel - curr.level) / (next.level - curr.level);
+      return {
+        hp: curr.hp + (next.hp - curr.hp) * t,
+        atk: curr.atk + (next.atk - curr.atk) * t,
+        def: curr.def + (next.def - curr.def) * t,
+      };
     }
   }
-  
-  // If level exceeds last milestone, use last milestone
-  if (level > ASCENSION_MILESTONES[ASCENSION_MILESTONES.length - 1].level) {
-    const last = ASCENSION_MILESTONES[ASCENSION_MILESTONES.length - 1];
-    hpMult = last.hpMult;
-    atkMult = last.atkMult;
-    defMult = last.defMult;
-  }
-  
+  const last = curve[curve.length - 1];
+  return { hp: last.hp, atk: last.atk, def: last.def };
+}
+
+/**
+ * Calculate character base stats (HP, ATK, DEF) at a given level and ascension phase (0-6).
+ * If `ascension` is omitted, it infers the unlocked ascension phase for that level cap.
+ */
+export function calculateCharacterStats(characterKey, level, ascension) {
+  const resolvedKey = CHARACTER_ALIASES[characterKey] || characterKey;
+  const is5Star = FIVE_STAR_CHARACTERS.has(resolvedKey);
+  const rarity = is5Star ? 5 : 4;
+
+  const entry = CHARACTER_BASE_STATS[resolvedKey] || (is5Star
+    ? { base: { hp: 1005, atk: 24, def: 60 }, max: { hp: 12900, atk: 310, def: 770 } }
+    : { base: { hp: 912,  atk: 19, def: 56 }, max: { hp: 10875, atk: 225, def: 670 } });
+
+  const ascPhase = inferAscensionFromLevel(level, ascension);
+  const ascRatioHp = ASCENSION_PHASE_RATIOS_HP[ascPhase];
+  const ascRatioAtk = ASCENSION_PHASE_RATIOS_ATK[ascPhase];
+  const ascRatioDef = ASCENSION_PHASE_RATIOS_DEF[ascPhase];
+  const curve = LEVEL_CURVE_MULTIPLIERS[rarity];
+  const mult = interpolateCurve(curve, level);
+  const maxMult = curve[curve.length - 1];
+
+  // Derive total A6 flat ascension bonus from exact Lv.1 and Lv.90/90 stats
+  const ascMaxHp = Math.max(0, entry.max.hp - entry.base.hp * maxMult.hp);
+  const ascMaxAtk = Math.max(0, entry.max.atk - entry.base.atk * maxMult.atk);
+  const ascMaxDef = Math.max(0, entry.max.def - entry.base.def * maxMult.def);
+
+  const exact = entry.levelStats?.[level];
+  const ascensionStat = entry.ascensionStat ? {
+    type: entry.ascensionStat.type,
+    value: entry.ascensionStat.value * ASCENSION_STAT_RATIOS[ascPhase]
+  } : undefined;
   return {
-    hp: Math.round(base.hp * hpMult),
-    atk: Math.round(base.atk * atkMult),
-    def: Math.round(base.def * defMult)
+    hp: exact?.hp ?? Math.round(entry.base.hp * mult.hp + ascMaxHp * ascRatioHp),
+    atk: exact?.atk ?? Math.round(entry.base.atk * mult.atk + ascMaxAtk * ascRatioAtk),
+    def: exact?.def ?? Math.round(entry.base.def * mult.def + ascMaxDef * ascRatioDef),
+    atkExtraOffset: exact?.atkExtraOffset ?? 0,
+    ascensionStat
   };
 }

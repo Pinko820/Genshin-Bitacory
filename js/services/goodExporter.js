@@ -4,8 +4,14 @@ import { GOOD_WEAPON_NAMES } from '../../data/weapons.js';
 import {
   GOOD_ARTIFACT_SET_NAMES, GOOD_CHARACTER_NAMES, GOOD_CHARACTER_METADATA
 } from '../../data/goodNames.js';
-import { calculateCharacterStats, FIVE_STAR_CHARACTERS } from '../../data/characterBaseStats.js';
-import { calculateWeaponStats, getWeaponStatsByKey } from '../../data/weaponBaseStats.js';
+import { FIVE_STAR_CHARACTERS } from '../../data/characterBaseStats.js';
+import { calculateWeaponStats } from '../../data/weaponBaseStats.js';
+import {
+  calculateBuildStats,
+  computeSetBonuses,
+  computeDerivedAnalysis,
+  calculateArtifactMainStat
+} from './buildCalculator.js';
 
 const GOOD_SLOTS = {
   Flor: 'flower',
@@ -77,6 +83,7 @@ export class GOODExportError extends Error {
     super(message);
     this.name = 'GOODExportError';
   }
+
 }
 
 function goodLevel(value) {
@@ -140,34 +147,6 @@ function goodCharacterKey(character) {
   if (!GOOD_CHARACTER_KEY_SET.has(key))
     throw new GOODExportError(`No se reconoce el personaje "${clean}" para GOOD.`);
   return key;
-}
-
-/**
- * Calcula el valor principal aproximado de un artefacto seg�n su stat, nivel y rareza.
- * Basado en f�rmulas est�ndar de Genshin Impact.
- */
-function calcMainStat(statKey, level, rarity) {
-  // Valores base por rareza en nivel 0
-  const baseByRarity = {
-    3: { hp: 299, hp_: 4.1, atk: 19, atk_: 4.1, def: 19, def_: 5.1, eleMas: 19, enerRech_: 4.5, critRate_: 3.1, critDMG_: 6.2, heal_: 3.5 },
-    4: { hp: 399, hp_: 4.7, atk: 23, atk_: 4.7, def: 23, def_: 5.8, eleMas: 21, enerRech_: 5.2, critRate_: 3.5, critDMG_: 7.0, heal_: 3.9 },
-    5: { hp: 478, hp_: 5.3, atk: 28, atk_: 5.3, def: 28, def_: 6.6, eleMas: 23, enerRech_: 5.8, critRate_: 3.9, critDMG_: 7.8, heal_: 4.7 }
-  };
-
-  // Incremento por nivel (aproximado)
-  const incPerLevel = {
-    hp: 24.5, hp_: 0.34, atk: 1.6, atk_: 0.34, def: 1.6, def_: 0.42,
-    eleMas: 1.7, enerRech_: 0.4, critRate_: 0.28, critDMG_: 0.56, heal_: 0.28,
-    pyro_dmg_: 0.34, hydro_dmg_: 0.34, electro_dmg_: 0.34, cryo_dmg_: 0.34,
-    anemo_dmg_: 0.34, geo_dmg_: 0.34, dendro_dmg_: 0.34, physical_dmg_: 0.34
-  };
-
-  const base = baseByRarity[rarity] || baseByRarity[5];
-  const inc = incPerLevel[statKey] || 0;
-  const baseVal = base[statKey] || 0;
-  const effectiveLevel = level > 0 ? level : 0;
-
-  return Math.round(baseVal + inc * effectiveLevel);
 }
 
 export function buildGOODExport(characters, options = {}) {
@@ -350,10 +329,7 @@ export function parseGOODImport(rawObj) {
     const charAscension = n(c.ascension) || 0;
     const maxLvl = ASCENSION_MAX_LEVEL[charAscension] ?? 90;
     const nivel = `${charLevel}/${maxLvl}`;
-    
-    // Calculate base stats from character level
-    const baseStats = calculateCharacterStats(rawKey, charLevel, charAscension);
-    
+
     // Match location: exact key, or Traveler alias, or empty location (assign to first/only char)
     const matchesLocation = loc => {
       if (!loc) return charEntries.length === 1 || charIndex === 0;
@@ -379,77 +355,87 @@ export function parseGOODImport(rawObj) {
       };
     }
 
-    const artefactos = artifacts
-      .filter(a => matchesLocation(a?.location))
-      .map(a => {
-        const goodMainStatKey = a.mainStatKey || 'hp';
-        const mainStatKey = GOOD_TO_STAT[goodMainStatKey] || goodMainStatKey || 'Vida';
-        // Calcular valor principal basado en nivel, rareza y tipo de stat (aprox. Genshin)
-        const lvl = n(a.level) || 0;
-        const rar = [3, 4, 5].includes(n(a.rarity)) ? n(a.rarity) : 5;
-        const mainStatValue = a.mainStatValue ?? a.value ?? calcMainStat(goodMainStatKey, lvl, rar);
+    const artefactsGOOD = artifacts.filter(a => matchesLocation(a?.location));
 
-        return {
-          ranura: GOOD_TO_SLOT[a.slotKey] || 'Flor',
-          conjunto: GOOD_KEY_TO_SET.get(a.setKey) || a.setKey,
-          rareza: rar,
-          nivel: lvl,
-          principal: {
-            tipo: mainStatKey,
-            valor: mainStatValue
-          },
-          secundarias: (Array.isArray(a.substats) ? a.substats : [])
-            .filter(s => s?.key)
-            .map(s => ({
-              tipo: GOOD_TO_STAT[s.key] || s.key,
-              valor: n(s.value)
-            }))
-        };
-      });
+    const artefactos = artefactsGOOD.map(a => {
+      const goodMainStatKey = a.mainStatKey || 'hp';
+      const mainStatKey = GOOD_TO_STAT[goodMainStatKey] || goodMainStatKey || 'Vida';
+      const lvl = n(a.level) || 0;
+      const rar = [3, 4, 5].includes(n(a.rarity)) ? n(a.rarity) : 5;
+      const mainStatValue = a.mainStatValue ?? a.value ?? calculateArtifactMainStat(goodMainStatKey, lvl, rar);
 
-    // Default values for derived fields
+      // Generate artifact name from set + slot
+      const setName = GOOD_KEY_TO_SET.get(a.setKey) || a.setKey;
+      const slotName = GOOD_TO_SLOT[a.slotKey] || 'Flor';
+      const artifactName = `${slotName} del ${setName}`;
+
+      return {
+        ranura: slotName,
+        nombre: artifactName,
+        conjunto: setName,
+        rareza: rar,
+        nivel: lvl,
+        principal: {
+          tipo: mainStatKey,
+          valor: mainStatValue
+        },
+        secundarias: (Array.isArray(a.substats) ? a.substats : [])
+          .filter(s => s?.key)
+          .map(s => ({
+            tipo: GOOD_TO_STAT[s.key] || s.key,
+            valor: n(s.value)
+          }))
+      };
+    });
+
+    // Prepare weapon object for calculator
+    const weaponForCalc = arma ? {
+      key: equippedWeapon.key,
+      nombre: arma.nombre,
+      nivel: n(arma.nivel?.split('/')[0]) || 1,
+      ascension: n(arma.nivel?.split('/')[1]) ? goodAscension(arma.nivel) : 0
+    } : null;
+
+    // Calculate full build stats using the new calculator
+    const fullStats = calculateBuildStats({
+      characterKey: rawKey,
+      level: charLevel,
+      ascension: charAscension,
+      weapon: weaponForCalc,
+      artifacts: artefactsGOOD
+    });
+
+    // Compute set bonuses
+    const { conjuntosActivos } = computeSetBonuses(artefactsGOOD);
+
+    // Compute derived analysis
+    const analisis = computeDerivedAnalysis(fullStats, artefactsGOOD);
+
+    // Generate UUID if not provided
+    const characterId = c.id || crypto.randomUUID();
+
     const is5Star = FIVE_STAR_CHARACTERS.has(rawKey);
-    const defaultAmistad = is5Star ? 6 : 4; // Rough defaults
     const defaultPerfil = 'personalizado';
 
     return {
-      ...(c.id ? { id: c.id } : {}),
+      id: characterId,
       nombre,
       elemento: c.elemento || metadata.elemento || travelerElement || 'Anemo',
       rareza: c.rareza ?? metadata.rareza ?? (is5Star ? 5 : 4),
       nivel,
       constelacion: n(c.constellation),
-      amistad: defaultAmistad,
       aquelarres: [],
       talentos: {
         normal: n(c.talent?.auto) || 1,
         elemental: n(c.talent?.skill) || 1,
         definitiva: n(c.talent?.burst) || 1
       },
-      atributos: {
-        vida: { base: baseStats.hp, extra: 0 },
-        ataque: { base: baseStats.atk, extra: 0 },
-        defensa: { base: baseStats.def, extra: 0 },
-        maestria: 0,
-        probCrit: 5,
-        danoCrit: 50,
-        recarga: 100,
-        bonos: []
-      },
+      atributos: fullStats,
       ...(arma ? { arma } : {}),
       ...(artefactos.length ? { artefactos } : {}),
       perfil: defaultPerfil,
-      conjuntosActivos: {
-        version: 1,
-        tipo: 'sin_bono',
-        patron: '0',
-        equipadas: 0,
-        maxPiezas: 0,
-        sinConjunto: ['Flor', 'Pluma', 'Reloj', 'Cáliz', 'Tiara'],
-        conjuntos: [],
-        bonosActivos: [],
-        sueltas: []
-      }
+      conjuntosActivos,
+      analisis
     };
   });
 }
