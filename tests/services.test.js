@@ -9,6 +9,7 @@ import {
 } from '../js/services/cloud/queue.js';
 import { calculateArtifactMainStat, calculateBuildStats } from '../js/services/buildCalculator.js';
 import { calculateWeaponStats } from '../data/weaponBaseStats.js';
+import { ASCENSION_STAT_RATIOS } from '../data/characterBaseStats.js';
 
 // Stub mínimo de localStorage para Node (el servicio guarda el patrón de exportación).
 const mem = new Map();
@@ -319,6 +320,25 @@ test('calculateArtifactMainStat respeta la rareza del artefacto', () => {
 	assert.equal(calculateArtifactMainStat('pyro_dmg_', 20, 5), 46.6);
 });
 
+test('ratios de estadística de ascensión mantienen el valor entre A3 y A4', () => {
+	assert.deepEqual(ASCENSION_STAT_RATIOS, [0, 1 / 4, 1 / 2, 1 / 2, 1 / 2, 3 / 4, 1]);
+	assert.equal(28.8 * ASCENSION_STAT_RATIOS[3], 14.4);
+	assert.equal(28.8 * ASCENSION_STAT_RATIOS[4], 14.4);
+});
+
+test('mainstats 5 estrella tienen entradas exactas por nivel para flor y reloj', () => {
+	assert.equal(calculateArtifactMainStat('hp', 8, 5), 1190);
+	assert.equal(calculateArtifactMainStat('hp_', 12, 5), 30);
+	assert.deepEqual(
+		Array.from({ length: 21 }, (_, level) => calculateArtifactMainStat('hp', level, 5)),
+		[717,717,717,717,954,954,954,954,1190,1190,1190,1190,1427,1427,1427,1427,1664,1664,1664,1664,4780]
+	);
+	assert.deepEqual(
+		Array.from({ length: 21 }, (_, level) => calculateArtifactMainStat('hp_', level, 5)),
+		[7,7,7,7,15.5,15.5,15.5,15.5,22.8,22.8,22.8,22.8,30,30,30,30,38.7,38.7,38.7,38.7,46.6]
+	);
+});
+
 test('Espina de Hierro usa sus estadísticas exactas en nivel 70', () => {
 	const stats = calculateWeaponStats('IronSting', 70, 4);
 
@@ -361,11 +381,10 @@ test('Nilou nivel 60 coincide con valores reales del juego', () => {
 		]
 	});
 
-	// Valores reales del juego: Base 9850 + Extra 18076 = Total 27926
-	// (Pequeña diferencia de 44 HP vs juego por redondeo interno del juego)
+	// Fórmula plana: flor y demás HP plano se suman después del porcentaje sobre el HP base.
 	assert.equal(stats.vida.base, 9850);
-	assert.equal(stats.vida.extra, 18076);
-	assert.equal(stats.vida.base + stats.vida.extra, 27926);
+	assert.equal(stats.vida.extra, 17455);
+	assert.equal(stats.vida.base + stats.vida.extra, 27305);
 	assert.equal(stats.ataque.base, 537);
 	assert.equal(stats.ataque.extra, 193);
 	assert.equal(stats.ataque.base + stats.ataque.extra, 730);

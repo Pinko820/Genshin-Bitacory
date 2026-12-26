@@ -108,7 +108,8 @@ export const CHARACTER_BASE_STATS = {
     max: { hp: 15185, atk: 230, def: 729 },
     ascensionStat: { type: 'hp_', value: 28.8 },
     levelStats: {
-      60: { hp: 9850, atk: 149, def: 473, atkExtraOffset: -1 }
+      60: { hp: 9850, atk: 149, def: 473, atkExtraOffset: -1 },
+      70: { hp: 10593, atk: 160, def: 509 }
     },
     verified: true
   },
@@ -231,7 +232,9 @@ export const ASCENSION_PHASE_RATIOS_DEF = [
   1,
 ];
 
-const ASCENSION_STAT_RATIOS = [0, 1 / 6, 2 / 6, 3 / 6, 4 / 6, 5 / 6, 1];
+// Ascension stat bonuses unlock/increase at phases 1, 2, 5 and 6.
+// Phases 3 and 4 retain the phase-2 value.
+export const ASCENSION_STAT_RATIOS = [0, 1 / 4, 1 / 2, 1 / 2, 1 / 2, 3 / 4, 1];
 
 function inferAscensionFromLevel(level, ascension) {
   if (typeof ascension === 'number' && ascension >= 0 && ascension <= 6) {
