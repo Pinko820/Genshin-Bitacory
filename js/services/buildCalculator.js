@@ -67,6 +67,12 @@ export function calculateArtifactMainStat(statKey, level, rarity = 5) {
   if (!values) return 0;
 
   const effectiveLevel = Math.max(0, Math.min(20, Math.floor(level)));
+  if (values.length > 6) {
+    const raw = values[effectiveLevel];
+    return statKey.endsWith('_') || statKey === 'eleMas'
+      ? Math.round(raw * 10) / 10
+      : Math.round(raw);
+  }
   const milestoneIndex = effectiveLevel === 20 ? 5 : Math.floor(effectiveLevel / 4);
   const raw = values[milestoneIndex];
 
@@ -119,10 +125,24 @@ const ARTIFACT_MAIN_STAT_MILESTONES = {
     dendro_dmg_: [5.8, 12.9, 18.9, 25.0, 32.3, 38.9]
   },
   5: {
-    hp: [717, 954, 1190, 1427, 1664, 4780],
+    hp: [
+      717, 717, 717, 717,
+      954, 954, 954, 954,
+      1190, 1190, 1190, 1190,
+      1427, 1427, 1427, 1427,
+      1664, 1664, 1664, 1664,
+      4780
+    ],
     atk: [47, 62, 78, 94, 109, 311],
     def: [47, 62, 78, 94, 109, 584],
-    hp_: [7.0, 15.5, 22.8, 30.0, 38.7, 46.6],
+    hp_: [
+      7.0, 7.0, 7.0, 7.0,
+      15.5, 15.5, 15.5, 15.5,
+      22.8, 22.8, 22.8, 22.8,
+      30.0, 30.0, 30.0, 30.0,
+      38.7, 38.7, 38.7, 38.7,
+      46.6
+    ],
     atk_: [7.0, 15.5, 22.8, 30.0, 38.7, 46.6],
     def_: [8.7, 19.4, 28.4, 37.4, 48.4, 58.3],
     eleMas: [28, 65, 93, 121, 159, 187],
@@ -367,9 +387,6 @@ export function calculateBuildStats({ characterKey, level, ascension, weapon, ar
     physical_dmg_: 0, pyro_dmg_: 0, hydro_dmg_: 0, electro_dmg_: 0,
     cryo_dmg_: 0, anemo_dmg_: 0, geo_dmg_: 0, dendro_dmg_: 0
   };
-  // Track flower main stat HP separately (gets HP% bonus in game)
-  let flowerMainStatHp = 0;
-
   const elementalDmgKeys = ['pyro_dmg_', 'hydro_dmg_', 'electro_dmg_', 'cryo_dmg_', 'anemo_dmg_', 'geo_dmg_', 'dendro_dmg_', 'physical_dmg_'];
 
   artifacts.forEach(a => {
@@ -379,11 +396,6 @@ export function calculateBuildStats({ characterKey, level, ascension, weapon, ar
     if (mainStatKey in artifactStats) {
       artifactStats[mainStatKey] += mainStatValue;
     }
-    // Track flower main stat HP separately
-    if (a.slotKey === 'flower' && mainStatKey === 'hp') {
-      flowerMainStatHp = mainStatValue;
-    }
-
     // Substats
     (a.substats || []).forEach(s => {
       if (s.key in artifactStats) {
@@ -417,12 +429,11 @@ export function calculateBuildStats({ characterKey, level, ascension, weapon, ar
   const atkBase = baseStats.atk + weaponAtk;
   const defBase = baseStats.def;
 
-  // Game formula: (Base HP + Flower Main Stat HP) * (1 + HP%) + Other Flat HP (substats)
-  // artifactStats.hp contains ALL flat HP (flower main + substats), so subtract flower main to get substat flat HP
-  const substatFlatHp = artifactStats.hp - flowerMainStatHp;
-  const hpExtra = Math.round((hpBase + flowerMainStatHp) * (artifactStats.hp_ / 100)) + substatFlatHp;
-  const atkExtra = Math.round(atkBase * (artifactStats.atk_ / 100)) + artifactStats.atk + (baseStats.atkExtraOffset || 0);
-  const defExtra = Math.round(defBase * (artifactStats.def_ / 100)) + artifactStats.def;
+  // Flat HP, including the flower main stat, is added after the HP percentage
+  // is applied only to character/weapon base HP.
+  const hpExtra = Math.round(hpBase * (artifactStats.hp_ / 100) + artifactStats.hp);
+  const atkExtra = Math.round(atkBase * (artifactStats.atk_ / 100) + artifactStats.atk + (baseStats.atkExtraOffset || 0));
+  const defExtra = Math.round(defBase * (artifactStats.def_ / 100) + artifactStats.def);
 
   // Crit stats
   const probCrit = 5 + artifactStats.critRate_;
