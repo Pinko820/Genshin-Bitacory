@@ -277,14 +277,14 @@ test('parseImport calcula correctamente el build GOOD de Amber', () => {
 
 	assert.equal(amber.nivel, '50/60');
 	// Updated values after HP formula fix (game mechanics: flower main stat HP gets HP% bonus, substat flat HP does not)
-	assert.deepEqual(amber.atributos.vida, { base: 5342, extra: 1220 });
+	assert.deepEqual(amber.atributos.vida, { base: 5342, extra: 1828 });
 	assert.deepEqual(amber.atributos.ataque, { base: 395, extra: 246 });
 	assert.deepEqual(amber.atributos.defensa, { base: 349, extra: 62 });
 	assert.equal(amber.atributos.maestria, 129);
 	assert.equal(amber.atributos.probCrit, 13.2);
 	assert.equal(amber.atributos.danoCrit, 71);
 	assert.equal(amber.atributos.recarga, 105.8);
-	assert.deepEqual(amber.atributos.bonos, [{ tipo: 'Bono de Daño Pyro', valor: 7 }]);
+	assert.deepEqual(amber.atributos.bonos, [{ tipo: 'Bono de Daño Pyro', valor: 21.4 }]);
 
 	assert.equal(amber.arma.ataqueBase, 266);
 	assert.equal(amber.arma.subestadistica.tipo, 'ATQ %');
@@ -294,7 +294,7 @@ test('parseImport calcula correctamente el build GOOD de Amber', () => {
 	const exported = JSON.parse(buildAIExport([amber], 'json'));
 	const analisis = exported.personajes[0].analisis;
 	// Updated values after HP formula fix (game mechanics)
-	assert.equal(analisis.vida, 6562);
+	assert.equal(analisis.vida, 7170);
 	assert.equal(analisis.ataque, 641);
 	assert.equal(analisis.defensa, 411);
 	assert.equal(analisis.cv, 28);
@@ -329,14 +329,22 @@ test('ratios de estadística de ascensión mantienen el valor entre A3 y A4', ()
 test('mainstats 5 estrella tienen entradas exactas por nivel para flor y reloj', () => {
 	assert.equal(calculateArtifactMainStat('hp', 8, 5), 1190);
 	assert.equal(calculateArtifactMainStat('hp_', 12, 5), 30);
+	// Tras la corrección: progresión lineal nivel por nivel (sin truncamiento entre hitos
+	// ni salto desfasado 16→20). Se preservan los hitos 0/4/8/12/16/20 y se interpola el resto.
+	const hp5 = Array.from({ length: 21 }, (_, level) => calculateArtifactMainStat('hp', level, 5));
+	const hp5_ = Array.from({ length: 21 }, (_, level) => calculateArtifactMainStat('hp_', level, 5));
 	assert.deepEqual(
-		Array.from({ length: 21 }, (_, level) => calculateArtifactMainStat('hp', level, 5)),
-		[717,717,717,717,954,954,954,954,1190,1190,1190,1190,1427,1427,1427,1427,1664,1664,1664,1664,4780]
+		[0, 4, 8, 12, 16, 20].map(l => hp5[l]),
+		[717, 954, 1190, 1427, 1664, 4780]
 	);
 	assert.deepEqual(
-		Array.from({ length: 21 }, (_, level) => calculateArtifactMainStat('hp_', level, 5)),
-		[7,7,7,7,15.5,15.5,15.5,15.5,22.8,22.8,22.8,22.8,30,30,30,30,38.7,38.7,38.7,38.7,46.6]
+		[0, 4, 8, 12, 16, 20].map(l => hp5_[l]),
+		[7, 15.5, 22.8, 30, 38.7, 46.6]
 	);
+	assert.equal(hp5[6], 1072); // nivel 6 interpola entre 4 (954) y 8 (1190), no repite el hito 4
+	assert.equal(hp5_[6], 19.2);
+	assert.deepEqual(hp5.slice(17, 20), [2443, 3222, 4001]); // 17-19 suben de 1664 a 4780, sin salto ni meseta
+	assert.equal(hp5[20], 4780);
 });
 
 test('Espina de Hierro usa sus estadísticas exactas en nivel 70', () => {

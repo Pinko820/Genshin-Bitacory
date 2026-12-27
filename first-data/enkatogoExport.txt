@@ -1,0 +1,1697 @@
+{
+    "format": "GOOD",
+    "version": 2,
+    "source": "Enka.Network",
+    "characters": [
+        {
+            "key": "TravelerCryo",
+            "level": 90,
+            "ascension": 6,
+            "talent": {
+                "auto": 5,
+                "skill": 6,
+                "burst": 9
+            },
+            "constellation": 5
+        },
+        {
+            "key": "KamisatoAyaka",
+            "level": 80,
+            "ascension": 5,
+            "talent": {
+                "auto": 6,
+                "skill": 6,
+                "burst": 8
+            },
+            "constellation": 0
+        },
+        {
+            "key": "Clorinde",
+            "level": 80,
+            "ascension": 5,
+            "talent": {
+                "auto": 2,
+                "skill": 6,
+                "burst": 6
+            },
+            "constellation": 0
+        },
+        {
+            "key": "Diluc",
+            "level": 80,
+            "ascension": 5,
+            "talent": {
+                "auto": 4,
+                "skill": 8,
+                "burst": 8
+            },
+            "constellation": 1
+        },
+        {
+            "key": "Anastasya",
+            "level": 70,
+            "ascension": 4,
+            "talent": {
+                "auto": 1,
+                "skill": 2,
+                "burst": 6
+            },
+            "constellation": 0
+        },
+        {
+            "key": "Shenhe",
+            "level": 70,
+            "ascension": 4,
+            "talent": {
+                "auto": 1,
+                "skill": 6,
+                "burst": 6
+            },
+            "constellation": 0
+        },
+        {
+            "key": "Baizhu",
+            "level": 70,
+            "ascension": 4,
+            "talent": {
+                "auto": 1,
+                "skill": 6,
+                "burst": 3
+            },
+            "constellation": 0
+        },
+        {
+            "key": "Vodyanitsa",
+            "level": 70,
+            "ascension": 4,
+            "talent": {
+                "auto": 1,
+                "skill": 4,
+                "burst": 3
+            },
+            "constellation": 0
+        },
+        {
+            "key": "Furina",
+            "level": 70,
+            "ascension": 4,
+            "talent": {
+                "auto": 1,
+                "skill": 6,
+                "burst": 6
+            },
+            "constellation": 0
+        },
+        {
+            "key": "Nilou",
+            "level": 70,
+            "ascension": 4,
+            "talent": {
+                "auto": 1,
+                "skill": 3,
+                "burst": 3
+            },
+            "constellation": 0
+        },
+        {
+            "key": "SangonomiyaKokomi",
+            "level": 70,
+            "ascension": 4,
+            "talent": {
+                "auto": 1,
+                "skill": 6,
+                "burst": 5
+            },
+            "constellation": 0
+        }
+    ],
+    "artifacts": [
+        {
+            "setKey": "DisenchantmentInDeepShadow",
+            "slotKey": "flower",
+            "rarity": 5,
+            "level": 12,
+            "mainStatKey": "hp",
+            "location": "Traveler",
+            "substats": [
+                {
+                    "key": "def_",
+                    "value": 6.6
+                },
+                {
+                    "key": "critRate_",
+                    "value": 3.9
+                },
+                {
+                    "key": "hp_",
+                    "value": 8.7
+                },
+                {
+                    "key": "enerRech_",
+                    "value": 9.7
+                }
+            ],
+            "lock": false
+        },
+        {
+            "setKey": "DisenchantmentInDeepShadow",
+            "slotKey": "plume",
+            "rarity": 5,
+            "level": 12,
+            "mainStatKey": "atk",
+            "location": "Traveler",
+            "substats": [
+                {
+                    "key": "critRate_",
+                    "value": 3.1
+                },
+                {
+                    "key": "def_",
+                    "value": 16.0
+                },
+                {
+                    "key": "atk_",
+                    "value": 4.1
+                },
+                {
+                    "key": "hp",
+                    "value": 239.0
+                }
+            ],
+            "lock": false
+        },
+        {
+            "setKey": "Lavawalker",
+            "slotKey": "sands",
+            "rarity": 5,
+            "level": 13,
+            "mainStatKey": "atk_",
+            "location": "Traveler",
+            "substats": [
+                {
+                    "key": "hp_",
+                    "value": 4.1
+                },
+                {
+                    "key": "def_",
+                    "value": 12.4
+                },
+                {
+                    "key": "critRate_",
+                    "value": 6.2
+                },
+                {
+                    "key": "hp",
+                    "value": 239.0
+                }
+            ],
+            "lock": false
+        },
+        {
+            "setKey": "DisenchantmentInDeepShadow",
+            "slotKey": "goblet",
+            "rarity": 5,
+            "level": 16,
+            "mainStatKey": "atk_",
+            "location": "Traveler",
+            "substats": [
+                {
+                    "key": "atk",
+                    "value": 45.0
+                },
+                {
+                    "key": "eleMas",
+                    "value": 16.0
+                },
+                {
+                    "key": "critDMG_",
+                    "value": 7.8
+                },
+                {
+                    "key": "enerRech_",
+                    "value": 10.4
+                }
+            ],
+            "lock": false
+        },
+        {
+            "setKey": "DisenchantmentInDeepShadow",
+            "slotKey": "circlet",
+            "rarity": 4,
+            "level": 16,
+            "mainStatKey": "critDMG_",
+            "location": "Traveler",
+            "substats": [
+                {
+                    "key": "atk_",
+                    "value": 4.2
+                },
+                {
+                    "key": "def",
+                    "value": 30.0
+                },
+                {
+                    "key": "hp",
+                    "value": 359.0
+                },
+                {
+                    "key": "hp_",
+                    "value": 3.3
+                }
+            ],
+            "lock": false
+        },
+        {
+            "setKey": "BlizzardStrayer",
+            "slotKey": "flower",
+            "rarity": 5,
+            "level": 16,
+            "mainStatKey": "hp",
+            "location": "KamisatoAyaka",
+            "substats": [
+                {
+                    "key": "atk_",
+                    "value": 8.7
+                },
+                {
+                    "key": "def_",
+                    "value": 5.8
+                },
+                {
+                    "key": "atk",
+                    "value": 18.0
+                },
+                {
+                    "key": "critDMG_",
+                    "value": 17.1
+                }
+            ],
+            "lock": false
+        },
+        {
+            "setKey": "BlizzardStrayer",
+            "slotKey": "plume",
+            "rarity": 5,
+            "level": 20,
+            "mainStatKey": "atk",
+            "location": "KamisatoAyaka",
+            "substats": [
+                {
+                    "key": "enerRech_",
+                    "value": 16.2
+                },
+                {
+                    "key": "critRate_",
+                    "value": 2.7
+                },
+                {
+                    "key": "critDMG_",
+                    "value": 14.0
+                },
+                {
+                    "key": "def_",
+                    "value": 13.1
+                }
+            ],
+            "lock": false
+        },
+        {
+            "setKey": "BlizzardStrayer",
+            "slotKey": "sands",
+            "rarity": 5,
+            "level": 16,
+            "mainStatKey": "atk_",
+            "location": "KamisatoAyaka",
+            "substats": [
+                {
+                    "key": "eleMas",
+                    "value": 23.0
+                },
+                {
+                    "key": "def",
+                    "value": 37.0
+                },
+                {
+                    "key": "hp",
+                    "value": 239.0
+                },
+                {
+                    "key": "hp_",
+                    "value": 13.4
+                }
+            ],
+            "lock": false
+        },
+        {
+            "setKey": "BlizzardStrayer",
+            "slotKey": "goblet",
+            "rarity": 5,
+            "level": 16,
+            "mainStatKey": "cryo_dmg_",
+            "location": "KamisatoAyaka",
+            "substats": [
+                {
+                    "key": "enerRech_",
+                    "value": 18.8
+                },
+                {
+                    "key": "atk_",
+                    "value": 4.7
+                },
+                {
+                    "key": "hp_",
+                    "value": 9.3
+                },
+                {
+                    "key": "critRate_",
+                    "value": 3.5
+                }
+            ],
+            "lock": false
+        },
+        {
+            "setKey": "FragmentOfHarmonicWhimsy",
+            "slotKey": "circlet",
+            "rarity": 5,
+            "level": 20,
+            "mainStatKey": "critDMG_",
+            "location": "KamisatoAyaka",
+            "substats": [
+                {
+                    "key": "critRate_",
+                    "value": 10.1
+                },
+                {
+                    "key": "enerRech_",
+                    "value": 11.0
+                },
+                {
+                    "key": "atk_",
+                    "value": 5.8
+                },
+                {
+                    "key": "def_",
+                    "value": 11.7
+                }
+            ],
+            "lock": false
+        },
+        {
+            "setKey": "FragmentOfHarmonicWhimsy",
+            "slotKey": "flower",
+            "rarity": 5,
+            "level": 17,
+            "mainStatKey": "hp",
+            "location": "Clorinde",
+            "substats": [
+                {
+                    "key": "atk_",
+                    "value": 9.9
+                },
+                {
+                    "key": "critDMG_",
+                    "value": 12.4
+                },
+                {
+                    "key": "critRate_",
+                    "value": 6.2
+                },
+                {
+                    "key": "def",
+                    "value": 16.0
+                }
+            ],
+            "lock": false
+        },
+        {
+            "setKey": "FragmentOfHarmonicWhimsy",
+            "slotKey": "plume",
+            "rarity": 5,
+            "level": 16,
+            "mainStatKey": "atk",
+            "location": "Clorinde",
+            "substats": [
+                {
+                    "key": "enerRech_",
+                    "value": 16.8
+                },
+                {
+                    "key": "eleMas",
+                    "value": 21.0
+                },
+                {
+                    "key": "atk_",
+                    "value": 9.3
+                },
+                {
+                    "key": "def",
+                    "value": 39.0
+                }
+            ],
+            "lock": false
+        },
+        {
+            "setKey": "FragmentOfHarmonicWhimsy",
+            "slotKey": "sands",
+            "rarity": 5,
+            "level": 16,
+            "mainStatKey": "atk_",
+            "location": "Clorinde",
+            "substats": [
+                {
+                    "key": "def_",
+                    "value": 11.7
+                },
+                {
+                    "key": "critRate_",
+                    "value": 3.9
+                },
+                {
+                    "key": "hp",
+                    "value": 508.0
+                },
+                {
+                    "key": "atk",
+                    "value": 37.0
+                }
+            ],
+            "lock": false
+        },
+        {
+            "setKey": "FragmentOfHarmonicWhimsy",
+            "slotKey": "goblet",
+            "rarity": 5,
+            "level": 16,
+            "mainStatKey": "electro_dmg_",
+            "location": "Clorinde",
+            "substats": [
+                {
+                    "key": "eleMas",
+                    "value": 19.0
+                },
+                {
+                    "key": "def",
+                    "value": 44.0
+                },
+                {
+                    "key": "atk",
+                    "value": 53.0
+                },
+                {
+                    "key": "enerRech_",
+                    "value": 9.1
+                }
+            ],
+            "lock": false
+        },
+        {
+            "setKey": "HuskOfOpulentDreams",
+            "slotKey": "circlet",
+            "rarity": 5,
+            "level": 12,
+            "mainStatKey": "critRate_",
+            "location": "Clorinde",
+            "substats": [
+                {
+                    "key": "hp_",
+                    "value": 9.9
+                },
+                {
+                    "key": "hp",
+                    "value": 209.0
+                },
+                {
+                    "key": "atk_",
+                    "value": 4.7
+                },
+                {
+                    "key": "critDMG_",
+                    "value": 13.2
+                }
+            ],
+            "lock": false
+        },
+        {
+            "setKey": "CrimsonWitchOfFlames",
+            "slotKey": "flower",
+            "rarity": 5,
+            "level": 12,
+            "mainStatKey": "hp",
+            "location": "Diluc",
+            "substats": [
+                {
+                    "key": "eleMas",
+                    "value": 21.0
+                },
+                {
+                    "key": "atk",
+                    "value": 37.0
+                },
+                {
+                    "key": "atk_",
+                    "value": 8.2
+                },
+                {
+                    "key": "critRate_",
+                    "value": 3.1
+                }
+            ],
+            "lock": false
+        },
+        {
+            "setKey": "CrimsonWitchOfFlames",
+            "slotKey": "plume",
+            "rarity": 5,
+            "level": 12,
+            "mainStatKey": "atk",
+            "location": "Diluc",
+            "substats": [
+                {
+                    "key": "def",
+                    "value": 23.0
+                },
+                {
+                    "key": "atk_",
+                    "value": 5.8
+                },
+                {
+                    "key": "eleMas",
+                    "value": 58.0
+                },
+                {
+                    "key": "critDMG_",
+                    "value": 5.4
+                }
+            ],
+            "lock": false
+        },
+        {
+            "setKey": "CrimsonWitchOfFlames",
+            "slotKey": "sands",
+            "rarity": 5,
+            "level": 12,
+            "mainStatKey": "atk_",
+            "location": "Diluc",
+            "substats": [
+                {
+                    "key": "hp",
+                    "value": 209.0
+                },
+                {
+                    "key": "enerRech_",
+                    "value": 10.4
+                },
+                {
+                    "key": "critRate_",
+                    "value": 3.5
+                },
+                {
+                    "key": "atk",
+                    "value": 37.0
+                }
+            ],
+            "lock": false
+        },
+        {
+            "setKey": "MarechausseeHunter",
+            "slotKey": "goblet",
+            "rarity": 5,
+            "level": 8,
+            "mainStatKey": "pyro_dmg_",
+            "location": "Diluc",
+            "substats": [
+                {
+                    "key": "critDMG_",
+                    "value": 6.2
+                },
+                {
+                    "key": "enerRech_",
+                    "value": 6.5
+                },
+                {
+                    "key": "atk",
+                    "value": 35.0
+                },
+                {
+                    "key": "eleMas",
+                    "value": 21.0
+                }
+            ],
+            "lock": false
+        },
+        {
+            "setKey": "CrimsonWitchOfFlames",
+            "slotKey": "circlet",
+            "rarity": 5,
+            "level": 12,
+            "mainStatKey": "critRate_",
+            "location": "Diluc",
+            "substats": [
+                {
+                    "key": "atk",
+                    "value": 37.0
+                },
+                {
+                    "key": "def",
+                    "value": 44.0
+                },
+                {
+                    "key": "atk_",
+                    "value": 4.7
+                },
+                {
+                    "key": "hp",
+                    "value": 269.0
+                }
+            ],
+            "lock": false
+        },
+        {
+            "setKey": "ShimenawasReminiscence",
+            "slotKey": "flower",
+            "rarity": 5,
+            "level": 12,
+            "mainStatKey": "hp",
+            "location": "Anastasya",
+            "substats": [
+                {
+                    "key": "def_",
+                    "value": 16.0
+                },
+                {
+                    "key": "atk_",
+                    "value": 5.8
+                },
+                {
+                    "key": "eleMas",
+                    "value": 19.0
+                },
+                {
+                    "key": "critDMG_",
+                    "value": 6.2
+                }
+            ],
+            "lock": false
+        },
+        {
+            "setKey": "ShimenawasReminiscence",
+            "slotKey": "plume",
+            "rarity": 5,
+            "level": 12,
+            "mainStatKey": "atk",
+            "location": "Anastasya",
+            "substats": [
+                {
+                    "key": "critDMG_",
+                    "value": 14.8
+                },
+                {
+                    "key": "hp_",
+                    "value": 10.5
+                },
+                {
+                    "key": "def",
+                    "value": 23.0
+                },
+                {
+                    "key": "enerRech_",
+                    "value": 6.5
+                }
+            ],
+            "lock": false
+        },
+        {
+            "setKey": "WanderersTroupe",
+            "slotKey": "sands",
+            "rarity": 5,
+            "level": 12,
+            "mainStatKey": "atk_",
+            "location": "Anastasya",
+            "substats": [
+                {
+                    "key": "atk",
+                    "value": 29.0
+                },
+                {
+                    "key": "critRate_",
+                    "value": 6.6
+                },
+                {
+                    "key": "critDMG_",
+                    "value": 14.0
+                },
+                {
+                    "key": "enerRech_",
+                    "value": 6.5
+                }
+            ],
+            "lock": false
+        },
+        {
+            "setKey": "GladiatorsFinale",
+            "slotKey": "goblet",
+            "rarity": 5,
+            "level": 8,
+            "mainStatKey": "atk_",
+            "location": "Anastasya",
+            "substats": [
+                {
+                    "key": "eleMas",
+                    "value": 37.0
+                },
+                {
+                    "key": "atk",
+                    "value": 19.0
+                },
+                {
+                    "key": "def_",
+                    "value": 6.6
+                },
+                {
+                    "key": "def",
+                    "value": 39.0
+                }
+            ],
+            "lock": false
+        },
+        {
+            "setKey": "GladiatorsFinale",
+            "slotKey": "circlet",
+            "rarity": 5,
+            "level": 12,
+            "mainStatKey": "critRate_",
+            "location": "Anastasya",
+            "substats": [
+                {
+                    "key": "atk",
+                    "value": 14.0
+                },
+                {
+                    "key": "critDMG_",
+                    "value": 23.3
+                },
+                {
+                    "key": "atk_",
+                    "value": 5.3
+                },
+                {
+                    "key": "def",
+                    "value": 19.0
+                }
+            ],
+            "lock": false
+        },
+        {
+            "setKey": "ShimenawasReminiscence",
+            "slotKey": "flower",
+            "rarity": 5,
+            "level": 12,
+            "mainStatKey": "hp",
+            "location": "Shenhe",
+            "substats": [
+                {
+                    "key": "atk_",
+                    "value": 5.3
+                },
+                {
+                    "key": "def_",
+                    "value": 12.4
+                },
+                {
+                    "key": "def",
+                    "value": 37.0
+                },
+                {
+                    "key": "enerRech_",
+                    "value": 11.0
+                }
+            ],
+            "lock": false
+        },
+        {
+            "setKey": "ShimenawasReminiscence",
+            "slotKey": "plume",
+            "rarity": 5,
+            "level": 12,
+            "mainStatKey": "atk",
+            "location": "Shenhe",
+            "substats": [
+                {
+                    "key": "hp",
+                    "value": 478.0
+                },
+                {
+                    "key": "hp_",
+                    "value": 5.8
+                },
+                {
+                    "key": "critRate_",
+                    "value": 7.8
+                },
+                {
+                    "key": "critDMG_",
+                    "value": 14.8
+                }
+            ],
+            "lock": false
+        },
+        {
+            "setKey": "GladiatorsFinale",
+            "slotKey": "sands",
+            "rarity": 5,
+            "level": 12,
+            "mainStatKey": "atk_",
+            "location": "Shenhe",
+            "substats": [
+                {
+                    "key": "def_",
+                    "value": 7.3
+                },
+                {
+                    "key": "def",
+                    "value": 58.0
+                },
+                {
+                    "key": "critDMG_",
+                    "value": 7.8
+                },
+                {
+                    "key": "enerRech_",
+                    "value": 5.8
+                }
+            ],
+            "lock": false
+        },
+        {
+            "setKey": "MaidenBeloved",
+            "slotKey": "goblet",
+            "rarity": 5,
+            "level": 12,
+            "mainStatKey": "atk_",
+            "location": "Shenhe",
+            "substats": [
+                {
+                    "key": "critRate_",
+                    "value": 3.9
+                },
+                {
+                    "key": "def_",
+                    "value": 7.3
+                },
+                {
+                    "key": "atk",
+                    "value": 35.0
+                },
+                {
+                    "key": "enerRech_",
+                    "value": 11.0
+                }
+            ],
+            "lock": false
+        },
+        {
+            "setKey": "GladiatorsFinale",
+            "slotKey": "circlet",
+            "rarity": 5,
+            "level": 18,
+            "mainStatKey": "atk_",
+            "location": "Shenhe",
+            "substats": [
+                {
+                    "key": "def",
+                    "value": 35.0
+                },
+                {
+                    "key": "hp",
+                    "value": 747.0
+                },
+                {
+                    "key": "def_",
+                    "value": 7.3
+                },
+                {
+                    "key": "atk",
+                    "value": 18.0
+                }
+            ],
+            "lock": false
+        },
+        {
+            "setKey": "TenacityOfTheMillelith",
+            "slotKey": "flower",
+            "rarity": 5,
+            "level": 16,
+            "mainStatKey": "hp",
+            "location": "Baizhu",
+            "substats": [
+                {
+                    "key": "enerRech_",
+                    "value": 6.5
+                },
+                {
+                    "key": "hp_",
+                    "value": 18.7
+                },
+                {
+                    "key": "critDMG_",
+                    "value": 5.4
+                },
+                {
+                    "key": "atk_",
+                    "value": 5.8
+                }
+            ],
+            "lock": false
+        },
+        {
+            "setKey": "DeepwoodMemories",
+            "slotKey": "plume",
+            "rarity": 5,
+            "level": 4,
+            "mainStatKey": "atk",
+            "location": "Baizhu",
+            "substats": [
+                {
+                    "key": "enerRech_",
+                    "value": 5.8
+                },
+                {
+                    "key": "def",
+                    "value": 16.0
+                },
+                {
+                    "key": "hp_",
+                    "value": 5.8
+                },
+                {
+                    "key": "hp",
+                    "value": 239.0
+                }
+            ],
+            "lock": false
+        },
+        {
+            "setKey": "DeepwoodMemories",
+            "slotKey": "sands",
+            "rarity": 5,
+            "level": 4,
+            "mainStatKey": "enerRech_",
+            "location": "Baizhu",
+            "substats": [
+                {
+                    "key": "hp",
+                    "value": 299.0
+                },
+                {
+                    "key": "atk",
+                    "value": 18.0
+                },
+                {
+                    "key": "critDMG_",
+                    "value": 5.4
+                },
+                {
+                    "key": "hp_",
+                    "value": 4.1
+                }
+            ],
+            "lock": false
+        },
+        {
+            "setKey": "DeepwoodMemories",
+            "slotKey": "goblet",
+            "rarity": 5,
+            "level": 12,
+            "mainStatKey": "hp_",
+            "location": "Baizhu",
+            "substats": [
+                {
+                    "key": "critRate_",
+                    "value": 6.2
+                },
+                {
+                    "key": "eleMas",
+                    "value": 37.0
+                },
+                {
+                    "key": "hp",
+                    "value": 269.0
+                },
+                {
+                    "key": "atk",
+                    "value": 16.0
+                }
+            ],
+            "lock": false
+        },
+        {
+            "setKey": "DeepwoodMemories",
+            "slotKey": "circlet",
+            "rarity": 5,
+            "level": 12,
+            "mainStatKey": "hp_",
+            "location": "Baizhu",
+            "substats": [
+                {
+                    "key": "def",
+                    "value": 21.0
+                },
+                {
+                    "key": "critDMG_",
+                    "value": 14.0
+                },
+                {
+                    "key": "enerRech_",
+                    "value": 5.8
+                },
+                {
+                    "key": "eleMas",
+                    "value": 40.0
+                }
+            ],
+            "lock": false
+        },
+        {
+            "setKey": "TenacityOfTheMillelith",
+            "slotKey": "flower",
+            "rarity": 5,
+            "level": 8,
+            "mainStatKey": "hp",
+            "location": "Vodyanitsa",
+            "substats": [
+                {
+                    "key": "atk_",
+                    "value": 4.7
+                },
+                {
+                    "key": "def",
+                    "value": 19.0
+                },
+                {
+                    "key": "eleMas",
+                    "value": 37.0
+                },
+                {
+                    "key": "atk",
+                    "value": 33.0
+                }
+            ],
+            "lock": false
+        },
+        {
+            "setKey": "TenacityOfTheMillelith",
+            "slotKey": "plume",
+            "rarity": 5,
+            "level": 0,
+            "mainStatKey": "atk",
+            "location": "Vodyanitsa",
+            "substats": [
+                {
+                    "key": "enerRech_",
+                    "value": 5.2
+                },
+                {
+                    "key": "critRate_",
+                    "value": 3.9
+                },
+                {
+                    "key": "hp",
+                    "value": 269.0
+                },
+                {
+                    "key": "atk_",
+                    "value": 4.7
+                }
+            ],
+            "lock": false
+        },
+        {
+            "setKey": "TenacityOfTheMillelith",
+            "slotKey": "sands",
+            "rarity": 4,
+            "level": 0,
+            "mainStatKey": "hp_",
+            "location": "Vodyanitsa",
+            "substats": [
+                {
+                    "key": "atk_",
+                    "value": 4.2
+                },
+                {
+                    "key": "eleMas",
+                    "value": 13.0
+                }
+            ],
+            "lock": false
+        },
+        {
+            "setKey": "GoldenTroupe",
+            "slotKey": "goblet",
+            "rarity": 5,
+            "level": 12,
+            "mainStatKey": "hp_",
+            "location": "Vodyanitsa",
+            "substats": [
+                {
+                    "key": "def",
+                    "value": 37.0
+                },
+                {
+                    "key": "atk_",
+                    "value": 9.3
+                },
+                {
+                    "key": "enerRech_",
+                    "value": 9.7
+                },
+                {
+                    "key": "critDMG_",
+                    "value": 7.8
+                }
+            ],
+            "lock": false
+        },
+        {
+            "setKey": "TenacityOfTheMillelith",
+            "slotKey": "circlet",
+            "rarity": 5,
+            "level": 8,
+            "mainStatKey": "hp_",
+            "location": "Vodyanitsa",
+            "substats": [
+                {
+                    "key": "enerRech_",
+                    "value": 9.1
+                },
+                {
+                    "key": "atk",
+                    "value": 14.0
+                },
+                {
+                    "key": "atk_",
+                    "value": 4.1
+                },
+                {
+                    "key": "critDMG_",
+                    "value": 7.8
+                }
+            ],
+            "lock": false
+        },
+        {
+            "setKey": "GoldenTroupe",
+            "slotKey": "flower",
+            "rarity": 5,
+            "level": 12,
+            "mainStatKey": "hp",
+            "location": "Furina",
+            "substats": [
+                {
+                    "key": "critDMG_",
+                    "value": 7.8
+                },
+                {
+                    "key": "def",
+                    "value": 56.0
+                },
+                {
+                    "key": "enerRech_",
+                    "value": 5.2
+                },
+                {
+                    "key": "critRate_",
+                    "value": 3.5
+                }
+            ],
+            "lock": false
+        },
+        {
+            "setKey": "GoldenTroupe",
+            "slotKey": "plume",
+            "rarity": 5,
+            "level": 4,
+            "mainStatKey": "atk",
+            "location": "Furina",
+            "substats": [
+                {
+                    "key": "critDMG_",
+                    "value": 5.4
+                },
+                {
+                    "key": "atk_",
+                    "value": 4.7
+                },
+                {
+                    "key": "def_",
+                    "value": 5.8
+                },
+                {
+                    "key": "hp",
+                    "value": 239.0
+                }
+            ],
+            "lock": false
+        },
+        {
+            "setKey": "MaidenBeloved",
+            "slotKey": "sands",
+            "rarity": 5,
+            "level": 12,
+            "mainStatKey": "hp_",
+            "location": "Furina",
+            "substats": [
+                {
+                    "key": "hp",
+                    "value": 598.0
+                },
+                {
+                    "key": "def_",
+                    "value": 13.1
+                },
+                {
+                    "key": "atk_",
+                    "value": 5.8
+                },
+                {
+                    "key": "eleMas",
+                    "value": 23.0
+                }
+            ],
+            "lock": false
+        },
+        {
+            "setKey": "GoldenTroupe",
+            "slotKey": "goblet",
+            "rarity": 5,
+            "level": 16,
+            "mainStatKey": "hp_",
+            "location": "Furina",
+            "substats": [
+                {
+                    "key": "atk_",
+                    "value": 5.3
+                },
+                {
+                    "key": "enerRech_",
+                    "value": 4.5
+                },
+                {
+                    "key": "eleMas",
+                    "value": 42.0
+                },
+                {
+                    "key": "hp",
+                    "value": 777.0
+                }
+            ],
+            "lock": false
+        },
+        {
+            "setKey": "GoldenTroupe",
+            "slotKey": "circlet",
+            "rarity": 5,
+            "level": 16,
+            "mainStatKey": "critRate_",
+            "location": "Furina",
+            "substats": [
+                {
+                    "key": "atk",
+                    "value": 33.0
+                },
+                {
+                    "key": "def",
+                    "value": 21.0
+                },
+                {
+                    "key": "hp_",
+                    "value": 15.2
+                },
+                {
+                    "key": "eleMas",
+                    "value": 21.0
+                }
+            ],
+            "lock": false
+        },
+        {
+            "setKey": "VourukashasGlow",
+            "slotKey": "flower",
+            "rarity": 5,
+            "level": 8,
+            "mainStatKey": "hp",
+            "location": "Nilou",
+            "substats": [
+                {
+                    "key": "hp_",
+                    "value": 5.8
+                },
+                {
+                    "key": "def_",
+                    "value": 14.6
+                },
+                {
+                    "key": "atk",
+                    "value": 18.0
+                },
+                {
+                    "key": "enerRech_",
+                    "value": 5.2
+                }
+            ],
+            "lock": false
+        },
+        {
+            "setKey": "VourukashasGlow",
+            "slotKey": "plume",
+            "rarity": 5,
+            "level": 0,
+            "mainStatKey": "atk",
+            "location": "Nilou",
+            "substats": [
+                {
+                    "key": "critRate_",
+                    "value": 2.7
+                },
+                {
+                    "key": "eleMas",
+                    "value": 23.0
+                },
+                {
+                    "key": "hp_",
+                    "value": 4.7
+                },
+                {
+                    "key": "hp",
+                    "value": 239.0
+                }
+            ],
+            "lock": false
+        },
+        {
+            "setKey": "TenacityOfTheMillelith",
+            "slotKey": "sands",
+            "rarity": 5,
+            "level": 12,
+            "mainStatKey": "hp_",
+            "location": "Nilou",
+            "substats": [
+                {
+                    "key": "atk",
+                    "value": 19.0
+                },
+                {
+                    "key": "def",
+                    "value": 60.0
+                },
+                {
+                    "key": "critDMG_",
+                    "value": 6.2
+                },
+                {
+                    "key": "eleMas",
+                    "value": 16.0
+                }
+            ],
+            "lock": false
+        },
+        {
+            "setKey": "EmblemOfSeveredFate",
+            "slotKey": "goblet",
+            "rarity": 5,
+            "level": 16,
+            "mainStatKey": "hp_",
+            "location": "Nilou",
+            "substats": [
+                {
+                    "key": "def",
+                    "value": 23.0
+                },
+                {
+                    "key": "critRate_",
+                    "value": 3.9
+                },
+                {
+                    "key": "atk_",
+                    "value": 14.6
+                },
+                {
+                    "key": "critDMG_",
+                    "value": 14.8
+                }
+            ],
+            "lock": false
+        },
+        {
+            "setKey": "TenacityOfTheMillelith",
+            "slotKey": "circlet",
+            "rarity": 5,
+            "level": 16,
+            "mainStatKey": "hp_",
+            "location": "Nilou",
+            "substats": [
+                {
+                    "key": "critDMG_",
+                    "value": 21.8
+                },
+                {
+                    "key": "atk_",
+                    "value": 5.8
+                },
+                {
+                    "key": "def_",
+                    "value": 10.9
+                },
+                {
+                    "key": "critRate_",
+                    "value": 7.0
+                }
+            ],
+            "lock": false
+        },
+        {
+            "setKey": "OceanHuedClam",
+            "slotKey": "flower",
+            "rarity": 5,
+            "level": 12,
+            "mainStatKey": "hp",
+            "location": "SangonomiyaKokomi",
+            "substats": [
+                {
+                    "key": "def",
+                    "value": 16.0
+                },
+                {
+                    "key": "enerRech_",
+                    "value": 11.7
+                },
+                {
+                    "key": "critDMG_",
+                    "value": 14.8
+                },
+                {
+                    "key": "atk",
+                    "value": 16.0
+                }
+            ],
+            "lock": false
+        },
+        {
+            "setKey": "OceanHuedClam",
+            "slotKey": "plume",
+            "rarity": 5,
+            "level": 16,
+            "mainStatKey": "atk",
+            "location": "SangonomiyaKokomi",
+            "substats": [
+                {
+                    "key": "def",
+                    "value": 21.0
+                },
+                {
+                    "key": "eleMas",
+                    "value": 56.0
+                },
+                {
+                    "key": "hp",
+                    "value": 568.0
+                },
+                {
+                    "key": "atk_",
+                    "value": 5.8
+                }
+            ],
+            "lock": false
+        },
+        {
+            "setKey": "EmblemOfSeveredFate",
+            "slotKey": "sands",
+            "rarity": 5,
+            "level": 12,
+            "mainStatKey": "hp_",
+            "location": "SangonomiyaKokomi",
+            "substats": [
+                {
+                    "key": "enerRech_",
+                    "value": 6.5
+                },
+                {
+                    "key": "eleMas",
+                    "value": 37.0
+                },
+                {
+                    "key": "hp",
+                    "value": 538.0
+                },
+                {
+                    "key": "def",
+                    "value": 21.0
+                }
+            ],
+            "lock": false
+        },
+        {
+            "setKey": "OceanHuedClam",
+            "slotKey": "goblet",
+            "rarity": 5,
+            "level": 16,
+            "mainStatKey": "hp_",
+            "location": "SangonomiyaKokomi",
+            "substats": [
+                {
+                    "key": "enerRech_",
+                    "value": 5.8
+                },
+                {
+                    "key": "critRate_",
+                    "value": 7.0
+                },
+                {
+                    "key": "atk",
+                    "value": 14.0
+                },
+                {
+                    "key": "hp",
+                    "value": 747.0
+                }
+            ],
+            "lock": false
+        },
+        {
+            "setKey": "OceanHuedClam",
+            "slotKey": "circlet",
+            "rarity": 5,
+            "level": 12,
+            "mainStatKey": "heal_",
+            "location": "SangonomiyaKokomi",
+            "substats": [
+                {
+                    "key": "hp",
+                    "value": 777.0
+                },
+                {
+                    "key": "def_",
+                    "value": 6.6
+                },
+                {
+                    "key": "critRate_",
+                    "value": 2.7
+                },
+                {
+                    "key": "def",
+                    "value": 21.0
+                }
+            ],
+            "lock": false
+        }
+    ],
+    "weapons": [
+        {
+            "key": "ExaiphanesBlade",
+            "level": 90,
+            "ascension": 6,
+            "refinement": 5,
+            "location": "Traveler",
+            "lock": false
+        },
+        {
+            "key": "AmenomaKageuchi",
+            "level": 90,
+            "ascension": 6,
+            "refinement": 1,
+            "location": "KamisatoAyaka",
+            "lock": false
+        },
+        {
+            "key": "FinaleOfTheDeep",
+            "level": 80,
+            "ascension": 6,
+            "refinement": 2,
+            "location": "Clorinde",
+            "lock": false
+        },
+        {
+            "key": "SerpentSpine",
+            "level": 60,
+            "ascension": 3,
+            "refinement": 1,
+            "location": "Diluc",
+            "lock": false
+        },
+        {
+            "key": "Rust",
+            "level": 60,
+            "ascension": 4,
+            "refinement": 1,
+            "location": "Anastasya",
+            "lock": false
+        },
+        {
+            "key": "FavoniusLance",
+            "level": 70,
+            "ascension": 5,
+            "refinement": 1,
+            "location": "Shenhe",
+            "lock": false
+        },
+        {
+            "key": "PrototypeAmber",
+            "level": 61,
+            "ascension": 4,
+            "refinement": 1,
+            "location": "Baizhu",
+            "lock": false
+        },
+        {
+            "key": "ThrillingTalesOfDragonSlayers",
+            "level": 40,
+            "ascension": 2,
+            "refinement": 5,
+            "location": "Vodyanitsa",
+            "lock": false
+        },
+        {
+            "key": "FleuveCendreFerryman",
+            "level": 80,
+            "ascension": 6,
+            "refinement": 5,
+            "location": "Furina",
+            "lock": false
+        },
+        {
+            "key": "IronSting",
+            "level": 70,
+            "ascension": 4,
+            "refinement": 1,
+            "location": "Nilou",
+            "lock": false
+        },
+        {
+            "key": "ThrillingTalesOfDragonSlayers",
+            "level": 70,
+            "ascension": 4,
+            "refinement": 5,
+            "location": "SangonomiyaKokomi",
+            "lock": false
+        }
+    ]
+}
