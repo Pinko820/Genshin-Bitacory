@@ -54,35 +54,27 @@ const STAT_KEY_BY_LABEL = Object.fromEntries(
   Object.entries(GOOD_TO_STAT).map(([key, label]) => [label, key])
 );
 /**
- * Accurate artifact main stat values per Genshin Impact formulas
- * Uses step-based progression: increases at levels 4, 8, 12, 16, 20
+ * Accurate artifact main stat values per Genshin Impact formulas.
+ * Progresión lineal nivel por nivel entre hitos del artefacto.
+ *   - 5★: niveles 0-20 (máximo en 20)
+ *   - 4★: niveles 0-16 (máximo en 16)
+ *   - 3★: niveles 0-20 (máximo en 20)
+ *
+ * Se elimina:
+ *   1) el truncamiento entre hitos (0, 4, 8, 12, 16, 20): antes los niveles
+ *      1-3 repetían el valor de 0, los 5-7 el de 4, etc.;
+ *   2) el salto desfasado entre nivel 16 y 20 de los valores planos:
+ *      ahora se interpola linealmente entre hitos contiguos.
+ *
  * @param {string} statKey - GOOD stat key (hp, hp_, atk_, etc.)
- * @param {number} level - Artifact level (0-20)
+ * @param {number} level - Artifact level (0-20 / 0-16 para 4★)
  * @param {number} rarity - Artifact rarity (3, 4, 5)
  * @returns {number} Main stat value
  */
-export function calculateArtifactMainStat(statKey, level, rarity = 5) {
-  const table = ARTIFACT_MAIN_STAT_MILESTONES[rarity] || ARTIFACT_MAIN_STAT_MILESTONES[5];
-  const values = table[statKey];
-  if (!values) return 0;
-
-  const effectiveLevel = Math.max(0, Math.min(20, Math.floor(level)));
-  if (values.length > 6) {
-    const raw = values[effectiveLevel];
-    return statKey.endsWith('_') || statKey === 'eleMas'
-      ? Math.round(raw * 10) / 10
-      : Math.round(raw);
-  }
-  const milestoneIndex = effectiveLevel === 20 ? 5 : Math.floor(effectiveLevel / 4);
-  const raw = values[milestoneIndex];
-
-  return statKey.endsWith('_') || statKey === 'eleMas'
-    ? Math.round(raw * 10) / 10
-    : Math.round(raw);
-}
-
 const ARTIFACT_MAIN_STAT_MILESTONES = {
   3: {
+    levels: [0, 4, 8, 12, 16, 20],
+    maxLevel: 20,
     hp: [299, 398, 498, 597, 697, 1990],
     atk: [19, 25, 31, 37, 44, 126],
     def: [19, 25, 31, 37, 44, 236],
@@ -104,45 +96,35 @@ const ARTIFACT_MAIN_STAT_MILESTONES = {
     dendro_dmg_: [4.7, 10.5, 15.4, 20.3, 26.2, 31.1]
   },
   4: {
-    hp: [478, 636, 795, 954, 1113, 3185],
-    atk: [28, 37, 47, 56, 65, 207],
-    def: [28, 37, 47, 56, 65, 389],
-    hp_: [5.3, 11.8, 17.3, 22.8, 29.4, 35.0],
-    atk_: [5.3, 11.8, 17.3, 22.8, 29.4, 35.0],
-    def_: [6.6, 14.7, 21.5, 28.4, 36.6, 43.7],
-    eleMas: [23, 54, 78, 101, 133, 155],
-    enerRech_: [5.8, 12.9, 18.9, 25.0, 32.3, 38.9],
-    critRate_: [3.9, 8.7, 12.7, 16.8, 21.7, 25.9],
-    critDMG_: [7.8, 17.3, 25.4, 33.5, 43.2, 51.8],
-    heal_: [4.7, 10.5, 15.4, 20.3, 26.2, 31.4],
-    physical_dmg_: [7.3, 16.2, 23.7, 31.2, 40.3, 48.6],
-    pyro_dmg_: [5.8, 12.9, 18.9, 25.0, 32.3, 38.9],
-    hydro_dmg_: [5.8, 12.9, 18.9, 25.0, 32.3, 38.9],
-    electro_dmg_: [5.8, 12.9, 18.9, 25.0, 32.3, 38.9],
-    cryo_dmg_: [5.8, 12.9, 18.9, 25.0, 32.3, 38.9],
-    anemo_dmg_: [5.8, 12.9, 18.9, 25.0, 32.3, 38.9],
-    geo_dmg_: [5.8, 12.9, 18.9, 25.0, 32.3, 38.9],
-    dendro_dmg_: [5.8, 12.9, 18.9, 25.0, 32.3, 38.9]
+    levels: [0, 4, 8, 12, 16],
+    maxLevel: 16,
+    hp: [478, 636, 795, 954, 1113],
+    atk: [28, 37, 47, 56, 65],
+    def: [28, 37, 47, 56, 65],
+    hp_: [5.3, 11.8, 17.3, 22.8, 29.4],
+    atk_: [5.3, 11.8, 17.3, 22.8, 29.4],
+    def_: [6.6, 14.7, 21.5, 28.4, 36.6],
+    eleMas: [23, 54, 78, 101, 133],
+    enerRech_: [5.8, 12.9, 18.9, 25.0, 32.3],
+    critRate_: [3.9, 8.7, 12.7, 16.8, 21.7],
+    critDMG_: [7.8, 17.3, 25.4, 33.5, 43.2],
+    heal_: [4.7, 10.5, 15.4, 20.3, 26.2],
+    physical_dmg_: [7.3, 16.2, 23.7, 31.2, 40.3],
+    pyro_dmg_: [5.8, 12.9, 18.9, 25.0, 32.3],
+    hydro_dmg_: [5.8, 12.9, 18.9, 25.0, 32.3],
+    electro_dmg_: [5.8, 12.9, 18.9, 25.0, 32.3],
+    cryo_dmg_: [5.8, 12.9, 18.9, 25.0, 32.3],
+    anemo_dmg_: [5.8, 12.9, 18.9, 25.0, 32.3],
+    geo_dmg_: [5.8, 12.9, 18.9, 25.0, 32.3],
+    dendro_dmg_: [5.8, 12.9, 18.9, 25.0, 32.3]
   },
   5: {
-    hp: [
-      717, 717, 717, 717,
-      954, 954, 954, 954,
-      1190, 1190, 1190, 1190,
-      1427, 1427, 1427, 1427,
-      1664, 1664, 1664, 1664,
-      4780
-    ],
+    levels: [0, 4, 8, 12, 16, 20],
+    maxLevel: 20,
+    hp: [717, 954, 1190, 1427, 1664, 4780],
     atk: [47, 62, 78, 94, 109, 311],
     def: [47, 62, 78, 94, 109, 584],
-    hp_: [
-      7.0, 7.0, 7.0, 7.0,
-      15.5, 15.5, 15.5, 15.5,
-      22.8, 22.8, 22.8, 22.8,
-      30.0, 30.0, 30.0, 30.0,
-      38.7, 38.7, 38.7, 38.7,
-      46.6
-    ],
+    hp_: [7.0, 15.5, 22.8, 30.0, 38.7, 46.6],
     atk_: [7.0, 15.5, 22.8, 30.0, 38.7, 46.6],
     def_: [8.7, 19.4, 28.4, 37.4, 48.4, 58.3],
     eleMas: [28, 65, 93, 121, 159, 187],
@@ -160,6 +142,38 @@ const ARTIFACT_MAIN_STAT_MILESTONES = {
     dendro_dmg_: [7.0, 15.5, 22.8, 30.0, 38.7, 46.6]
   }
 };
+
+function roundStat(raw, statKey) {
+  const isPercentOrEM = statKey.endsWith('_') || statKey === 'eleMas';
+  return isPercentOrEM ? Math.round(raw * 10) / 10 : Math.round(raw);
+}
+
+export function calculateArtifactMainStat(statKey, level, rarity = 5) {
+  const table = ARTIFACT_MAIN_STAT_MILESTONES[rarity] || ARTIFACT_MAIN_STAT_MILESTONES[5];
+  const values = table[statKey];
+  if (!values) return 0;
+
+  const { levels, maxLevel } = table;
+  const effectiveLevel = Math.max(0, Math.min(maxLevel, Math.floor(level)));
+
+  // Localiza el segmento de hitos que contiene effectiveLevel.
+  let seg = levels.length - 1;
+  for (let i = 0; i < levels.length - 1; i++) {
+    if (effectiveLevel < levels[i + 1]) {
+      seg = i;
+      break;
+    }
+  }
+
+  const l0 = levels[seg];
+  const l1 = levels[seg + 1] ?? l0;
+  const v0 = values[seg];
+  const v1 = values[seg + 1] ?? v0;
+  const t = l1 === l0 ? 0 : (effectiveLevel - l0) / (l1 - l0);
+  const raw = v0 + (v1 - v0) * t;
+
+  return roundStat(raw, statKey);
+}
 
 /**
  * Set bonus definitions: maps GOOD setKey to bonus effects

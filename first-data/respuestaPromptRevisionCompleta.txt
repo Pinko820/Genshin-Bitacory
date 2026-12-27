@@ -1,0 +1,524 @@
+Voy a comparar las tablas contra el archivo real y ejecutar ambos personajes por las rutas reales de importación/cálculo.
+
+Read , lines 1 to 30
+Completed with input: {
+  "path": "/home/desktop/Documentos/GitHub/Genshin-Bitacory/first-data/enkatogoExport.txt",
+  "view_range": [
+    1,
+    30
+  ]
+}
+
+Read , lines 520 to 620
+Completed with input: {
+  "path": "/home/desktop/Documentos/GitHub/Genshin-Bitacory/first-data/enkatogoExport.txt",
+  "view_range": [
+    520,
+    620
+  ]
+}
+
+Ran terminal command: python3 - <<'PY'
+import json
+x=json.load(open('first-data/enkatogoExport.txt'))
+for c in x['characters']:
+ if c['key'] in ('KamisatoAyaka','TravelerCryo'): print('CHAR',c)
+for w in x.get('weapons',[]):
+ if w.get('location') in ('KamisatoAyaka','TravelerCryo'): print('WEAPON',w)
+for a in x.get('artifacts',[]):
+ if a.get('location') in ('KamisatoAyaka','TravelerCryo'): print('ART',a)
+PY
+
+Ran terminal command: python3 - <<'PY'
+import json
+x=json.load(open('first-data/enkatogoExport.txt'))
+for w in x.get('weapons',[]):
+ if w.get('location','').startswith('Traveler') or w.get('location')=='': print('WEAPON',w)
+for a in x.get('artifacts',[]):
+ if a.get('location','').startswith('Traveler'): print('ART',a)
+PY
+
+Ran terminal command: python3 - <<'PY'
+import re
+s=open('data/characterBaseStats.js').read()
+start=s.index('export const CHARACTER_BASE_STATS = {')
+end=s.index('\n};',start)
+block=s[start:end]
+pat=re.compile(r'^  ([A-Za-z][A-Za-z0-9]*):',re.M)
+ms=list(pat.finditer(block))
+print('entries',len(ms))
+for i,m in enumerate(ms):
+ seg=block[m.start():ms[i+1].start() if i+1<len(ms) else len(block)]
+ if 'ascensionStat:' not in seg: print(m.group(1))
+print('WITH')
+for i,m in enumerate(ms):
+ seg=block[m.start():ms[i+1].start() if i+1<len(ms) else len(block)]
+ if 'ascensionStat:' in seg:
+  print(m.group(1),re.search(r'ascensionStat:\s*\{\s*type:\s*\'([^\']+)\'\s*,\s*value:\s*([0-9.]+)',seg).groups())
+PY
+
+Ran terminal command: node --input-type=module - <<'JS'
+import fs from 'fs';
+const s=fs.readFileSync('data/characterBaseStats.js','utf8');
+for (const name of ['KamisatoAyaka','TravelerCryo','Nilou']) {
+ const i=s.indexOf(name+':'); console.log(name, s.slice(i,i+260).split('\n').slice(0,3).join('\n'));
+}
+JS
+rg -n "TravelerCryo|KamisatoAyaka|Nilou" data/characterBaseStats.js
+
+Ran terminal command: node --input-type=module - <<'JS'
+import fs from 'fs';
+import {parseGOODImport} from './js/services/goodExporter.js';
+import {calculateCharacterStats} from './data/characterBaseStats.js';
+import {calculateWeaponStats} from './data/weaponBaseStats.js';
+import {calculateArtifactMainStat,calculateBuildStats,computeSetBonuses} from './js/services/buildCalculator.js';
+const raw=JSON.parse(fs.readFileSync('first-data/enkatogoExport.txt','utf8'));
+const imported=parseGOODImport(raw);
+for(const name of ['KamisatoAyaka','TravelerCryo']) {
+ let c=imported.find(x=>x.nombre=== (name==='KamisatoAyaka'?'Kamisato Ayaka':'Viajero Cryo') || (name==='TravelerCryo'&&x.id==='TravelerCryo'));
+ if(!c) c=imported.find(x=>x.nombre.includes(name==='TravelerCryo'?'Cryo':'Ayaka'));
+ console.log('\n==',name,'matched',c?.nombre,c?.id);
+ console.log(JSON.stringify(c?.atributos,null,2));
+ console.log('arma',JSON.stringify(c?.arma,null,2));
+ console.log('arts',JSON.stringify(c?.artefactos,null,2));
+ console.log('sets',JSON.stringify(c?.conjuntosActivos,null,2));
+}
+for(const name of ['KamisatoAyaka','TravelerCryo']) {
+ const char=raw.characters.find(c=>c.key===name);
+ const loc=name==='TravelerCryo'?'Traveler':name;
+ const arts=raw.artifacts.filter(a=>a.location===loc);
+ const weapon=raw.weapons.find(w=>w.location===loc);
+ console.log('\nRAW CALC',name,char,'weapon',weapon);
+ console.log('base',calculateCharacterStats(name,char.level,char.ascension));
+ console.log('weaponcalc',weapon&&calculateWeaponStats(weapon.key,weapon.level,weapon.ascension));
+ console.log('build',calculateBuildStats({characterKey:name,level:char.level,ascension:char.ascension,weapon:weapon?{key:weapon.key,nombre:weapon.key,nivel:weapon.level,ascension:weapon.ascension}:null,artifacts:arts}));
+ console.log('sets',computeSetBonuses(arts));
+ for(const a of arts) console.log('ART',a.slotKey,a.mainStatKey,a.level,a.rarity,'main=',a.mainStatValue??calculateArtifactMainStat(a.mainStatKey,a.level,a.rarity),'subs=',a.substats);
+}
+JS
+Tool execution failed with exit code 1
+
+Ran terminal command: node --input-type=module - <<'JS'
+import {webcrypto} from 'node:crypto'; globalThis.crypto=webcrypto;
+import fs from 'fs';
+import {parseGOODImport} from './js/services/goodExporter.js';
+import {calculateCharacterStats} from './data/characterBaseStats.js';
+import {calculateWeaponStats} from './data/weaponBaseStats.js';
+import {calculateArtifactMainStat,calculateBuildStats,computeSetBonuses} from './js/services/buildCalculator.js';
+const raw=JSON.parse(fs.readFileSync('first-data/enkatogoExport.txt','utf8'));
+const imported=parseGOODImport(raw);
+for(const name of ['KamisatoAyaka','TravelerCryo']) {
+ let c=imported.find(x=>x.nombre.includes(name==='KamisatoAyaka'?'Ayaka':'Cryo'));
+ console.log('\n==',name,'matched',c?.nombre,c?.id);
+ console.log('ATTR',JSON.stringify(c?.atributos)); console.log('WEAPON',JSON.stringify(c?.arma)); console.log('SETS',JSON.stringify(c?.conjuntosActivos));
+}
+for(const name of ['KamisatoAyaka','TravelerCryo']) {
+ const char=raw.characters.find(c=>c.key===name);
+ const loc=name==='TravelerCryo'?'Traveler':name;
+ const arts=raw.artifacts.filter(a=>a.location===loc); const weapon=raw.weapons.find(w=>w.location===loc);
+ console.log('\nRAW CALC',name,'char',char,'weapon',weapon,'base',calculateCharacterStats(name,char.level,char.ascension),'weaponcalc',weapon&&calculateWeaponStats(weapon.key,weapon.level,weapon.ascension));
+ console.log('build',calculateBuildStats({characterKey:name,level:char.level,ascension:char.ascension,weapon:weapon?{key:weapon.key,nombre:weapon.key,nivel:weapon.level,ascension:weapon.ascension}:null,artifacts:arts}));
+ console.log('sets',computeSetBonuses(arts).bonos);
+ for(const a of arts) console.log('ART',a.slotKey,a.mainStatKey,a.level,a.rarity,'main=',a.mainStatValue??calculateArtifactMainStat(a.mainStatKey,a.level,a.rarity),'subs=',a.substats);
+}
+JS
+
+Ran terminal command: node --input-type=module - <<'JS'
+import {calculateArtifactMainStat} from './js/services/buildCalculator.js';
+for(const rar of [5,4]){
+ console.log('\nRARITY',rar);
+ for(const k of ['hp','atk','def','hp_','atk_','def_','eleMas','enerRech_','critRate_','critDMG_','heal_','physical_dmg_','pyro_dmg_','hydro_dmg_','electro_dmg_','cryo_dmg_','anemo_dmg_','geo_dmg_','dendro_dmg_']){
+  const vals=[]; for(let l=0;l<=20;l++) vals.push(calculateArtifactMainStat(k,l,rar));
+  console.log(k, vals.join(','));
+ }
+}
+JS
+
+Read , lines 190 to 270
+Completed with input: {
+  "path": "/home/desktop/Documentos/GitHub/Genshin-Bitacory/data/characterBaseStats.js",
+  "view_range": [
+    190,
+    270
+  ]
+}
+
+Read , lines 150 to 205
+Completed with input: {
+  "path": "/home/desktop/Documentos/GitHub/Genshin-Bitacory/data/characterBaseStats.js",
+  "view_range": [
+    150,
+    205
+  ]
+}
+
+Ran terminal command: node --input-type=module - <<'JS'
+import {calculateCharacterStats} from './data/characterBaseStats.js';
+import {calculateWeaponStats} from './data/weaponBaseStats.js';
+for(const n of ['KamisatoAyaka','TravelerCryo']) for(const [l,a] of [[1,0],[70,4],[80,5],[90,6]]) console.log(n,l,a,calculateCharacterStats(n,l,a));
+for(const w of ['AmenomaKageuchi','ExaiphanesBlade']) for(const l of [1,70,80,90]) console.log(w,l,calculateWeaponStats(w,l,l>=70?6:0));
+JS
+
+Ran terminal command: node --input-type=module - <<'JS'
+import {webcrypto} from 'node:crypto'; globalThis.crypto=webcrypto;
+import fs from 'fs'; import {calculateCharacterStats} from './data/characterBaseStats.js'; import {calculateWeaponStats} from './data/weaponBaseStats.js'; import {calculateArtifactMainStat,calculateBuildStats,computeSetBonuses} from './js/services/buildCalculator.js';
+const raw=JSON.parse(fs.readFileSync('first-data/enkatogoExport.txt','utf8'));
+for(const name of ['KamisatoAyaka','TravelerCryo']){const c=raw.characters.find(x=>x.key===name),loc=name==='TravelerCryo'?'Traveler':name,w=raw.weapons.find(x=>x.location===loc),arts=raw.artifacts.filter(x=>x.location===loc); const sums={}; for(const a of arts){const k=a.mainStatKey,v=a.mainStatValue??calculateArtifactMainStat(k,a.level,a.rarity);sums[k]=(sums[k]||0)+v;(a.substats||[]).forEach(s=>sums[s.key]=(sums[s.key]||0)+s.value)} const ws=calculateWeaponStats(w.key,w.level,w.ascension); const map={'ATQ %':'atk_','Vida %':'hp_','DEF %':'def_','Prob. CRIT %':'critRate_','Daño CRIT %':'critDMG_','Recarga de Energía %':'enerRech_','Maestría Elemental':'eleMas'}; const wk=map[ws.subestadistica.tipo];sums[wk]=(sums[wk]||0)+ws.subestadistica.valor; for(const b of computeSetBonuses(arts).bonos){const map2={ 'Bono de Daño Cryo':'cryo_dmg_','Bono de Daño Pyro':'pyro_dmg_','Bono de Daño Hydro':'hydro_dmg_','Bono de Daño Electro':'electro_dmg_','Bono de Daño Anemo':'anemo_dmg_','Bono de Daño Geo':'geo_dmg_','Bono de Daño Dendro':'dendro_dmg_','Bono de Daño Físico':'physical_dmg_','ATQ %':'atk_','Vida %':'hp_','DEF %':'def_','Prob. CRIT %':'critRate_','Daño CRIT %':'critDMG_','Maestría Elemental':'eleMas','Recarga de Energía %':'enerRech_' };const k=map2[b.tipo];sums[k]=(sums[k]||0)+b.valor;} console.log(name,'base',calculateCharacterStats(name,c.level,c.ascension),'weapon',ws,'aggregate',sums,'final',calculateBuildStats({characterKey:name,level:c.level,ascension:c.ascension,weapon:{key:w.key,nombre:w.key,nivel:w.level,ascension:w.ascension},artifacts:arts}),'sets',computeSetBonuses(arts).bonos)}
+JS
+
+## Resultado resumido
+
+- `enkatogoExport.txt` se pudo leer y contiene ambas builds.
+- `parseGOODImport()` tuvo que ejecutarse con `crypto` disponible; Node 18 no exponía `crypto.randomUUID()` global en el script de prueba.
+- Este repositorio no contiene una fuente externa verificable contra Enka/HoYoLAB. Por tanto puedo auditar consistencia interna y señalar tablas claramente incompatibles, pero no certifico **todos** los máximos contra el juego sin una fuente externa adjunta.
+- Se encontraron problemas estructurales relevantes:
+  - solo Nilou tiene `ascensionStat`;
+  - las curvas de armas son materialmente sospechosas;
+  - el app no modela pasivas de armas ni varios 4p completos;
+  - varios personajes futuros tienen `verified: false` o valores estimados.
+
+---
+
+## 1. `ascensionStat` faltantes
+
+Solo Nilou tiene `ascensionStat`:
+
+```js
+Nilou: { type: 'hp_', value: 28.8 }
+```
+
+Los siguientes 122 personajes/personas/entries no tienen definido `ascensionStat`:
+
+```text
+TravelerAnemo, TravelerGeo, TravelerElectro, TravelerDendro,
+TravelerHydro, TravelerPyro, TravelerCryo,
+Albedo, Alhaitham, Aloy, Amber, AratakiItto, Arlecchino, Baizhu,
+Barbara, Beidou, Bennett, Candace, Charlotte, Chasca, Chevreuse,
+Chiori, Chongyun, Clorinde, Collei, Cyno, Dehya, Diluc, Diona,
+Dori, Emilie, Eula, Faruzan, Fischl, Freminet, Furina, Gaming,
+Ganyu, Gorou, HuTao, Jean, Kachina, KaedeharaKazuha, Kaeya,
+KamisatoAyaka, KamisatoAyato, Kaveh, Keqing, Kinich, Kirara,
+Klee, KujouSara, KukiShinobu, Layla, Lisa, Lynette, Lyney,
+Mavuika, Mika, Mona, Mualani, Nahida, Navia, Neuvillette,
+Ningguang, Noelle, Odette, Ororon, Qiqi, RaidenShogun, Razor,
+Rosaria, SangonomiyaKokomi, Sayu, Sethos, Shenhe, ShikanoinHeizou,
+Sigewinne, Skirk, Sucrose, Tartaglia, Thoma, Tighnari, Varesa,
+Venti, Wanderer, Wriothesley, Xiangling, Xianyun, Xiao, Xilonen,
+Xingqiu, Xinyan, YaeMiko, Yanfei, Yaoyao, Yelan, Yoimiya,
+YumemizukiMizuki, YunJin, Zhongli, Zibai, Aino, Alyosha, Iansan,
+Ifa, Illuga, Ineffa, Jahoda, LanYan, Linnea, Lohen, Manekina,
+Mitya, Nefer, Nicole, Prune, Sandrone, Valeriy, Varka, Vesna,
+Vodyanitsa
+```
+
+En el juego, los personajes de esta tabla deberían tener una estadística de ascensión; la ausencia no significa que no exista, sino que la app no la representa.
+
+Casos relevantes:
+
+- Kamisato Ayaka: Cryo DMG% +28.8% a fase 6.
+- TravelerCryo: ATK +24% a fase 6, si corresponde al bono estándar de los Travelers.
+- Ambos están ausentes en `CHARACTER_BASE_STATS`.
+
+### Máximos relevantes
+
+Los siguientes valores coinciden con los conocidos niveles 90/90 habituales:
+
+```text
+KamisatoAyaka:
+  HP 12858, ATK 342, DEF 784
+
+TravelerCryo:
+  HP 10875, ATK 212, DEF 683
+```
+
+Al menos los valores máximos usados por el app para estos dos personajes son plausibles y coinciden con tablas estándar conocidas. No puedo afirmar una coincidencia externa completa para los 123 entries basándome solo en el repositorio.
+
+También hay 17 entries posteriores marcados `verified: false`, con comentarios de “fallback estimates” o datos aún no verificados. Para esos personajes no hay base suficiente en el repositorio para una auditoría externa fiable.
+
+---
+
+## 2. Curvas e interpolación
+
+### Personajes
+
+`calculateCharacterStats()`:
+
+1. calcula el multiplicador de curva;
+2. deriva la bonificación máxima de ascensión:
+   ```js
+   ascMax = max - baseLv1 * curve90;
+   ```
+3. añade el porcentaje de fase de ascensión;
+4. redondea cada stat final.
+
+Interpolación:
+
+```js
+t = (level - curr.level) / (next.level - curr.level);
+value = curr + (next - curr) * t;
+```
+
+Es lineal y produce los puntos de curva esperados en los niveles clave.
+
+Valores calculados:
+
+| Personaje | Nv. | HP app | ATK app | DEF app |
+|---|---:|---:|---:|---:|
+| Ayaka | 1 | 1001 | 27 | 61 |
+| Ayaka | 70 | 9528 | 260 | 599 |
+| Ayaka | 80 | 11012 | 301 | 691 |
+| Ayaka | 90 | 12858 | 342 | 784 |
+| TravelerCryo | 1 | 912 | 18 | 57 |
+| TravelerCryo | 70 | 8147 | 162 | 524 |
+| TravelerCryo | 80 | 9386 | 187 | 603 |
+| TravelerCryo | 90 | 10875 | 212 | 683 |
+
+Estos valores son consistentes con los datos base y curvas 5★/Traveler del repositorio.
+
+### Armas
+
+`calculateWeaponStats()` usa curvas con:
+
+```js
+baseAttack = round(baseAttack90 * interpolación)
+substat = round(baseSubstat90 * interpolaciónSubstat * 10) / 10
+```
+
+La interpolación es lineal, pero las tablas son sospechosas.
+
+Ejemplos:
+
+- Amenoma Lv1: ATK 37, pero un arma 4★ Lv1 debería rondar aproximadamente 42.
+- Amenoma Lv20: la curva da 88, pero valores reales típicos de espada 4★ alrededor de Lv20 rondan 109.
+- Amenoma Lv70: app 345; debería revisarse; el valor estándar esperado ronda 335.
+- Amenoma Lv80: app 395/396, probablemente cercano.
+- Exáifanes Lv20: app 99; esto parece claramente incompatible con el ATK real de un arma 5★ Lv20.
+- Exáifanes Lv70/80: app 413/515, plausibles.
+
+La curva 4★ comienza con:
+
+```text
+[1, 0.082], [20, 0.194], [40, 0.337], [50, 0.522],
+[60, 0.661], [70, 0.761], [80, 0.871], [90, 1]
+```
+
+Los valores de bajo nivel no parecen iguales a las curvas reales de armas del juego. La curva 5★ también tiene valores anormalmente bajos en niveles 20/40/60 en comparación con las curvas habituales.
+
+Conclusión: las curvas de armas deben considerarse incorrectas o incompletas hasta compararlas con datos oficiales/HoYoLAB.
+
+---
+
+## 3. Tabla de artefactos
+
+La tabla usada por `js/services/buildCalculator.js` tiene este comportamiento:
+
+- para arrays con más de 6 entradas, indexación directa por nivel;
+- para 5★ `hp` y `hp_` tienen 21 entradas;
+- para el resto usa hitos `[0,4,8,12,16,20]`;
+- para niveles 1–19 usa el valor del hito inferior, no interpolación.
+
+### 5★
+
+| Stat | Lv.0 | Lv.4 | Lv.8 | Lv.12 | Lv.16 | Lv.20 |
+|---|---:|---:|---:|---:|---:|---:|
+| HP plano | 717 | 954 | 1190 | 1427 | 1664 | 4780 |
+| ATK plano | 47 | 62 | 78 | 94 | 109 | 311 |
+| DEF plano | 47 | 62 | 78 | 94 | 109 | 584 |
+| HP% | 7.0 | 15.5 | 22.8 | 30.0 | 38.7 | 46.6 |
+| ATK% | 7.0 | 15.5 | 22.8 | 30.0 | 38.7 | 46.6 |
+| DEF% | 8.7 | 19.4 | 28.4 | 37.4 | 48.4 | 58.3 |
+| EM | 28 | 65 | 93 | 121 | 159 | 187 |
+| ER% | 7.8 | 17.3 | 25.4 | 33.5 | 43.2 | 51.8 |
+| CRIT Rate% | 4.7 | 10.4 | 15.2 | 20.1 | 26.0 | 31.1 |
+| CRIT DMG% | 9.3 | 20.7 | 30.4 | 40.1 | 51.9 | 62.2 |
+| Healing% | 5.4 | 12.0 | 17.6 | 23.2 | 30.0 | 35.9 |
+| Physical DMG% | 8.7 | 19.4 | 28.4 | 37.4 | 48.4 | 58.3 |
+| Elemental DMG% | 7.0 | 15.5 | 22.8 | 30.0 | 38.7 | 46.6 |
+
+Comportamiento exacto niveles 0–20:
+
+- `hp`: `717,717,717,717,954,954,954,954,1190,1190,1190,1190,1427,1427,1427,1427,1664,1664,1664,1664,4780`
+- `hp_`: `7,7,7,7,15.5,15.5,15.5,15.5,22.8,22.8,22.8,22.8,30,30,30,30,38.7,38.7,38.7,38.7,46.6`
+
+Para el resto de stats 5★, los niveles 1–3 repiten 0, 5–7 repiten 4, etc., y 20 usa el valor máximo.
+
+### 4★
+
+| Stat | Lv.0 | Lv.4 | Lv.8 | Lv.12 | Lv.16 | Lv.20 |
+|---|---:|---:|---:|---:|---:|---:|
+| HP plano | 478 | 636 | 795 | 954 | 1113 | 3185 |
+| ATK plano | 28 | 37 | 47 | 56 | 65 | 207 |
+| DEF plano | 28 | 37 | 47 | 56 | 65 | 389 |
+| HP% | 5.3 | 11.8 | 17.3 | 22.8 | 29.4 | 35.0 |
+| ATK% | 5.3 | 11.8 | 17.3 | 22.8 | 29.4 | 35.0 |
+| DEF% | 6.6 | 14.7 | 21.5 | 28.4 | 36.6 | 43.7 |
+| EM | 23 | 54 | 78 | 101 | 133 | 155 |
+| ER% | 5.8 | 12.9 | 18.9 | 25.0 | 32.3 | 38.9 |
+| CRIT Rate% | 3.9 | 8.7 | 12.7 | 16.8 | 21.7 | 25.9 |
+| CRIT DMG% | 7.8 | 17.3 | 25.4 | 33.5 | 43.2 | 51.8 |
+| Healing% | 4.7 | 10.5 | 15.4 | 20.3 | 26.2 | 31.4 |
+| Physical DMG% | 7.3 | 16.2 | 23.7 | 31.2 | 40.3 | 48.6 |
+| Elemental DMG% | 5.8 | 12.9 | 18.9 | 25.0 | 32.3 | 38.9 |
+
+Los hitos principales son consistentes con valores habituales de 4★/5★. Riesgos:
+
+- no hay interpolación real entre hitos;
+- 5★ HP/HP% tienen arrays especiales por nivel y otros stats no;
+- si Enka/GOOD proporciona `mainStatValue`, el app usa ese valor y no recalcula;
+- para Artefactos sin `mainStatValue`, niveles 1–19 se toman por truncamiento de hitos y no por progresión continua.
+
+---
+
+## 4. Prueba sobre `enkatogoExport.txt`
+
+### Kamisato Ayaka
+
+#### Fuente
+
+- Personaje: Ayaka
+- Nivel/ascensión: 80/5
+- Arma: Amenoma Kageuchi
+- Arma: nivel 90, ascensión 6, refinamiento 1
+- 5 artefactos
+
+#### Base personaje
+
+```text
+HP base app: 11 012
+ATK base app: 301
+DEF base app: 691
+Bono ascensión app: ausente
+Bono Cryo esperado a asc. 5: 28.8 × 3/4 = 21.6%
+```
+
+Nota: el código comenta que ratios de ascensión están en 3/4 en fase 5, pero no hay `ascensionStat` para Ayaka.
+
+#### Arma
+
+```text
+ATK base: 454
+ATQ% substat: 55.1%
+Pasiva: no modelada
+```
+
+#### Artefactos
+
+| Pieza | Set | Main stat calculado |
+|---|---|---:|
+| Flor Nv.16 | Blizzard Strayer | 1664 HP |
+| Pluma Nv.20 | Blizzard Strayer | 311 ATK |
+| Reloj Nv.16 | Blizzard Strayer | 38.7 ATK% |
+| Cáliz Nv.16 | Blizzard Strayer | 38.7 Cryo DMG% |
+| Tiara Nv.20 | Fragment of Harmonic Whimsy | 62.2 CDMG% |
+
+Principales agregados:
+
+- HP plano: 1664 + 239 (substat) = 1903
+- HP%: 13.4 + 9.3 = 22.7%
+- ATK plano: 311 + 18 = 329
+- ATK%: 55.1 arma + 38.7 reloj + 8.7 flor + 4.7 cáliz + 5.8 tiara = 113.0%
+- DEF plano: 37
+- DEF%: 5.8 flor + 11.7 tiara = 17.5%, además el cálculo agrupa otros decimales y devuelve DEF extra 248
+- Prob. CRIT: 16.3% de substats + 5 base
+- CDMG: 93.3% de fuente principal/substats + 50 base
+- EM: 23
+- ER: 46.0%
+- Set 2p Blizzard: 15 Cryo DMG%
+
+#### Resultado app
+
+```text
+HP: base 11 012 + extra 4 403 = 15 415
+ATK: base 755 + extra 1 182 = 1 937
+DEF: base 691 + extra 248 = 939
+Maestría: 23
+Prob. CRIT: 21.3%
+Daño CRIT: 143.3%
+Recarga: 146%
+Bono Cryo: 53.7%
+```
+
+El Bono Cryo es:
+
+```text
+38.7 cáliz + 15 set 2p = 53.7%
+```
+
+No incluye los 21.6% de ascensión porque Ayaka no tiene `ascensionStat`. Por tanto habría que añadirlos para una auditoría de panel, obteniendo 75.3% antes de otras fuentes.
+
+Nota: el 4p Blizzard no está modelado como efecto crítico condicionado.
+
+### TravelerCryo
+
+#### Fuente
+
+- Personaje: TravelerCryo
+- Nivel/ascensión: 90/6
+- Arma: Exaiphanes Blade
+- Arma: nivel 90, ascensión 6, refinamiento 5
+- 5 artefactos
+
+GOOD usa `location: Traveler`, que el parser mapea a `TravelerCryo`.
+
+#### Base personaje
+
+```text
+HP base app: 10 875
+ATK base app: 212
+DEF base app: 683
+Bono ascensión app: ausente
+```
+
+#### Arma
+
+```text
+ATK base: 608
+Prob. CRIT substat: 33.1%
+Pasiva: no modelada
+```
+
+#### Artefactos
+
+| Pieza | Set | Main stat calculado |
+|---|---|---:|
+| Flor Nv.12 | Disenchantment | 1427 HP |
+| Pluma Nv.12 | Disenchantment | 94 ATK |
+| Reloj Nv.13 | Lavawalker | 30 ATK% |
+| Cáliz Nv.16 | Disenchantment | 38.7 ATK% |
+| Tiara 4★ Nv.16 | Disenchantment | 43.2 CDMG% |
+
+Fuentes agregadas relevantes:
+
+- HP plano: 1427 flor + 239 pluma + 239 reloj + 359 tiara = 2264
+- HP%: 8.7 flor + 4.1 reloj + 3.3 tiara = 16.1%
+- ATK plano: 94 pluma + 45 cáliz = 139
+- ATK%: 30 reloj + 38.7 cáliz + 4.1 pluma + 4.2 tiara + set 18 = 95.0%
+- Prob. CRIT: arma 33.1 + substats 13.2 = 46.3%; 5 base → 51.3%
+- CDMG: 43.2 tiara + 7.8 cáliz = 51.0%; 50 base → 101%
+- ER: 20.1%
+- EM: 16
+
+#### Resultado app
+
+```text
+HP: base 10 875 + extra 4 015 = 14 890
+ATK: base 820 + extra 918 = 1 738
+DEF: base 683 + extra 269 = 952
+Maestría: 16
+Prob. CRIT: 51.3%
+Daño CRIT: 101%
+Recarga: 120.1%
+Bonos elementales: ninguno
+```
+
+El set 4p aparece reconocido, pero su efecto 4p no está modelado. El ATK% 18 de set sí se agrega como 2p. La app no suma el bono de ascensión ATK% esperado del TravelerCryo.
+
+## Hallazgo principal
+
+Para ambas builds, el cálculo no debe compararse directamente con Enka hasta corregir:
+
+1. `ascensionStat` faltantes;
+2. curvas de armas;
+3. pasivas/4p condicionales;
+4. diferencias de interpretación del main stat 4★ de Traveler;
+5. valores 5★/4★ y nivel 20 del main stat usados cuando GOOD no aporta el valor explícito.

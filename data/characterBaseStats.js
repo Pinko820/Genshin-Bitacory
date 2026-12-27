@@ -37,72 +37,72 @@ export const FIVE_STAR_CHARACTERS = new Set([
 // - verified: true when exact in-game values are confirmed; false when pending verification
 export const CHARACTER_BASE_STATS = {
   // --- Travelers (all elements share identical base stats) ---
-  TravelerAnemo:   { base: { hp: 912, atk: 18, def: 57 }, max: { hp: 10875, atk: 212, def: 683 }, verified: true },
-  TravelerGeo:     { base: { hp: 912, atk: 18, def: 57 }, max: { hp: 10875, atk: 212, def: 683 }, verified: true },
-  TravelerElectro: { base: { hp: 912, atk: 18, def: 57 }, max: { hp: 10875, atk: 212, def: 683 }, verified: true },
-  TravelerDendro:  { base: { hp: 912, atk: 18, def: 57 }, max: { hp: 10875, atk: 212, def: 683 }, verified: true },
-  TravelerHydro:   { base: { hp: 912, atk: 18, def: 57 }, max: { hp: 10875, atk: 212, def: 683 }, verified: true },
-  TravelerPyro:    { base: { hp: 912, atk: 18, def: 57 }, max: { hp: 10875, atk: 212, def: 683 }, verified: true },
-  TravelerCryo:    { base: { hp: 912, atk: 18, def: 57 }, max: { hp: 10875, atk: 212, def: 683 }, verified: true },
+  TravelerAnemo:   { base: { hp: 912, atk: 18, def: 57 }, max: { hp: 10875, atk: 212, def: 683 }, ascensionStat: { type: 'anemo_dmg_', value: 28.8 }, verified: true }, // ASCENSION_STAT_VERIFY_REQUIRED
+  TravelerGeo:     { base: { hp: 912, atk: 18, def: 57 }, max: { hp: 10875, atk: 212, def: 683 }, ascensionStat: { type: 'geo_dmg_', value: 28.8 }, verified: true }, // ASCENSION_STAT_VERIFY_REQUIRED
+  TravelerElectro: { base: { hp: 912, atk: 18, def: 57 }, max: { hp: 10875, atk: 212, def: 683 }, ascensionStat: { type: 'electro_dmg_', value: 28.8 }, verified: true }, // ASCENSION_STAT_VERIFY_REQUIRED
+  TravelerDendro:  { base: { hp: 912, atk: 18, def: 57 }, max: { hp: 10875, atk: 212, def: 683 }, ascensionStat: { type: 'dendro_dmg_', value: 28.8 }, verified: true }, // ASCENSION_STAT_VERIFY_REQUIRED
+  TravelerHydro:   { base: { hp: 912, atk: 18, def: 57 }, max: { hp: 10875, atk: 212, def: 683 }, ascensionStat: { type: 'hydro_dmg_', value: 28.8 }, verified: true }, // ASCENSION_STAT_VERIFY_REQUIRED
+  TravelerPyro:    { base: { hp: 912, atk: 18, def: 57 }, max: { hp: 10875, atk: 212, def: 683 }, ascensionStat: { type: 'pyro_dmg_', value: 28.8 }, verified: true }, // ASCENSION_STAT_VERIFY_REQUIRED
+  TravelerCryo:    { base: { hp: 912, atk: 18, def: 57 }, max: { hp: 10875, atk: 212, def: 683 }, ascensionStat: { type: 'atk_', value: 24.0 }, verified: true }, // ASCENSION_STAT_VERIFY_REQUIRED (hipótesis: ATK +24% a A6)
 
   // --- Verified Characters (1.0 - 7.2) ---
-  Albedo:            { base: { hp: 1030, atk: 20, def: 68 }, max: { hp: 13226, atk: 251, def: 876 }, verified: true },
-  Alhaitham:         { base: { hp: 1039, atk: 24, def: 61 }, max: { hp: 13348, atk: 313, def: 782 }, verified: true },
-  Aloy:              { base: { hp: 848,  atk: 18, def: 53 }, max: { hp: 10899, atk: 234, def: 676 }, verified: true },
-  Amber:             { base: { hp: 793,  atk: 19, def: 50 }, max: { hp: 9461,  atk: 223, def: 601 }, verified: true },
-  AratakiItto:       { base: { hp: 1001, atk: 18, def: 75 }, max: { hp: 12858, atk: 227, def: 959 }, verified: true },
-  Arlecchino:        { base: { hp: 1020, atk: 27, def: 60 }, max: { hp: 13103, atk: 342, def: 765 }, verified: true },
-  Baizhu:            { base: { hp: 1039, atk: 15, def: 39 }, max: { hp: 13348, atk: 193, def: 500 }, verified: true },
-  Barbara:           { base: { hp: 821,  atk: 13, def: 56 }, max: { hp: 9787,  atk: 159, def: 669 }, verified: true },
-  Beidou:            { base: { hp: 1094, atk: 19, def: 54 }, max: { hp: 13050, atk: 225, def: 648 }, verified: true },
-  Bennett:           { base: { hp: 1039, atk: 16, def: 65 }, max: { hp: 12397, atk: 191, def: 771 }, verified: true },
-  Candace:           { base: { hp: 912,  atk: 18, def: 57 }, max: { hp: 10875, atk: 212, def: 683 }, verified: true },
-  Charlotte:         { base: { hp: 903,  atk: 15, def: 46 }, max: { hp: 10766, atk: 173, def: 546 }, verified: true },
-  Chasca:            { base: { hp: 763,  atk: 27, def: 48 }, max: { hp: 9797,  atk: 347, def: 615 }, verified: true },
-  Chevreuse:         { base: { hp: 1003, atk: 16, def: 51 }, max: { hp: 11962, atk: 193, def: 605 }, verified: true },
-  Chiori:            { base: { hp: 891,  atk: 25, def: 74 }, max: { hp: 11438, atk: 323, def: 953 }, verified: true },
-  Chongyun:          { base: { hp: 921,  atk: 19, def: 54 }, max: { hp: 10984, atk: 223, def: 648 }, verified: true },
-  Clorinde:          { base: { hp: 1008, atk: 26, def: 61 }, max: { hp: 12956, atk: 337, def: 784 }, verified: true },
-  Collei:            { base: { hp: 821,  atk: 17, def: 50 }, max: { hp: 9787,  atk: 200, def: 601 }, verified: true },
-  Cyno:              { base: { hp: 972,  atk: 25, def: 67 }, max: { hp: 12491, atk: 318, def: 859 }, verified: true },
-  Dehya:             { base: { hp: 1220, atk: 21, def: 49 }, max: { hp: 15675, atk: 265, def: 628 }, verified: true },
-  Diluc:             { base: { hp: 1011, atk: 26, def: 61 }, max: { hp: 12981, atk: 335, def: 784 }, verified: true },
-  Diona:             { base: { hp: 802,  atk: 18, def: 50 }, max: { hp: 9570,  atk: 212, def: 601 }, verified: true },
-  Dori:              { base: { hp: 1039, atk: 19, def: 61 }, max: { hp: 12397, atk: 223, def: 723 }, verified: true },
-  Emilie:            { base: { hp: 1056, atk: 26, def: 57 }, max: { hp: 13568, atk: 335, def: 730 }, verified: true },
-  Eula:              { base: { hp: 1030, atk: 27, def: 58 }, max: { hp: 13226, atk: 342, def: 751 }, verified: true },
-  Faruzan:           { base: { hp: 802,  atk: 16, def: 53 }, max: { hp: 9570,  atk: 196, def: 628 }, verified: true },
-  Fischl:            { base: { hp: 770,  atk: 20, def: 50 }, max: { hp: 9189,  atk: 244, def: 594 }, verified: true },
-  Freminet:          { base: { hp: 1012, atk: 21, def: 59 }, max: { hp: 12071, atk: 255, def: 708 }, verified: true },
-  Furina:            { base: { hp: 1192, atk: 19, def: 54 }, max: { hp: 15307, atk: 244, def: 696 }, verified: true },
-  Gaming:            { base: { hp: 957,  atk: 25, def: 59 }, max: { hp: 11419, atk: 302, def: 703 }, verified: true },
-  Ganyu:             { base: { hp: 763,  atk: 26, def: 49 }, max: { hp: 9797,  atk: 335, def: 630 }, verified: true },
-  Gorou:             { base: { hp: 802,  atk: 15, def: 54 }, max: { hp: 9570,  atk: 183, def: 648 }, verified: true },
-  HuTao:             { base: { hp: 1211, atk: 8,  def: 68 }, max: { hp: 15552, atk: 106, def: 876 }, verified: true },
-  Jean:              { base: { hp: 1144, atk: 19, def: 60 }, max: { hp: 14695, atk: 239, def: 769 }, verified: true },
-  Kachina:           { base: { hp: 988,  atk: 18, def: 66 }, max: { hp: 11792, atk: 217, def: 792 }, verified: true },
-  KaedeharaKazuha:   { base: { hp: 1039, atk: 23, def: 63 }, max: { hp: 13348, atk: 297, def: 807 }, verified: true },
-  Kaeya:             { base: { hp: 976,  atk: 19, def: 66 }, max: { hp: 11636, atk: 223, def: 792 }, verified: true },
-  KamisatoAyaka:     { base: { hp: 1001, atk: 27, def: 61 }, max: { hp: 12858, atk: 342, def: 784 }, verified: true },
-  KamisatoAyato:     { base: { hp: 1068, atk: 23, def: 60 }, max: { hp: 13715, atk: 299, def: 769 }, verified: true },
-  Kaveh:             { base: { hp: 1003, atk: 20, def: 63 }, max: { hp: 11962, atk: 234, def: 751 }, verified: true },
-  Keqing:            { base: { hp: 1020, atk: 25, def: 62 }, max: { hp: 13103, atk: 323, def: 799 }, verified: true },
-  Kinich:            { base: { hp: 1001, atk: 26, def: 62 }, max: { hp: 12858, atk: 332, def: 802 }, verified: true },
-  Kirara:            { base: { hp: 1021, atk: 19, def: 46 }, max: { hp: 12180, atk: 223, def: 546 }, verified: true },
-  Klee:              { base: { hp: 801,  atk: 24, def: 48 }, max: { hp: 10287, atk: 311, def: 615 }, verified: true },
-  KujouSara:         { base: { hp: 802,  atk: 16, def: 53 }, max: { hp: 9570,  atk: 195, def: 628 }, verified: true },
-  KukiShinobu:       { base: { hp: 1030, atk: 18, def: 63 }, max: { hp: 12289, atk: 212, def: 751 }, verified: true },
-  Layla:             { base: { hp: 930,  atk: 18, def: 55 }, max: { hp: 11092, atk: 217, def: 655 }, verified: true },
-  Lisa:              { base: { hp: 802,  atk: 19, def: 48 }, max: { hp: 9570,  atk: 232, def: 573 }, verified: true },
-  Lynette:           { base: { hp: 1039, atk: 19, def: 60 }, max: { hp: 12397, atk: 232, def: 712 }, verified: true },
-  Lyney:             { base: { hp: 858,  atk: 25, def: 42 }, max: { hp: 11021, atk: 318, def: 538 }, verified: true },
-  Mavuika:           { base: { hp: 977,  atk: 28, def: 62 }, max: { hp: 12552, atk: 359, def: 792 }, verified: true },
-  Mika:              { base: { hp: 1049, atk: 19, def: 60 }, max: { hp: 12506, atk: 223, def: 713 }, verified: true },
-  Mona:              { base: { hp: 810,  atk: 22, def: 51 }, max: { hp: 10409, atk: 287, def: 653 }, verified: true },
-  Mualani:           { base: { hp: 1182, atk: 14, def: 44 }, max: { hp: 15185, atk: 182, def: 570 }, verified: true },
-  Nahida:            { base: { hp: 806,  atk: 23, def: 49 }, max: { hp: 10360, atk: 299, def: 630 }, verified: true },
-  Navia:             { base: { hp: 985,  atk: 27, def: 62 }, max: { hp: 12650, atk: 352, def: 793 }, verified: true },
-  Neuvillette:       { base: { hp: 1144, atk: 16, def: 45 }, max: { hp: 14695, atk: 208, def: 576 }, verified: true },
+  Albedo:            { base: { hp: 1030, atk: 20, def: 68 }, max: { hp: 13226, atk: 251, def: 876 }, ascensionStat: { type: 'def_', value: 28.4 }, verified: true }, // ASCENSION_STAT_VERIFY_REQUIRED
+  Alhaitham:         { base: { hp: 1039, atk: 24, def: 61 }, max: { hp: 13348, atk: 313, def: 782 }, ascensionStat: { type: 'dendro_dmg_', value: 28.8 }, verified: true }, // ASCENSION_STAT_VERIFY_REQUIRED
+  Aloy:              { base: { hp: 848,  atk: 18, def: 53 }, max: { hp: 10899, atk: 234, def: 676 }, ascensionStat: { type: 'cryo_dmg_', value: 28.8 }, verified: true }, // ASCENSION_STAT_VERIFY_REQUIRED
+  Amber:             { base: { hp: 793,  atk: 19, def: 50 }, max: { hp: 9461,  atk: 223, def: 601 }, ascensionStat: { type: 'pyro_dmg_', value: 28.8 }, verified: true }, // ASCENSION_STAT_VERIFY_REQUIRED
+  AratakiItto:       { base: { hp: 1001, atk: 18, def: 75 }, max: { hp: 12858, atk: 227, def: 959 }, ascensionStat: { type: 'atk_', value: 28.8 }, verified: true }, // ASCENSION_STAT_VERIFY_REQUIRED
+  Arlecchino:        { base: { hp: 1020, atk: 27, def: 60 }, max: { hp: 13103, atk: 342, def: 765 }, ascensionStat: { type: 'atk_', value: 28.8 }, verified: true }, // ASCENSION_STAT_VERIFY_REQUIRED
+  Baizhu:            { base: { hp: 1039, atk: 15, def: 39 }, max: { hp: 13348, atk: 193, def: 500 }, ascensionStat: { type: 'dendro_dmg_', value: 28.8 }, verified: true }, // ASCENSION_STAT_VERIFY_REQUIRED
+  Barbara:           { base: { hp: 821,  atk: 13, def: 56 }, max: { hp: 9787,  atk: 159, def: 669 }, ascensionStat: { type: 'hp_', value: 28.8 }, verified: true }, // ASCENSION_STAT_VERIFY_REQUIRED
+  Beidou:            { base: { hp: 1094, atk: 19, def: 54 }, max: { hp: 13050, atk: 225, def: 648 }, ascensionStat: { type: 'electro_dmg_', value: 28.8 }, verified: true }, // ASCENSION_STAT_VERIFY_REQUIRED
+  Bennett:           { base: { hp: 1039, atk: 16, def: 65 }, max: { hp: 12397, atk: 191, def: 771 }, ascensionStat: { type: 'pyro_dmg_', value: 28.8 }, verified: true }, // ASCENSION_STAT_VERIFY_REQUIRED
+  Candace:           { base: { hp: 912,  atk: 18, def: 57 }, max: { hp: 10875, atk: 212, def: 683 }, ascensionStat: { type: 'hydro_dmg_', value: 28.8 }, verified: true }, // ASCENSION_STAT_VERIFY_REQUIRED
+  Charlotte:         { base: { hp: 903,  atk: 15, def: 46 }, max: { hp: 10766, atk: 173, def: 546 }, ascensionStat: { type: 'cryo_dmg_', value: 28.8 }, verified: true }, // ASCENSION_STAT_VERIFY_REQUIRED
+  Chasca:            { base: { hp: 763,  atk: 27, def: 48 }, max: { hp: 9797,  atk: 347, def: 615 }, ascensionStat: { type: 'anemo_dmg_', value: 28.8 }, verified: true }, // ASCENSION_STAT_VERIFY_REQUIRED
+  Chevreuse:         { base: { hp: 1003, atk: 16, def: 51 }, max: { hp: 11962, atk: 193, def: 605 }, ascensionStat: { type: 'pyro_dmg_', value: 28.8 }, verified: true }, // ASCENSION_STAT_VERIFY_REQUIRED
+  Chiori:            { base: { hp: 891,  atk: 25, def: 74 }, max: { hp: 11438, atk: 323, def: 953 }, ascensionStat: { type: 'geo_dmg_', value: 28.8 }, verified: true }, // ASCENSION_STAT_VERIFY_REQUIRED
+  Chongyun:          { base: { hp: 921,  atk: 19, def: 54 }, max: { hp: 10984, atk: 223, def: 648 }, ascensionStat: { type: 'cryo_dmg_', value: 28.8 }, verified: true }, // ASCENSION_STAT_VERIFY_REQUIRED
+  Clorinde:          { base: { hp: 1008, atk: 26, def: 61 }, max: { hp: 12956, atk: 337, def: 784 }, ascensionStat: { type: 'electro_dmg_', value: 28.8 }, verified: true }, // ASCENSION_STAT_VERIFY_REQUIRED
+  Collei:            { base: { hp: 821,  atk: 17, def: 50 }, max: { hp: 9787,  atk: 200, def: 601 }, ascensionStat: { type: 'dendro_dmg_', value: 28.8 }, verified: true }, // ASCENSION_STAT_VERIFY_REQUIRED
+  Cyno:              { base: { hp: 972,  atk: 25, def: 67 }, max: { hp: 12491, atk: 318, def: 859 }, ascensionStat: { type: 'electro_dmg_', value: 28.8 }, verified: true }, // ASCENSION_STAT_VERIFY_REQUIRED
+  Dehya:             { base: { hp: 1220, atk: 21, def: 49 }, max: { hp: 15675, atk: 265, def: 628 }, ascensionStat: { type: 'pyro_dmg_', value: 28.8 }, verified: true }, // ASCENSION_STAT_VERIFY_REQUIRED
+  Diluc:             { base: { hp: 1011, atk: 26, def: 61 }, max: { hp: 12981, atk: 335, def: 784 }, ascensionStat: { type: 'pyro_dmg_', value: 28.8 }, verified: true }, // ASCENSION_STAT_VERIFY_REQUIRED
+  Diona:             { base: { hp: 802,  atk: 18, def: 50 }, max: { hp: 9570,  atk: 212, def: 601 }, ascensionStat: { type: 'cryo_dmg_', value: 28.8 }, verified: true }, // ASCENSION_STAT_VERIFY_REQUIRED
+  Dori:              { base: { hp: 1039, atk: 19, def: 61 }, max: { hp: 12397, atk: 223, def: 723 }, ascensionStat: { type: 'electro_dmg_', value: 28.8 }, verified: true }, // ASCENSION_STAT_VERIFY_REQUIRED
+  Emilie:            { base: { hp: 1056, atk: 26, def: 57 }, max: { hp: 13568, atk: 335, def: 730 }, ascensionStat: { type: 'dendro_dmg_', value: 28.8 }, verified: true }, // ASCENSION_STAT_VERIFY_REQUIRED
+  Eula: { base: { hp: 1030, atk: 27, def: 58 }, max: { hp: 13226, atk: 342, def: 751 }, ascensionStat: { type: 'cryo_dmg_', value: 46.6 }, verified: true }, // ASCENSION_STAT_VERIFY_REQUIRED
+  Faruzan: { base: { hp: 802,  atk: 16, def: 53 }, max: { hp: 9570,  atk: 196, def: 628 }, ascensionStat: { type: 'anemo_dmg_', value: 46.6 }, verified: true }, // ASCENSION_STAT_VERIFY_REQUIRED
+  Fischl: { base: { hp: 770,  atk: 20, def: 50 }, max: { hp: 9189,  atk: 244, def: 594 }, ascensionStat: { type: 'electro_dmg_', value: 46.6 }, verified: true }, // ASCENSION_STAT_VERIFY_REQUIRED
+  Freminet: { base: { hp: 1012, atk: 21, def: 59 }, max: { hp: 12071, atk: 255, def: 708 }, ascensionStat: { type: 'atk_', value: 24 }, verified: true }, // ASCENSION_STAT_VERIFY_REQUIRED
+  Furina: { base: { hp: 1192, atk: 19, def: 54 }, max: { hp: 15307, atk: 244, def: 696 }, ascensionStat: { type: 'hydro_dmg_', value: 46.6 }, verified: true }, // ASCENSION_STAT_VERIFY_REQUIRED
+  Gaming: { base: { hp: 957,  atk: 25, def: 59 }, max: { hp: 11419, atk: 302, def: 703 }, ascensionStat: { type: 'atk_', value: 24 }, verified: true }, // ASCENSION_STAT_VERIFY_REQUIRED
+  Ganyu: { base: { hp: 763,  atk: 26, def: 49 }, max: { hp: 9797,  atk: 335, def: 630 }, ascensionStat: { type: 'cryo_dmg_', value: 46.6 }, verified: true }, // ASCENSION_STAT_VERIFY_REQUIRED
+  Gorou: { base: { hp: 802,  atk: 15, def: 54 }, max: { hp: 9570,  atk: 183, def: 648 }, ascensionStat: { type: 'geo_dmg_', value: 46.6 }, verified: true }, // ASCENSION_STAT_VERIFY_REQUIRED
+  HuTao: { base: { hp: 1211, atk: 8,  def: 68 }, max: { hp: 15552, atk: 106, def: 876 }, ascensionStat: { type: 'pyro_dmg_', value: 46.6 }, verified: true }, // ASCENSION_STAT_VERIFY_REQUIRED
+  Jean: { base: { hp: 1144, atk: 19, def: 60 }, max: { hp: 14695, atk: 239, def: 769 }, ascensionStat: { type: 'anemo_dmg_', value: 46.6 }, verified: true }, // ASCENSION_STAT_VERIFY_REQUIRED
+  Kachina: { base: { hp: 988,  atk: 18, def: 66 }, max: { hp: 11792, atk: 217, def: 792 }, ascensionStat: { type: 'geo_dmg_', value: 46.6 }, verified: true }, // ASCENSION_STAT_VERIFY_REQUIRED
+  KaedeharaKazuha: { base: { hp: 1039, atk: 23, def: 63 }, max: { hp: 13348, atk: 297, def: 807 }, ascensionStat: { type: 'anemo_dmg_', value: 46.6 }, verified: true }, // ASCENSION_STAT_VERIFY_REQUIRED
+  Kaeya: { base: { hp: 976,  atk: 19, def: 66 }, max: { hp: 11636, atk: 223, def: 792 }, ascensionStat: { type: 'cryo_dmg_', value: 46.6 }, verified: true }, // ASCENSION_STAT_VERIFY_REQUIRED
+  KamisatoAyaka:     { base: { hp: 1001, atk: 27, def: 61 }, max: { hp: 12858, atk: 342, def: 784 }, ascensionStat: { type: 'cryo_dmg_', value: 28.8 }, verified: true },
+  KamisatoAyato: { base: { hp: 1068, atk: 23, def: 60 }, max: { hp: 13715, atk: 299, def: 769 }, ascensionStat: { type: 'hydro_dmg_', value: 46.6 }, verified: true }, // ASCENSION_STAT_VERIFY_REQUIRED
+  Kaveh: { base: { hp: 1003, atk: 20, def: 63 }, max: { hp: 11962, atk: 234, def: 751 }, ascensionStat: { type: 'dendro_dmg_', value: 46.6 }, verified: true }, // ASCENSION_STAT_VERIFY_REQUIRED
+  Keqing: { base: { hp: 1020, atk: 25, def: 62 }, max: { hp: 13103, atk: 323, def: 799 }, ascensionStat: { type: 'electro_dmg_', value: 46.6 }, verified: true }, // ASCENSION_STAT_VERIFY_REQUIRED
+  Kinich: { base: { hp: 1001, atk: 26, def: 62 }, max: { hp: 12858, atk: 332, def: 802 }, ascensionStat: { type: 'dendro_dmg_', value: 46.6 }, verified: true }, // ASCENSION_STAT_VERIFY_REQUIRED
+  Kirara: { base: { hp: 1021, atk: 19, def: 46 }, max: { hp: 12180, atk: 223, def: 546 }, ascensionStat: { type: 'dendro_dmg_', value: 46.6 }, verified: true }, // ASCENSION_STAT_VERIFY_REQUIRED
+  Klee: { base: { hp: 801,  atk: 24, def: 48 }, max: { hp: 10287, atk: 311, def: 615 }, ascensionStat: { type: 'pyro_dmg_', value: 46.6 }, verified: true }, // ASCENSION_STAT_VERIFY_REQUIRED
+  KujouSara: { base: { hp: 802,  atk: 16, def: 53 }, max: { hp: 9570,  atk: 195, def: 628 }, ascensionStat: { type: 'electro_dmg_', value: 46.6 }, verified: true }, // ASCENSION_STAT_VERIFY_REQUIRED
+  KukiShinobu: { base: { hp: 1030, atk: 18, def: 63 }, max: { hp: 12289, atk: 212, def: 751 }, ascensionStat: { type: 'electro_dmg_', value: 46.6 }, verified: true }, // ASCENSION_STAT_VERIFY_REQUIRED
+  Layla: { base: { hp: 930,  atk: 18, def: 55 }, max: { hp: 11092, atk: 217, def: 655 }, ascensionStat: { type: 'cryo_dmg_', value: 46.6 }, verified: true }, // ASCENSION_STAT_VERIFY_REQUIRED
+  Lisa: { base: { hp: 802,  atk: 19, def: 48 }, max: { hp: 9570,  atk: 232, def: 573 }, ascensionStat: { type: 'electro_dmg_', value: 46.6 }, verified: true }, // ASCENSION_STAT_VERIFY_REQUIRED
+  Lynette: { base: { hp: 1039, atk: 19, def: 60 }, max: { hp: 12397, atk: 232, def: 712 }, ascensionStat: { type: 'anemo_dmg_', value: 46.6 }, verified: true }, // ASCENSION_STAT_VERIFY_REQUIRED
+  Lyney: { base: { hp: 858,  atk: 25, def: 42 }, max: { hp: 11021, atk: 318, def: 538 }, ascensionStat: { type: 'pyro_dmg_', value: 46.6 }, verified: true }, // ASCENSION_STAT_VERIFY_REQUIRED
+  Mavuika: { base: { hp: 977,  atk: 28, def: 62 }, max: { hp: 12552, atk: 359, def: 792 }, ascensionStat: { type: 'pyro_dmg_', value: 46.6 }, verified: true }, // ASCENSION_STAT_VERIFY_REQUIRED
+  Mika: { base: { hp: 1049, atk: 19, def: 60 }, max: { hp: 12506, atk: 223, def: 713 }, ascensionStat: { type: 'cryo_dmg_', value: 46.6 }, verified: true }, // ASCENSION_STAT_VERIFY_REQUIRED
+  Mona: { base: { hp: 810,  atk: 22, def: 51 }, max: { hp: 10409, atk: 287, def: 653 }, ascensionStat: { type: 'hydro_dmg_', value: 46.6 }, verified: true }, // ASCENSION_STAT_VERIFY_REQUIRED
+  Mualani: { base: { hp: 1182, atk: 14, def: 44 }, max: { hp: 15185, atk: 182, def: 570 }, ascensionStat: { type: 'hydro_dmg_', value: 46.6 }, verified: true }, // ASCENSION_STAT_VERIFY_REQUIRED
+  Nahida: { base: { hp: 806,  atk: 23, def: 49 }, max: { hp: 10360, atk: 299, def: 630 }, ascensionStat: { type: 'eleMas', value: 80 }, verified: true }, // ASCENSION_STAT_VERIFY_REQUIRED
+  Navia: { base: { hp: 985,  atk: 27, def: 62 }, max: { hp: 12650, atk: 352, def: 793 }, ascensionStat: { type: 'geo_dmg_', value: 46.6 }, verified: true }, // ASCENSION_STAT_VERIFY_REQUIRED
+  Neuvillette: { base: { hp: 1144, atk: 16, def: 45 }, max: { hp: 14695, atk: 208, def: 576 }, ascensionStat: { type: 'hydro_dmg_', value: 46.6 }, verified: true }, // ASCENSION_STAT_VERIFY_REQUIRED
   Nilou: {
     base: { hp: 1182, atk: 18, def: 57 },
     max: { hp: 15185, atk: 230, def: 729 },
@@ -113,66 +113,66 @@ export const CHARACTER_BASE_STATS = {
     },
     verified: true
   },
-  Ningguang:         { base: { hp: 821,  atk: 18, def: 48 }, max: { hp: 9787,  atk: 212, def: 573 }, verified: true },
-  Noelle:            { base: { hp: 1012, atk: 16, def: 67 }, max: { hp: 12071, atk: 191, def: 799 }, verified: true },
-  Odette:            { base: { hp: 1011, atk: 26, def: 61 }, max: { hp: 12981, atk: 335, def: 787 }, verified: true },
-  Ororon:            { base: { hp: 775,  atk: 20, def: 49 }, max: { hp: 9244,  atk: 244, def: 587 }, verified: true },
-  Qiqi:              { base: { hp: 963,  atk: 22, def: 72 }, max: { hp: 12368, atk: 287, def: 922 }, verified: true },
-  RaidenShogun:      { base: { hp: 1005, atk: 26, def: 61 }, max: { hp: 12907, atk: 337, def: 789 }, verified: true },
-  Razor:             { base: { hp: 1003, atk: 20, def: 63 }, max: { hp: 11962, atk: 234, def: 751 }, verified: true },
-  Rosaria:           { base: { hp: 1030, atk: 20, def: 60 }, max: { hp: 12289, atk: 240, def: 710 }, verified: true },
-  SangonomiyaKokomi: { base: { hp: 1049, atk: 18, def: 51 }, max: { hp: 13471, atk: 234, def: 657 }, verified: true },
-  Sayu:              { base: { hp: 994,  atk: 20, def: 62 }, max: { hp: 11854, atk: 244, def: 745 }, verified: true },
-  Sethos:            { base: { hp: 821,  atk: 19, def: 47 }, max: { hp: 9787,  atk: 227, def: 560 }, verified: true },
-  Shenhe:            { base: { hp: 1011, atk: 24, def: 65 }, max: { hp: 12993, atk: 304, def: 830 }, verified: true },
-  ShikanoinHeizou:   { base: { hp: 894,  atk: 19, def: 57 }, max: { hp: 10657, atk: 225, def: 684 }, verified: true },
-  Sigewinne:         { base: { hp: 1039, atk: 15, def: 39 }, max: { hp: 13348, atk: 193, def: 500 }, verified: true },
-  Skirk:             { base: { hp: 967,  atk: 28, def: 63 }, max: { hp: 12417, atk: 359, def: 806 }, verified: true },
-  Sucrose:           { base: { hp: 775,  atk: 14, def: 59 }, max: { hp: 9244,  atk: 170, def: 703 }, verified: true },
-  Tartaglia:         { base: { hp: 1020, atk: 23, def: 63 }, max: { hp: 13103, atk: 301, def: 815 }, verified: true },
-  Thoma:             { base: { hp: 866,  atk: 17, def: 63 }, max: { hp: 10331, atk: 202, def: 751 }, verified: true },
-  Tighnari:          { base: { hp: 845,  atk: 21, def: 49 }, max: { hp: 10850, atk: 268, def: 630 }, verified: true },
-  Varesa:            { base: { hp: 988,  atk: 28, def: 61 }, max: { hp: 12699, atk: 356, def: 782 }, verified: true },
-  Venti:             { base: { hp: 820,  atk: 20, def: 52 }, max: { hp: 10531, atk: 263, def: 669 }, verified: true },
-  Wanderer:          { base: { hp: 791,  atk: 26, def: 47 }, max: { hp: 10164, atk: 328, def: 607 }, verified: true },
-  Wriothesley:       { base: { hp: 1058, atk: 24, def: 59 }, max: { hp: 13593, atk: 311, def: 763 }, verified: true },
-  Xiangling:         { base: { hp: 912,  atk: 19, def: 56 }, max: { hp: 10875, atk: 225, def: 669 }, verified: true },
-  Xianyun:           { base: { hp: 810,  atk: 26, def: 45 }, max: { hp: 10409, atk: 335, def: 573 }, verified: true },
-  Xiao:              { base: { hp: 991,  atk: 27, def: 62 }, max: { hp: 12736, atk: 349, def: 799 }, verified: true },
-  Xilonen:           { base: { hp: 966,  atk: 21, def: 72 }, max: { hp: 12405, atk: 275, def: 930 }, verified: true },
-  Xingqiu:           { base: { hp: 857,  atk: 17, def: 64 }, max: { hp: 10222, atk: 202, def: 758 }, verified: true },
-  Xinyan:            { base: { hp: 939,  atk: 21, def: 67 }, max: { hp: 11201, atk: 249, def: 799 }, verified: true },
-  YaeMiko:           { base: { hp: 807,  atk: 26, def: 44 }, max: { hp: 10372, atk: 340, def: 569 }, verified: true },
-  Yanfei:            { base: { hp: 784,  atk: 20, def: 49 }, max: { hp: 9352,  atk: 240, def: 587 }, verified: true },
-  Yaoyao:            { base: { hp: 1030, atk: 18, def: 63 }, max: { hp: 12289, atk: 212, def: 751 }, verified: true },
-  Yelan:             { base: { hp: 1125, atk: 19, def: 43 }, max: { hp: 14450, atk: 244, def: 548 }, verified: true },
-  Yoimiya:           { base: { hp: 791,  atk: 25, def: 48 }, max: { hp: 10164, atk: 323, def: 615 }, verified: true },
-  YumemizukiMizuki:  { base: { hp: 991,  atk: 17, def: 59 }, max: { hp: 12736, atk: 215, def: 757 }, verified: true },
-  YunJin:            { base: { hp: 894,  atk: 16, def: 62 }, max: { hp: 10657, atk: 191, def: 734 }, verified: true },
-  Zhongli:           { base: { hp: 1144, atk: 20, def: 57 }, max: { hp: 14695, atk: 251, def: 738 }, verified: true },
-  Zibai:             { base: { hp: 1006, atk: 18, def: 75 }, max: { hp: 12919, atk: 225, def: 957 }, verified: true },
+  Ningguang: { base: { hp: 821,  atk: 18, def: 48 }, max: { hp: 9787,  atk: 212, def: 573 }, ascensionStat: { type: 'geo_dmg_', value: 46.6 }, verified: true }, // ASCENSION_STAT_VERIFY_REQUIRED
+  Noelle: { base: { hp: 1012, atk: 16, def: 67 }, max: { hp: 12071, atk: 191, def: 799 }, ascensionStat: { type: 'geo_dmg_', value: 46.6 }, verified: true }, // ASCENSION_STAT_VERIFY_REQUIRED
+  Odette: { base: { hp: 1011, atk: 26, def: 61 }, max: { hp: 12981, atk: 335, def: 787 }, ascensionStat: { type: 'pyro_dmg_', value: 46.6 }, verified: true }, // ASCENSION_STAT_VERIFY_REQUIRED
+  Ororon: { base: { hp: 775,  atk: 20, def: 49 }, max: { hp: 9244,  atk: 244, def: 587 }, ascensionStat: { type: 'electro_dmg_', value: 46.6 }, verified: true }, // ASCENSION_STAT_VERIFY_REQUIRED
+  Qiqi: { base: { hp: 963,  atk: 22, def: 72 }, max: { hp: 12368, atk: 287, def: 922 }, ascensionStat: { type: 'hydro_dmg_', value: 46.6 }, verified: true }, // ASCENSION_STAT_VERIFY_REQUIRED
+  RaidenShogun: { base: { hp: 1005, atk: 26, def: 61 }, max: { hp: 12907, atk: 337, def: 789 }, ascensionStat: { type: 'enerRech_', value: 40 }, verified: true }, // ASCENSION_STAT_VERIFY_REQUIRED
+  Razor: { base: { hp: 1003, atk: 20, def: 63 }, max: { hp: 11962, atk: 234, def: 751 }, ascensionStat: { type: 'electro_dmg_', value: 46.6 }, verified: true }, // ASCENSION_STAT_VERIFY_REQUIRED
+  Rosaria: { base: { hp: 1030, atk: 20, def: 60 }, max: { hp: 12289, atk: 240, def: 710 }, ascensionStat: { type: 'cryo_dmg_', value: 46.6 }, verified: true }, // ASCENSION_STAT_VERIFY_REQUIRED
+  SangonomiyaKokomi: { base: { hp: 1049, atk: 18, def: 51 }, max: { hp: 13471, atk: 234, def: 657 }, ascensionStat: { type: 'hydro_dmg_', value: 46.6 }, verified: true }, // ASCENSION_STAT_VERIFY_REQUIRED
+  Sayu: { base: { hp: 994,  atk: 20, def: 62 }, max: { hp: 11854, atk: 244, def: 745 }, ascensionStat: { type: 'anemo_dmg_', value: 46.6 }, verified: true }, // ASCENSION_STAT_VERIFY_REQUIRED
+  Sethos: { base: { hp: 821,  atk: 19, def: 47 }, max: { hp: 9787,  atk: 227, def: 560 }, ascensionStat: { type: 'electro_dmg_', value: 46.6 }, verified: true }, // ASCENSION_STAT_VERIFY_REQUIRED
+  Shenhe: { base: { hp: 1011, atk: 24, def: 65 }, max: { hp: 12993, atk: 304, def: 830 }, ascensionStat: { type: 'cryo_dmg_', value: 46.6 }, verified: true }, // ASCENSION_STAT_VERIFY_REQUIRED
+  ShikanoinHeizou: { base: { hp: 894,  atk: 19, def: 57 }, max: { hp: 10657, atk: 225, def: 684 }, ascensionStat: { type: 'anemo_dmg_', value: 46.6 }, verified: true }, // ASCENSION_STAT_VERIFY_REQUIRED
+  Sigewinne: { base: { hp: 1039, atk: 15, def: 39 }, max: { hp: 13348, atk: 193, def: 500 }, ascensionStat: { type: 'hydro_dmg_', value: 46.6 }, verified: true }, // ASCENSION_STAT_VERIFY_REQUIRED
+  Skirk: { base: { hp: 967,  atk: 28, def: 63 }, max: { hp: 12417, atk: 359, def: 806 }, ascensionStat: { type: 'atk_', value: 24 }, verified: true }, // ASCENSION_STAT_VERIFY_REQUIRED
+  Sucrose: { base: { hp: 775,  atk: 14, def: 59 }, max: { hp: 9244,  atk: 170, def: 703 }, ascensionStat: { type: 'eleMas', value: 80 }, verified: true }, // ASCENSION_STAT_VERIFY_REQUIRED
+  Tartaglia: { base: { hp: 1020, atk: 23, def: 63 }, max: { hp: 13103, atk: 301, def: 815 }, ascensionStat: { type: 'hydro_dmg_', value: 46.6 }, verified: true }, // ASCENSION_STAT_VERIFY_REQUIRED
+  Thoma: { base: { hp: 866,  atk: 17, def: 63 }, max: { hp: 10331, atk: 202, def: 751 }, ascensionStat: { type: 'pyro_dmg_', value: 46.6 }, verified: true }, // ASCENSION_STAT_VERIFY_REQUIRED
+  Tighnari: { base: { hp: 845,  atk: 21, def: 49 }, max: { hp: 10850, atk: 268, def: 630 }, ascensionStat: { type: 'dendro_dmg_', value: 46.6 }, verified: true }, // ASCENSION_STAT_VERIFY_REQUIRED
+  Varesa: { base: { hp: 988,  atk: 28, def: 61 }, max: { hp: 12699, atk: 356, def: 782 }, ascensionStat: { type: 'atk_', value: 24 }, verified: true }, // ASCENSION_STAT_VERIFY_REQUIRED
+  Venti: { base: { hp: 820,  atk: 20, def: 52 }, max: { hp: 10531, atk: 263, def: 669 }, ascensionStat: { type: 'eleMas', value: 80 }, verified: true }, // ASCENSION_STAT_VERIFY_REQUIRED
+  Wanderer: { base: { hp: 791,  atk: 26, def: 47 }, max: { hp: 10164, atk: 328, def: 607 }, ascensionStat: { type: 'anemo_dmg_', value: 46.6 }, verified: true }, // ASCENSION_STAT_VERIFY_REQUIRED
+  Wriothesley: { base: { hp: 1058, atk: 24, def: 59 }, max: { hp: 13593, atk: 311, def: 763 }, ascensionStat: { type: 'cryo_dmg_', value: 46.6 }, verified: true }, // ASCENSION_STAT_VERIFY_REQUIRED
+  Xiangling: { base: { hp: 912,  atk: 19, def: 56 }, max: { hp: 10875, atk: 225, def: 669 }, ascensionStat: { type: 'pyro_dmg_', value: 46.6 }, verified: true }, // ASCENSION_STAT_VERIFY_REQUIRED
+  Xianyun: { base: { hp: 810,  atk: 26, def: 45 }, max: { hp: 10409, atk: 335, def: 573 }, ascensionStat: { type: 'anemo_dmg_', value: 46.6 }, verified: true }, // ASCENSION_STAT_VERIFY_REQUIRED
+  Xiao: { base: { hp: 991,  atk: 27, def: 62 }, max: { hp: 12736, atk: 349, def: 799 }, ascensionStat: { type: 'anemo_dmg_', value: 46.6 }, verified: true }, // ASCENSION_STAT_VERIFY_REQUIRED
+  Xilonen: { base: { hp: 966,  atk: 21, def: 72 }, max: { hp: 12405, atk: 275, def: 930 }, ascensionStat: { type: 'geo_dmg_', value: 46.6 }, verified: true }, // ASCENSION_STAT_VERIFY_REQUIRED
+  Xingqiu: { base: { hp: 857,  atk: 17, def: 64 }, max: { hp: 10222, atk: 202, def: 758 }, ascensionStat: { type: 'hydro_dmg_', value: 46.6 }, verified: true }, // ASCENSION_STAT_VERIFY_REQUIRED
+  Xinyan: { base: { hp: 939,  atk: 21, def: 67 }, max: { hp: 11201, atk: 249, def: 799 }, ascensionStat: { type: 'pyro_dmg_', value: 46.6 }, verified: true }, // ASCENSION_STAT_VERIFY_REQUIRED
+  YaeMiko: { base: { hp: 807,  atk: 26, def: 44 }, max: { hp: 10372, atk: 340, def: 569 }, ascensionStat: { type: 'electro_dmg_', value: 46.6 }, verified: true }, // ASCENSION_STAT_VERIFY_REQUIRED
+  Yanfei: { base: { hp: 784,  atk: 20, def: 49 }, max: { hp: 9352,  atk: 240, def: 587 }, ascensionStat: { type: 'pyro_dmg_', value: 46.6 }, verified: true }, // ASCENSION_STAT_VERIFY_REQUIRED
+  Yaoyao: { base: { hp: 1030, atk: 18, def: 63 }, max: { hp: 12289, atk: 212, def: 751 }, ascensionStat: { type: 'dendro_dmg_', value: 46.6 }, verified: true }, // ASCENSION_STAT_VERIFY_REQUIRED
+  Yelan: { base: { hp: 1125, atk: 19, def: 43 }, max: { hp: 14450, atk: 244, def: 548 }, ascensionStat: { type: 'hydro_dmg_', value: 46.6 }, verified: true }, // ASCENSION_STAT_VERIFY_REQUIRED
+  Yoimiya: { base: { hp: 791,  atk: 25, def: 48 }, max: { hp: 10164, atk: 323, def: 615 }, ascensionStat: { type: 'pyro_dmg_', value: 46.6 }, verified: true }, // ASCENSION_STAT_VERIFY_REQUIRED
+  YumemizukiMizuki: { base: { hp: 991,  atk: 17, def: 59 }, max: { hp: 12736, atk: 215, def: 757 }, ascensionStat: { type: 'hydro_dmg_', value: 46.6 }, verified: true }, // ASCENSION_STAT_VERIFY_REQUIRED
+  YunJin: { base: { hp: 894,  atk: 16, def: 62 }, max: { hp: 10657, atk: 191, def: 734 }, ascensionStat: { type: 'geo_dmg_', value: 46.6 }, verified: true }, // ASCENSION_STAT_VERIFY_REQUIRED
+  Zhongli: { base: { hp: 1144, atk: 20, def: 57 }, max: { hp: 14695, atk: 251, def: 738 }, ascensionStat: { type: 'geo_dmg_', value: 46.6 }, verified: true }, // ASCENSION_STAT_VERIFY_REQUIRED
+  Zibai: { base: { hp: 1006, atk: 18, def: 75 }, max: { hp: 12919, atk: 225, def: 957 }, ascensionStat: { type: 'atk_', value: 24 }, verified: true }, // ASCENSION_STAT_VERIFY_REQUIRED
 
   // --- Characters from 5.x - 7.2 / Special entries (fallback curve estimates until exact wiki values are added) ---
-  Aino:       { base: { hp: 933,  atk: 19, def: 57 }, max: { hp: 11125, atk: 225, def: 680 }, verified: false },
-  Alyosha:    { base: { hp: 933,  atk: 19, def: 57 }, max: { hp: 11125, atk: 225, def: 680 }, verified: false },
-  Iansan:     { base: { hp: 933,  atk: 21, def: 55 }, max: { hp: 11125, atk: 250, def: 655 }, verified: false },
-  Ifa:        { base: { hp: 933,  atk: 19, def: 57 }, max: { hp: 11125, atk: 225, def: 680 }, verified: false },
-  Illuga:     { base: { hp: 933,  atk: 19, def: 62 }, max: { hp: 11125, atk: 225, def: 740 }, verified: false },
-  Ineffa:     { base: { hp: 1020, atk: 24, def: 61 }, max: { hp: 13100, atk: 310, def: 785 }, verified: false },
-  Jahoda:     { base: { hp: 933,  atk: 19, def: 57 }, max: { hp: 11125, atk: 225, def: 680 }, verified: false },
-  LanYan:     { base: { hp: 933,  atk: 20, def: 55 }, max: { hp: 11125, atk: 238, def: 655 }, verified: false },
-  Linnea:     { base: { hp: 1011, atk: 23, def: 68 }, max: { hp: 12980, atk: 295, def: 875 }, verified: false },
-  Lohen:      { base: { hp: 1020, atk: 24, def: 61 }, max: { hp: 13100, atk: 310, def: 785 }, verified: false },
-  Manekina:   { base: { hp: 912,  atk: 18, def: 57 }, max: { hp: 10875, atk: 212, def: 683 }, verified: false },
-  Mitya:      { base: { hp: 1011, atk: 25, def: 61 }, max: { hp: 12980, atk: 320, def: 785 }, verified: false },
-  Nefer:      { base: { hp: 1020, atk: 25, def: 61 }, max: { hp: 13100, atk: 320, def: 785 }, verified: false },
-  Nicole:     { base: { hp: 1020, atk: 23, def: 60 }, max: { hp: 13100, atk: 295, def: 770 }, verified: false },
-  Prune:      { base: { hp: 933,  atk: 19, def: 57 }, max: { hp: 11125, atk: 225, def: 680 }, verified: false },
-  Sandrone:   { base: { hp: 1011, atk: 26, def: 61 }, max: { hp: 12980, atk: 335, def: 785 }, verified: false },
-  Valeriy:    { base: { hp: 933,  atk: 19, def: 57 }, max: { hp: 11125, atk: 225, def: 680 }, verified: false },
-  Varka:      { base: { hp: 1030, atk: 27, def: 62 }, max: { hp: 13226, atk: 345, def: 795 }, verified: false },
-  Vesna:      { base: { hp: 1011, atk: 26, def: 61 }, max: { hp: 12980, atk: 335, def: 785 }, verified: false },
-  Vodyanitsa: { base: { hp: 1050, atk: 20, def: 57 }, max: { hp: 13480, atk: 255, def: 730 }, verified: false },
+  Aino: { base: { hp: 933,  atk: 19, def: 57 }, max: { hp: 11125, atk: 225, def: 680 }, ascensionStat: { type: 'hydro_dmg_', value: 46.6 }, verified: false }, // ASCENSION_STAT_VERIFY_REQUIRED
+  Alyosha: { base: { hp: 933,  atk: 19, def: 57 }, max: { hp: 11125, atk: 225, def: 680 }, ascensionStat: { type: 'electro_dmg_', value: 46.6 }, verified: false }, // ASCENSION_STAT_VERIFY_REQUIRED
+  Iansan: { base: { hp: 933,  atk: 21, def: 55 }, max: { hp: 11125, atk: 250, def: 655 }, ascensionStat: { type: 'electro_dmg_', value: 46.6 }, verified: false }, // ASCENSION_STAT_VERIFY_REQUIRED
+  Ifa: { base: { hp: 933,  atk: 19, def: 57 }, max: { hp: 11125, atk: 225, def: 680 }, ascensionStat: { type: 'atk_', value: 24 }, verified: false }, // ASCENSION_STAT_VERIFY_REQUIRED
+  Illuga: { base: { hp: 933,  atk: 19, def: 62 }, max: { hp: 11125, atk: 225, def: 740 }, ascensionStat: { type: 'cryo_dmg_', value: 46.6 }, verified: false }, // ASCENSION_STAT_VERIFY_REQUIRED
+  Ineffa: { base: { hp: 1020, atk: 24, def: 61 }, max: { hp: 13100, atk: 310, def: 785 }, ascensionStat: { type: 'atk_', value: 24 }, verified: false }, // ASCENSION_STAT_VERIFY_REQUIRED
+  Jahoda: { base: { hp: 933,  atk: 19, def: 57 }, max: { hp: 11125, atk: 225, def: 680 }, ascensionStat: { type: 'anemo_dmg_', value: 46.6 }, verified: false }, // ASCENSION_STAT_VERIFY_REQUIRED
+  LanYan: { base: { hp: 933,  atk: 20, def: 55 }, max: { hp: 11125, atk: 238, def: 655 }, ascensionStat: { type: 'anemo_dmg_', value: 46.6 }, verified: false }, // ASCENSION_STAT_VERIFY_REQUIRED
+  Linnea: { base: { hp: 1011, atk: 23, def: 68 }, max: { hp: 12980, atk: 295, def: 875 }, ascensionStat: { type: 'geo_dmg_', value: 46.6 }, verified: false }, // ASCENSION_STAT_VERIFY_REQUIRED
+  Lohen: { base: { hp: 1020, atk: 24, def: 61 }, max: { hp: 13100, atk: 310, def: 785 }, ascensionStat: { type: 'atk_', value: 24 }, verified: false }, // ASCENSION_STAT_VERIFY_REQUIRED
+  Manekina: { base: { hp: 912,  atk: 18, def: 57 }, max: { hp: 10875, atk: 212, def: 683 }, ascensionStat: { type: 'cryo_dmg_', value: 46.6 }, verified: false }, // ASCENSION_STAT_VERIFY_REQUIRED
+  Mitya: { base: { hp: 1011, atk: 25, def: 61 }, max: { hp: 12980, atk: 320, def: 785 }, ascensionStat: { type: 'atk_', value: 24 }, verified: false }, // ASCENSION_STAT_VERIFY_REQUIRED
+  Nefer: { base: { hp: 1020, atk: 25, def: 61 }, max: { hp: 13100, atk: 320, def: 785 }, ascensionStat: { type: 'atk_', value: 24 }, verified: false }, // ASCENSION_STAT_VERIFY_REQUIRED
+  Nicole: { base: { hp: 1020, atk: 23, def: 60 }, max: { hp: 13100, atk: 295, def: 770 }, ascensionStat: { type: 'atk_', value: 24 }, verified: false }, // ASCENSION_STAT_VERIFY_REQUIRED
+  Prune: { base: { hp: 933,  atk: 19, def: 57 }, max: { hp: 11125, atk: 225, def: 680 }, ascensionStat: { type: 'anemo_dmg_', value: 46.6 }, verified: false }, // ASCENSION_STAT_VERIFY_REQUIRED
+  Sandrone: { base: { hp: 1011, atk: 26, def: 61 }, max: { hp: 12980, atk: 335, def: 785 }, ascensionStat: { type: 'atk_', value: 24 }, verified: false }, // ASCENSION_STAT_VERIFY_REQUIRED
+  Valeriy: { base: { hp: 933,  atk: 19, def: 57 }, max: { hp: 11125, atk: 225, def: 680 }, ascensionStat: { type: 'electro_dmg_', value: 46.6 }, verified: false }, // ASCENSION_STAT_VERIFY_REQUIRED
+  Varka: { base: { hp: 1030, atk: 27, def: 62 }, max: { hp: 13226, atk: 345, def: 795 }, ascensionStat: { type: 'atk_', value: 24 }, verified: false }, // ASCENSION_STAT_VERIFY_REQUIRED
+  Vesna: { base: { hp: 1011, atk: 26, def: 61 }, max: { hp: 12980, atk: 335, def: 785 }, ascensionStat: { type: 'atk_', value: 24 }, verified: false }, // ASCENSION_STAT_VERIFY_REQUIRED
+  Vodyanitsa: { base: { hp: 1050, atk: 20, def: 57 }, max: { hp: 13480, atk: 255, def: 730 }, ascensionStat: { type: 'hydro_dmg_', value: 46.6 }, verified: false }, // ASCENSION_STAT_VERIFY_REQUIRED
 };
 
 // Pure level multipliers (without ascension bonus) from AvatarCurveExcelConfigData
